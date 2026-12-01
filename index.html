@@ -712,6 +712,130 @@ dialog{overscroll-behavior:contain}.rule-form .grid-2{align-items:end}
   .mobile-records td .btn {white-space:normal;text-wrap:balance}
   .mobile-records td .nowrap {white-space:normal}
 }
+/* Merchant performance shares the workspace palette and uses color only for chart series and states. */
+.performance {--plot-deposit:#1267cd;--plot-withdrawal:#7755a2;--plot-brand:#ae620d;--plot-assist:#00776b;min-width:0}
+:root[data-theme="dark"] .performance {--plot-deposit:#80b5ff;--plot-withdrawal:#c0a6e5;--plot-brand:#f2ae62;--plot-assist:#64cebb}
+.performance,#performance-body {display:grid;gap:18px}
+.performance h1,.performance h2,.performance p,.performance h3 {margin:0}
+.perf-heading {display:flex;align-items:center;justify-content:space-between;gap:12px 24px}
+.perf-heading h1 {font-size:clamp(1.55rem,2.2vw,2rem);line-height:1.26;letter-spacing:-.025em}
+.perf-heading p,.perf-sync small,.perf-range-label small,.perf-pulse-item small,.perf-metric small,.perf-insight-list small,.perf-wallet small {color:var(--muted)}
+.perf-heading p {margin-top:3px;font-size:.88rem}
+.perf-sync {display:flex;align-items:center;gap:14px}.perf-sync>div {text-align:end;display:grid;font-size:.81rem}.perf-sync strong {font-weight:600}.perf-sync small,.perf-range-label small {font-size:.79rem}
+.perf-range-line {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:center;gap:12px 20px;padding:13px 18px}
+.perf-range-label {display:flex;align-items:center;gap:11px;line-height:1.5}.perf-range-label>.icon {color:var(--muted);width:19px}.perf-range-label>div {display:grid}.perf-range-label strong {font-weight:600}
+.perf-range-form {display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(6rem,.7fr);align-items:end;gap:12px;padding:14px 18px;border-top:1px solid var(--divider)}
+.perf-range-form .field,.perf-range-form .control {min-width:0;width:100%}.perf-range-form .notice {grid-column:1/-1}
+.perf-pulse {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.perf-pulse-item,.perf-metric,.perf-insight-list button,.perf-open {appearance:none;background:transparent;color:var(--ink);border:0;border-radius:0;text-align:start;min-width:0;font:inherit}
+.perf-pulse-item,.perf-metric {display:grid;align-content:start;justify-items:start;gap:4px;padding:14px 17px;overflow-wrap:anywhere}
+.perf-pulse-item+.perf-pulse-item {border-inline-start:1px solid var(--divider)}
+.perf-pulse-label {display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.85rem;font-weight:550}
+.perf-pulse-label .icon {width:16px;height:16px}
+.perf-pulse-item strong {display:flex;align-items:center;gap:8px;font-size:1.08rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.perf-pulse-item small,.perf-metric small,.perf-wallet small,.perf-insight-list small {font-size:.78rem;line-height:1.5}
+.system-light {width:8px;height:8px;border-radius:50%;background:var(--status-success);flex:none}.system-light.attention {background:var(--status-warning)}
+.perf-announcement {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;padding-inline:3px;margin-top:-10px;color:var(--muted);font-size:.79rem}
+.perf-announcement>.icon {width:15px;height:15px;align-self:center}.perf-announcement strong {font-weight:620;color:var(--ink)}
+.performance .section-head {gap:12px;min-height:0;padding:14px 18px}
+.performance .section-head h2 {line-height:1.45;font-size:1.03rem}.performance .section-head p {margin-top:2px;font-size:.8rem}
+.perf-leads,.perf-operations,.perf-history {display:grid;align-items:stretch}
+.perf-leads {grid-template-columns:repeat(4,minmax(0,1fr))}
+.perf-operations {border-top:1px solid var(--divider);grid-template-columns:repeat(3,minmax(0,1fr))}
+.perf-history {grid-template-columns:repeat(5,minmax(0,1fr))}
+.perf-metric {position:relative;gap:4px;padding:13px 17px}
+.perf-metric+.perf-metric {border-inline-start:1px solid var(--divider)}
+.perf-operations .perf-metric:nth-child(3n+1){border-inline-start:0}
+.perf-operations .perf-metric:nth-child(n+4){border-top:1px solid var(--divider)}
+.perf-metric-label {display:flex;align-items:center;gap:5px;color:var(--muted);font-weight:550;font-size:.84rem}
+.perf-metric .metric-value,.perf-wallet .metric-value {margin:0;color:var(--ink);font-size:clamp(1.15rem,1.45vw,1.45rem);line-height:1.3;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.perf-leads .metric-value {font-size:clamp(1.35rem,2.1vw,2rem)}.perf-leads .perf-metric {padding-block:17px}
+.perf-metric:hover,.perf-pulse-item:hover,.perf-insight-list button:hover,.perf-open:hover {background:var(--hover)}
+.performance :is(.perf-metric,.perf-pulse-item,.perf-insight-list button,.perf-cell,.perf-open,canvas):focus-visible {outline:2px solid var(--focus);outline-offset:-3px}
+.perf-compare {max-width:100%;overflow:auto}
+.perf-compare table {width:100%;min-width:0;border-collapse:collapse}.perf-compare th,.perf-compare td {padding:9px 14px;line-height:1.45}
+.perf-compare thead th {background:var(--surface-sub);color:var(--muted);font-weight:600;text-align:end;white-space:nowrap;font-size:.79rem}
+.perf-compare :is(thead,tbody) th:first-child {text-align:start}.perf-compare tbody th {font-size:.87rem;font-weight:580}
+.perf-compare td {text-align:end}.perf-compare tbody tr+tr :is(td,th) {border-top:1px solid var(--divider)}
+.perf-result-icon {display:inline-flex;vertical-align:middle;margin-inline-end:7px;color:var(--success-text)}
+.perf-result-icon.unsuccessful {color:var(--danger-text)}.perf-result-icon .icon {width:16px;height:16px}
+.perf-cell {background:transparent;color:var(--ink);min-height:36px;min-width:44px;padding:4px 6px;border:0;border-radius:3px;font-variant-numeric:tabular-nums;font-weight:620}
+.perf-cell:hover {background:var(--hover);text-decoration:underline}
+.performance .perf-footnote {padding:9px 17px;border-top:1px solid var(--divider);font-size:.77rem;color:var(--muted);line-height:1.55}
+.perf-series-grid,.perf-hour-values {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.perf-series-grid {gap:8px;padding:13px 17px 7px}
+.perf-series {min-width:0;margin:0;padding:3px 9px 4px;border:1px solid var(--border);border-radius:5px}
+.perf-series legend {display:flex;align-items:center;gap:6px;padding:0 4px;color:var(--ink);font-size:.85rem;font-weight:610}
+.perf-series legend i {display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--series)}
+.perf-series label {display:inline-flex;align-items:center;gap:4px;margin-inline-end:7px;min-height:30px;font-size:.8rem;cursor:pointer;color:var(--muted)}
+.perf-series input {accent-color:var(--brand);width:15px;height:15px;margin:0}
+.perf-plot-key {display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 17px 0;color:var(--muted);font-size:.78rem}
+.perf-plot-key span {display:flex;align-items:center;gap:5px}.perf-plot-key .icon {width:15px;height:15px}
+.perf-plot {padding:0 6px}.perf-plot canvas {width:100%;height:225px;display:block;touch-action:pan-y}
+.perf-hour-readout {padding:12px 17px 15px;border-top:1px solid var(--divider);background:var(--surface-sub)}
+.perf-hour-line {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.perf-hour-line label {display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:580}.perf-hour-line select {width:auto;min-width:5.5rem}
+.perf-hour-values {padding-top:12px;gap:8px}
+.perf-hour-values>div,.perf-drill-groups>button {display:grid;align-content:start;gap:2px;min-width:0}
+.perf-hour-values span,.perf-hour-values small,.perf-drill-groups small {color:var(--muted);font-size:.78rem}
+.perf-hour-values strong {color:var(--ink);font-size:1.06rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.perf-bottom {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:16px}
+.performance .table-wrap table {min-width:0}.performance .table-wrap :is(th,td) {padding:8px 11px}.perf-bottom time {color:var(--muted);font-size:.8rem}
+.perf-count {font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.perf-insight-list button {display:grid;width:100%;grid-template-columns:20px 1fr 13px;gap:9px;align-items:start;padding:13px 17px}
+.perf-insight-list button+button {border-top:1px solid var(--divider)}.perf-insight-list button>.icon {width:17px;color:var(--muted)}
+.perf-insight-list button>.icon:last-child {width:12px;align-self:center;transform:rotate(-90deg)}
+.perf-insight-list button span {display:grid;gap:3px}.perf-insight-list strong {font-size:.88rem}
+.perf-report-links {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:12px 17px;border-top:1px solid var(--divider)}
+.perf-report-links .btn {width:100%;min-width:0;white-space:normal}
+.perf-wallet {display:grid;gap:2px;padding:12px 17px;border-bottom:1px solid var(--divider)}.perf-wallet>span {font-size:.85rem}
+.perf-open {display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 15px;font-size:.87rem}
+.perf-detail-summary {display:grid;gap:4px}.perf-detail-summary strong {font-size:1.6rem;color:var(--ink)}
+.perf-detail-summary span,.perf-detail-summary p {color:var(--muted);font-size:.86rem}.perf-detail-summary p {margin:0 0 8px}
+.perf-drill-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.perf-drill-groups>button {text-align:start;font:inherit;color:var(--ink);padding:9px 12px;background:var(--surface-sub);border:1px solid var(--divider);border-radius:5px}.perf-drill-groups span {font-size:.83rem}
+@media(max-width:1250px){
+  .perf-history {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .perf-history .perf-metric {grid-column:span 2}.perf-history .perf-metric:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--divider)}
+  .perf-history .perf-metric:nth-child(4){border-inline-start:0}
+  .perf-bottom {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+}
+@media(max-width:1100px){.perf-bottom {grid-template-columns:minmax(0,1fr)}.perf-range-line {grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}}
+@media(max-width:760px){
+  .performance,#performance-body {gap:12px}.perf-heading {align-items:start}.perf-sync {gap:7px}.perf-sync small,.perf-sync strong {font-size:.72rem}
+  .perf-range-line {grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
+  .perf-range-form {grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}.perf-range-form>button {grid-column:1/-1}
+  .perf-pulse,.perf-leads,.perf-operations {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .perf-pulse-item,.perf-metric,.perf-leads .perf-metric {padding:11px 12px}
+  .perf-pulse .perf-pulse-item:nth-child(odd),.perf-leads .perf-metric:nth-child(odd),.perf-operations .perf-metric:nth-child(odd) {border-inline-start:0}
+  .perf-operations .perf-metric:nth-child(even) {border-inline-start:1px solid var(--divider)}
+  .perf-pulse-item:nth-child(n+3),.perf-leads .perf-metric:nth-child(n+3),.perf-operations .perf-metric:nth-child(n+3){border-top:1px solid var(--divider)}
+  .perf-history {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .perf-history .perf-metric:nth-child(n){grid-column:auto;border-inline-start:0}.perf-history .perf-metric:nth-child(even){border-inline-start:1px solid var(--divider)}
+  .perf-history .perf-metric:nth-child(n+3){border-top:1px solid var(--divider)}.perf-history .perf-metric:last-child{grid-column:1/-1}
+  .perf-series-grid,.perf-hour-values {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .perf-series-grid {padding:9px 12px 5px}.perf-plot canvas {height:188px}.perf-plot-key {padding-inline:10px}
+  .perf-compare :is(table,tbody){display:block;width:100%}.perf-compare thead {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .perf-compare tbody tr {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:10px 12px;gap:6px}.perf-compare tbody tr+tr {border-top:1px solid var(--divider)}
+  .perf-compare tbody tr :is(td,th),.perf-compare tbody tr+tr :is(td,th) {text-align:start;padding:0;border:0}
+  .perf-compare tbody th {grid-column:1/-1}.perf-compare td {grid-column:span 2;display:grid;align-items:start}
+  .perf-compare td:nth-last-child(-n+2){grid-column:span 3}.perf-compare td::before {content:attr(data-label);font-size:.75rem;color:var(--muted)}
+  .perf-cell {justify-self:start;text-align:start;padding:2px;min-height:32px}
+  .perf-bottom {gap:12px}.perf-announcement {margin-top:-5px}
+  .perf-existing {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:470px){
+  .perf-heading {display:grid;gap:8px}.perf-sync {justify-content:space-between}.perf-sync>div {display:flex;align-items:center;flex-wrap:wrap;gap:6px;text-align:start}
+  .perf-sync .btn {min-height:36px}.performance .section-head {padding:11px 12px}.perf-leads .metric-value {font-size:1.26rem}
+  .perf-hour-readout {padding:10px 12px}.perf-hour-line {align-items:end}.perf-hour-line label {display:grid;gap:3px}
+  .perf-hour-line .btn {max-width:52%;white-space:normal}
+}
+.system-light.down {background:var(--status-danger)}.system-light.unknown {background:var(--status-neutral)}
+
+.perf-metric-label .icon {width:12px;height:12px;color:var(--muted);flex:none}
+.perf-drill-groups>button:hover {border-color:var(--field-edge)}
+.perf-drill-groups>button[aria-pressed=true] {background:var(--brand);color:white;border-color:var(--brand)}
+.perf-drill-groups>button[aria-pressed=true] small {color:white}
 </style>
 </head>
 <body>
@@ -813,6 +937,129 @@ const systemDark=matchMedia('(prefers-color-scheme: dark)');
 let ob,dt;
 // Base labels stay in Thai. Translations are applied to rendered UI, never to form values.
 const uiMessages=new Map([
+  ["ภาพรวมการทำงาน",["Performance overview","运营概览"]],
+  ["ข้อมูลทดลองในเครื่อง",["Local sandbox data","本机模拟数据"]],
+  ["แคช 5 นาที",["5-minute cache","缓存 5 分钟"]],
+  ["อัปเดต {0}",["Updated {0}","{0}更新"]],
+  ["ช่วงเวลาของแดชบอร์ด",["Dashboard period","仪表盘时段"]],
+  ["ช่วงเวลา",["Period","时段"]],
+  ["{0} วัน",["{0} days","{0} 天"]],
+  ["เวลาเริ่ม",["Start time","开始时间"]],
+  ["เวลาสิ้นสุด",["End time","结束时间"]],
+  ["ดูผล",["Apply","查看结果"]],
+  ["เฉลี่ย {0} ต่อวัน",["Average {0} per day","日均 {0}"]],
+  ["{0} วินาที",["{0} s","{0} 秒"]],
+  ["สำเร็จ {0} · {1}",["{0} completed · {1}","成功 {0} · {1}"]],
+  ["{0} จาก {1} รายการ",["{0} of {1} transactions","{1} 笔中成功 {0} 笔"]],
+  ["ฝาก P2P",["P2P deposits","P2P 入金"]],
+  ["ถอน P2P",["P2P withdrawals","P2P 出金"]],
+  ["ฝาก {0} · ถอน {1}",["Deposits {0} · Withdrawals {1}","入金 {0} · 出金 {1}"]],
+  ["ฝาก {0} · ถอน {1} · {2}",["{0} deposits · {1} withdrawals · {2}","入金 {0} · 出金 {1} · {2}"]],
+  ["ยอดที่ขอฝากผ่าน P2P ตามเวลาสร้างรายการ",["Requested P2P deposits by creation time.","按创建时间统计的 P2P 入金申请金额。"]],
+  ["ยอดที่ขอถอนตามเวลาสร้างรายการ ยอดสำเร็จใช้ยอดที่จ่ายจริง",["Withdrawals by creation time. Completed volume uses the amount paid.","按创建时间统计出金。成功金额使用实际支付额。"]],
+  ["ยอดเงินสำเร็จ",["Completed volume","成功交易额"]],
+  ["รวมยอดที่รับฝากและจ่ายถอนจริงของรายการ P2P ที่สำเร็จ",["Funds received and paid on completed P2P transactions.","成功 P2P 订单实际收付金额合计。"]],
+  ["อัตราสำเร็จ",["Success rate","成功率"]],
+  ["จำนวนรายการ P2P สำเร็จ หารด้วยรายการ P2P ทุกสถานะ",["Completed P2P transactions divided by P2P transactions in every status.","P2P 成功笔数除以全部状态的 P2P 笔数。"]],
+  ["เทียบวันก่อนหน้า",["Change from previous day","与前一天相比"]],
+  ["เทียบช่วงก่อนหน้า",["Change from previous period","与上期相比"]],
+  ["ช่วงที่เลือก",["Selected period","所选时段"]],
+  ["ช่วงก่อนหน้า",["Previous period","上一时段"]],
+  ["ก่อนหน้า {0}",["Previous {0}","上期 {0}"]],
+  ["ไม่มีรายการในช่วงนี้",["No activity in this period","此时段没有交易"]],
+  ["ยอดหมุนเวียน",["Turnover","交易流水"]],
+  ["ยอดขอฝากและถอนรวมกัน",["Requested deposits and withdrawals","申请入金和出金总额"]],
+  ["รวมยอดที่ขอทำรายการฝากและถอน P2P ทุกสถานะ",["Requested P2P deposit and withdrawal volume across all statuses.","全部状态的 P2P 入金及出金申请金额。"]],
+  ["ยกเลิก / หมดเวลา",["Cancelled / expired","取消 / 超时"]],
+  ["ยกเลิก {0} · หมดเวลา {1}",["{0} cancelled · {1} expired","取消 {0} · 超时 {1}"]],
+  ["นับเฉพาะสถานะยกเลิกและหมดเวลาของ P2P",["Counts P2P cancellations and expirations.","统计已取消和已超时的 P2P 交易。"]],
+  ["เวลาเฉลี่ย",["Average processing time","平均处理时间"]],
+  ["เวลาจากสร้างถึงสำเร็จของ P2P เฉพาะรายการที่มีเวลาครบ P50 และ P95 คือเปอร์เซ็นไทล์ที่ 50 และ 95",["Time from creation to completion when both timestamps exist. P50 and P95 are the 50th and 95th percentiles.","仅使用有完整时间的已成功 P2P 订单。P50 和 P95 为第 50 及第 95 百分位耗时。"]],
+  ["ผู้เล่นที่ใช้งาน",["Active players","活跃玩家"]],
+  ["นับผู้เล่นไม่ซ้ำภายในแต่ละร้าน ใช้รหัสผู้เล่นหรือชื่อลูกค้าที่บันทึกไว้",["Distinct players per merchant, identified by player ID or the recorded customer name.","按商户去重，使用玩家编号或已记录的客户名称。"]],
+  ["เทียบยอดหมุนเวียนกับช่วงก่อนหน้าที่มีจำนวนวันและเวลาเท่ากัน",["Turnover compared with the same hours over the preceding period of equal length.","与前一相同天数和时段的流水比较。"]],
+  ["ชั่วโมงที่ยอดสูงสุด",["Peak volume hour","流水最高时段"]],
+  ["ชั่วโมงที่มียอดขอฝากและถอน P2P รวมสูงสุดในช่วงที่เลือก",["Clock hour with the greatest requested P2P deposit and withdrawal volume in the selected period.","所选时段内 P2P 入金与出金合计申请额最高的小时。"]],
+  ["ยอด 7 วัน",["7-day volume","近 7 天流水"]],
+  ["ยอด 30 วัน",["30-day volume","近 30 天流水"]],
+  ["รวมยอด P2P ย้อนหลัง 7 วันถึงวันสิ้นสุดที่เลือก",["P2P volume for the seven days ending on the selected end date.","截至所选结束日的最近 7 天 P2P 流水。"]],
+  ["เดือนนี้ {0}",["Month to date {0}","本月累计 {0}"]],
+  ["ยอดย้อนหลัง 30 วัน และยอดตั้งแต่วันที่ 1 ของเดือนถึงวันสิ้นสุดที่เลือก",["Rolling 30-day volume and month-to-date volume through the selected end date.","截至所选结束日的最近 30 天流水和当月累计流水。"]],
+  ["แนวโน้ม 7 วัน",["7-day trend","7 天趋势"]],
+  ["7 วันก่อน {0}",["Previous 7 days {0}","前 7 天 {0}"]],
+  ["7 วันก่อน",["Previous 7 days","前 7 天"]],
+  ["เปรียบเทียบยอด P2P สองช่วง ช่วงละ 7 วัน",["Compares two consecutive seven-day P2P volume periods.","比较连续两个 7 天周期的 P2P 流水。"]],
+  ["สำเร็จ {0} · รอ {1} · {2}",["{0} completed · {1} open · {2}","成功 {0} · 待处理 {1} · {2}"]],
+  ["รายการฝากเข้าบัญชี Brand-Bank ยอดสำเร็จคิดจากรายการที่รับเงินแล้ว",["Deposits routed to Brand-Bank. Completed volume counts received payments.","转入品牌银行的入金，成功金额仅统计已收款订单。"]],
+  ["ช่วยถอน (Assist)",["Withdrawal assistance","协助出金"]],
+  ["งานช่วยถอนสำเร็จนับตามเวลายืนยันเครดิต งานสถานะอื่นนับตามเวลาจอง",["Completed assistance uses the credit confirmation time. Other bookings use their creation time.","协助出金成功按入账确认时间统计，其余按预订时间统计。"]],
+  ["ฝากที่รอของฉัน",["My open deposits","我的待处理入金"]],
+  ["ถอนที่รอของฉัน",["My open withdrawals","我的待处理出金"]],
+  ["รอตรวจสลิป {0}",["{0} awaiting slip review","待审凭证 {0}"]],
+  ["จับคู่แล้ว {0}",["{0} matched","已匹配 {0}"]],
+  ["คิวฝาก P2P ที่ยังเปิดอยู่ทุกวัน รวมรอโอนและรอตรวจสลิป",["Currently open P2P deposits across all dates, including transfers and slip review.","所有日期仍在等待转账或凭证审核的 P2P 入金。"]],
+  ["งานถอนที่ยังเปิดอยู่ทุกวัน ยอดคงเหลือหักส่วนที่จ่ายแล้ว",["Open withdrawals across all dates. Outstanding funds exclude the amount already paid.","所有日期尚未关闭的出金，待支付金额已扣除已付部分。"]],
+  ["คิว P2P ที่ยังเปิดอยู่ทุกวัน",["Currently open P2P work across all dates.","不限日期的当前 P2P 待处理订单。"]],
+  ["สัดส่วนของช่องทางต่อยอดจำนวนฝากสำเร็จทั้งสองช่องทาง",["Share of all completed deposits across the two channels.","该渠道占两渠道入金成功总笔数的比例。"]],
+  ["จำนวนยกเลิกและหมดเวลาหารด้วยจำนวนสำเร็จ ยกเลิก และหมดเวลาภายในช่องทางเดียวกัน",["Cancelled and expired deposits divided by completed, cancelled and expired deposits in this channel.","本渠道取消与超时笔数除以本渠道成功、取消及超时笔数之和。"]],
+  ["จำนวนรายการฝาก P2P ในกลุ่มสถานะนี้",["P2P deposit count for this outcome.","该结果的 P2P 入金笔数。"]],
+  ["จำนวนรายการฝาก Brand-Bank ในกลุ่มสถานะนี้",["Brand-Bank deposit count for this outcome.","该结果的品牌银行入金笔数。"]],
+  ["รวมจำนวนรายการฝากของทั้งสองช่องทาง",["Deposit count across both channels for this outcome.","该结果下两渠道的入金总笔数。"]],
+  ["รายการ P2P, Brand-Bank และงานช่วยถอนในช่วงที่เลือก",["P2P transactions, Brand-Bank deposits and assistance in the selected period.","所选时段的 P2P、品牌银行及协助出金记录。"]],
+  ["เปิดบริการบางส่วน",["Partially available","部分可用"]],
+  ["หยุดให้บริการ",["Unavailable","暂停服务"]],
+  ["พร้อมทั้งฝากและถอน {0} / {1} ธนาคาร",["{0} / {1} banks open for deposits and withdrawals","{0} / {1} 家银行可入金及出金"]],
+  ["สำเร็จวันนี้",["Successful today","今日成功率"]],
+  ["สำเร็จในช่วงที่เลือก",["Success this period","所选时段成功率"]],
+  ["ประกาศธนาคาร",["Bank notice","银行公告"]],
+  ["ถอนหยุดชั่วคราว",["Withdrawals paused","出金暂停"]],
+  ["ดู Live Config",["View Live Config","查看实时配置"]],
+  ["จำนวนรายการฝาก",["Deposit outcomes","入金结果"]],
+  ["ผลลัพธ์",["Outcome","结果"]],
+  ["แถวสำเร็จแสดงส่วนแบ่งของแต่ละช่องทาง แถวยกเลิกและหมดเวลาแสดงอัตราภายในช่องทางนั้น",["Success shows each channel’s share of completed deposits. Cancellation and expiry rates use each channel’s own settled outcomes.","成功行显示渠道在全部成功入金中的占比。取消及超时行显示该渠道自身的比率。"]],
+  ["{0}–{1} · ฝาก {2} · ถอน {3} · {4}",["{0}–{1} · {2} deposits · {3} withdrawals · {4}","{0}–{1} · 入金 {2} · 出金 {3} · {4}"]],
+  ["ยอด 7 วัน {0} เทียบกับ {1} ใน 7 วันก่อน",["{0} this week versus {1} in the preceding seven days.","最近 7 天为 {0}，前 7 天为 {1}。"]],
+  ["ยังไม่มียอดใน 7 วันก่อนสำหรับเปรียบเทียบ",["No volume in the preceding seven days to compare.","前 7 天无流水可供比较。"]],
+  ["รอโอนหรือแนบสลิป {0} · รอตรวจสลิป {1} · รวม {2}",["{0} awaiting transfer or upload · {1} awaiting review · {2} total","待转账或上传 {0} · 待审核 {1} · 合计 {2}"]],
+  ["คิวฝากขณะนี้",["Current deposit backlog","当前待处理入金"]],
+  ["คำแนะนำของฉัน",["My recommendations","我的建议"]],
+  ["ผลการดำเนินงาน P2P",["P2P performance","P2P 运营数据"]],
+  ["ยอดย้อนหลังและช่องทางเสริม",["Historical volume and additional channels","历史流水与其他渠道"]],
+  ["ยอดสำเร็จของรายการฝากและถอน",["Completed deposit and withdrawal volume","成功入金与出金金额"]],
+  ["คิวงานขณะนี้",["Current work queue","当前工作队列"]],
+  ["รายการทุกช่องทางที่เกิดในชั่วโมงนี้",["Activity across all channels during this clock hour.","各渠道在此小时内的全部记录。"]],
+  ["รายละเอียดงานช่วยถอน",["Assistance details","协助出金详情"]],
+  ["กลับไปยังรายการที่นำมาคำนวณ",["Back to source records","返回计算明细"]],
+  ["ช่วงวันที่ไม่ถูกต้อง",["Invalid date range","日期范围无效"]],
+  ["วันและเวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มหรือเป็นเวลาเดียวกัน",["Choose an end date and time at or after the start.","结束日期和时间不得早于开始时间。"]],
+  ["กิจกรรมรายชั่วโมง",["Hourly activity","每小时活动"]],
+  ["ยอดเงินและจำนวนรายการในแต่ละชั่วโมง",["Amount and transaction count by hour","各小时金额及笔数"]],
+  ["แท่งแสดงยอดเงิน (฿)",["Bars show amounts (฿)","柱形表示金额 (฿)"]],
+  ["เส้นประแสดงจำนวนรายการ",["Dashed lines show counts","虚线表示笔数"]],
+  ["ชั่วโมงที่แสดง",["Selected hour","所选小时"]],
+  ["ชี้หรือแตะกราฟเพื่อดูรายละเอียด ใช้ปุ่มลูกศรเพื่อเปลี่ยนชั่วโมง",["Point or tap to inspect an hour. Use the arrow keys to change the hour.","指向或点按图表查看详情，也可用方向键切换小时。"]],
+  ["ดูรายการในชั่วโมงนี้",["View this hour’s records","查看此小时明细"]],
+  ["ตอนนี้ {0}",["Now {0}","当前 {0}"]],
+  ["เลือกชุดข้อมูลเพื่อดูกราฟ",["Select a series to display","请选择需要显示的数据系列"]],
+  ["เวลาสิ้นสุดต้องไม่ก่อนเวลาเริ่ม",["End time must be at or after start time","结束时间不得早于开始时间"]],
+  ["ระบบทดลอง",["Sandbox service","模拟服务"]],
+  ["รอบเคลียร์ยอด",["Clearing window","清算时段"]],
+  ["{0}–{1} ทุกวัน อาจดึงรายการล่าช้า",["{0}–{1} daily, transaction retrieval may be delayed","每天 {0}–{1}，流水查询可能延迟"]],
+  ["ตรวจจำนวนผู้เล่นที่กลับมาทำรายการ",["Check returning player activity","查看回访玩家交易情况"]],
+  ["ตรวจยอดพร้อมจ่ายให้พอกับปริมาณที่เพิ่มขึ้น",["Check available funds for the higher volume","检查可用余额能否应对增长的交易量"]],
+  ["ติดตามยอดสัปดาห์ถัดไป",["Monitor next week’s volume","关注下周流水"]],
+  ["ติดตามรายการที่ยังไม่ส่งสลิป",["Follow up on missing slips","跟进尚未上传的凭证"]],
+  ["เปิดรายการเพื่อตรวจสลิป",["Open the records for slip review","打开订单审核凭证"]],
+  ["คิวฝากว่าง",["The deposit queue is clear","入金队列为空"]],
+  ["เตรียมยอดพร้อมจ่ายในชั่วโมงนี้",["Plan available funds for this hour","为此时段准备可支付余额"]],
+  ["ดูทั้งหมด",["View all","查看全部"]],
+  ["ค้าง {0} · รอสลิป {1} · รอตรวจ {2}",["{0} outstanding · {1} awaiting slip · {2} in review","待处理 {0} · 待交凭证 {1} · 待审核 {2}"]],
+  ["ค้าง {0} · รอจับคู่ {1} · จับคู่แล้ว {2}",["{0} outstanding · {1} awaiting match · {2} matched","待处理 {0} · 待匹配 {1} · 已匹配 {2}"]],
+  ["รหัสผู้เล่น",["Player ID","玩家编号"]],
+  ["รหัสผู้เล่น (ถ้ามี)",["Player ID (optional)","玩家编号（可选）"]],
+  ["ผู้เล่น",["Player","玩家"]],
+  ["รับหรือจ่ายจริง",["Actually received or paid","实际收付"]],
+  ["ระยะเวลาดำเนินการ",["Processing time","处理用时"]],
   ["Callback ตัวอย่างนี้รอผู้ดูแลกดลองส่งจำลอง",["This sample callback is waiting for an administrator to send it manually.","此示例回调正等待管理员手动发送。"]],
   ["งานธุรกรรม",["Transactions","交易处理"]],
   ["ติดตามระบบ",["System monitoring","运行监控"]],
@@ -1681,6 +1928,7 @@ function applyTheme(){
   const dark=theme==='dark'||(theme==='system'&&systemDark.matches);
   document.documentElement.dataset.theme=dark?'dark':'light';
   document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if(document.getElementById('performance-plot'))paintPerformancePlot();
 }
 prepareLocale();applyTheme();systemDark.addEventListener('change',applyTheme);
 
@@ -1712,7 +1960,7 @@ function seed() {
     return midnight+Math.floor(Math.max(0,now-midnight-1200000)*hour/24);
   };
   const names = ['Aster Commerce','Harbor Market'];
-  const tenants = names.map((name, i) => ({id:`M-${101+i}`,name,code:i ? 'HARBOR' : 'ASTER',status:'active',callback:`https://${i?'harbor':'aster'}.example.invalid/payment`,created:off(17)}));
+  const tenants = names.map((name, i) => ({id:`M-${101+i}`,name,code:i ? 'HARBOR' : 'ASTER',status:'active',callback:`https://${i?'harbor':'aster'}.example.invalid/payment`,created:off(40)}));
   const txs = [];
   for (let d = 6; d >= 0; d--) {
     for (let i = 0; i < 2; i++) {
@@ -1855,6 +2103,74 @@ function addStatusExamples(workspace,now) {
   });
 }
 
+// Closed demo activity supplies real source records for the historical dashboard ranges.
+function addPerformanceHistory(workspace,now){
+  const dayOffsets=[0,1,2,4,6,8,10,12,14,17,20,24,27,29];
+  const append=(list,row)=>{if(!list.some(item=>item.id===row.id))list.push(row);};
+  for(const [index,id] of ['M-101','M-102'].entries()){
+    const shop=workspace.tenants.find(item=>item.id===id);
+    if(!shop)continue;
+    const account=workspace.banks.find(b=>b.tenant===id&&b.kind==='operating');
+    const reserve=workspace.banks.find(b=>b.tenant===id&&b.kind==='reserve');
+    const payee=b=>({bank:b.bank,number:b.number,name:b.name});
+    for(const offset of dayOffsets){
+      const start=new Date(now);start.setHours(0,0,0,0);start.setDate(start.getDate()-offset);
+      const next=new Date(start);next.setDate(next.getDate()+1);
+      const dayStart=Math.max(start.getTime(),shop.created||0),span=Math.min(now,next.getTime())-dayStart;
+      if(span<=0)continue;
+      const at=fraction=>Math.floor(dayStart+span*fraction);
+      const code=id.slice(2)+'-'+isoDay(start).replaceAll('-','');
+      const amount=(615+(offset*137+index*129)%3100)*100;
+      const player='Player '+(index?'H':'A')+'-'+String(11+offset%8);
+      function payment(prefix,type,channel,value,created,status,customer=player){
+        const ref=prefix+'-'+code;
+        const closed=Math.min(now,created+(95+(offset*31)%460)*1000);
+        const row={id:ref,ref:'DEMO-'+ref,type,tenant:id,customer,amount:value,status,created,updated:closed,
+          expires:created+(type==='deposit'?10:30)*60000,token:'sample-history-'+ref,parts:[],note:'',slip:null};
+        if(status==='completed')row.settled=closed;
+        if(type==='deposit'){
+          row.routing=channel;row.sourceBank=bankNames[(index+1)%bankNames.length];row.sourceAccount='000-8-1000'+(index+1)+'-0';
+          if(channel==='fallback'){row.bankId=reserve.id;row.payee=payee(reserve);}
+          if(status==='completed')row.slip={file:ref+'.png',scenario:'match',uploaded:created,verification:'passed',inferred:value};
+        }else{
+          if(account)row.payee=payee(account);
+          row.initialExpiry=row.expires;row.finalPaid=value;row.refund=0;row.closeReason='filled';
+        }
+        append(workspace.txs,row);
+        const booked=status==='completed'?value:0;
+        append(workspace.jobs,{id:'CB-'+ref,tenant:id,tx:ref,event:type+'.'+status,status:'delivered',attempts:1,created:closed,updated:closed,durationMs:35,
+          payload:{reference:row.ref,requested:value/100,paid:booked/100,refunded:0,currency:'THB',...(channel==='fallback'?{via:'brand-bank'}:{})}});
+        return row;
+      }
+      const created=at((19+(offset*7+index*15)%62)/100);
+      const wd=payment('WH','withdrawal','match',amount,Math.max(dayStart,created-180000),'completed',player+'W');
+      const dp=payment('DH','deposit','match',amount,created,'completed');
+      wd.settled=wd.updated=dp.settled;
+      const wdCallback=workspace.jobs.find(job=>job.tx===wd.id);
+      if(wdCallback)wdCallback.created=wdCallback.updated=wd.settled;
+      dp.parts=[{tx:wd.id,amount,settled:dp.settled}];wd.parts=[{tx:dp.id,amount,settled:dp.settled}];
+      append(workspace.matches,{id:'MT-'+dp.id,tenant:id,tx:dp.id,created,parts:[{tx:wd.id,amount}]});
+      if(reserve)payment('BH','deposit','fallback',amount+13200,at((26+(offset*13+index*16)%64)/100),'completed');
+      if(offset%4===0){
+        payment('DC','deposit','queue',38500,at(.12+index*.05),'cancelled');
+        if(reserve){
+          const fallback=payment('BE','deposit','fallback',56500,at(.16+index*.06),'expired');
+          fallback.expires=Math.min(now,fallback.created+10*60000);fallback.updated=fallback.expires;
+          const callback=workspace.jobs.find(j=>j.tx===fallback.id);
+          if(callback)callback.created=callback.updated=fallback.updated;
+        }
+        const stamp=at((37+(offset*3+index*14)%48)/100);
+        const payout=payment('WA','withdrawal','assist',amount-15000,stamp,'completed',player+'A');
+        const receipt={id:'AH-'+code,tenant:id,offer:payout.id,account:account?.number||'000-0-00000-0',
+          destination:payout.payee?.number||'000-9-00000-0',bank:payout.payee?.bank||bankNames[index],amount:payout.amount,
+          created:stamp,updated:payout.settled,expires:payout.expires,status:'completed'};
+        append(workspace.assists,receipt);
+        append(workspace.adjustments,{id:'CR-'+receipt.id,tenant:id,label:'เครดิตช่วยถอน',amount:receipt.amount,created:receipt.updated,ref:receipt.id});
+      }
+    }
+  }
+}
+
 function migrateWorkspace(workspace) {
   for (const demo of demoUsers) {
     const user=workspace.users.find(u=>u.id===demo.id);
@@ -1869,6 +2185,11 @@ function migrateWorkspace(workspace) {
   if(!workspace.statusExamplesVersion){
     addStatusExamples(workspace,time());
     workspace.statusExamplesVersion=1;
+  }
+  workspace.bankNotices??=workspace.bankStatus.some(b=>b.bank===bankNames[1])?[{bank:bankNames[1],start:'23:00',end:'02:00'}]:[];
+  if(!workspace.performanceHistoryVersion){
+    addPerformanceHistory(workspace,time());
+    workspace.performanceHistoryVersion=1;
   }
   return workspace;
 }
@@ -2050,6 +2371,7 @@ function newTransaction(data, actor) {
     tx.routing='queue';tx.sourceBank=data.sourceBank||'';
     if(tx.sourceBank)tx.sourceAccount='000-8-'+String(state.seq).padStart(5,'0')+'-0';
   }
+  if(data.playerId&&String(data.playerId).trim())tx.playerId=String(data.playerId).trim();
   if(data.caseId)tx.caseId=data.caseId;
   if(data.keyId) tx.keyId=data.keyId;
   state.txs.unshift(tx);
@@ -2370,8 +2692,8 @@ function shell(content) {
       <div class="profile-menu"><div class="section-pad stack-sm"><strong translate="no">${esc(u.name)}</strong><small class="muted">${u.customRole?rawText(roleTitle(u)):esc(roleTitle(u))}</small></div>${act('เปลี่ยนรหัสผ่าน','password','','quiet','lock')}${act('ออกจากระบบ','logout','','quiet','out')}</div></details>
     </div></header><main class="content" id="main" tabindex="-1">${content}</main>${supportLauncher()}</div></div>`;
 }
-function trend(txs) {
-  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return isoDay(d);});
+function trend(txs,endDay=isoDay(time())) {
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(endDay+'T12:00');d.setDate(d.getDate()-6+i);return isoDay(d);});
   const points=days.map(key=>{
     const rows=txs.filter(t=>t.status==='completed'&&isoDay(t.created)===key);
     return {key,deposit:rows.filter(t=>t.type==='deposit').reduce((n,t)=>n+t.amount,0),withdrawal:rows.filter(t=>t.type==='withdrawal').reduce((n,t)=>n+bookedAmount(t),0)};
@@ -2381,21 +2703,481 @@ function trend(txs) {
   const axis=[high,high*.75,high*.5,high*.25,0].map(v=>v?`${Math.round(v/100000)}k`:'0');
   return `<div class="chart-area"><div class="legend row"><span class="swatch"></span> ฝาก <span class="swatch light"></span> ถอน</div><div class="chart"><div class="axis" aria-hidden="true">${axis.map(t=>`<span>${t}</span>`).join('')}</div><div class="chart-cols" role="list" aria-label="ยอดธุรกรรม 7 วัน">${points.map(p=>`<div class="chart-col" role="listitem" aria-label="${p.key} ฝาก ${fmt(p.deposit)} ถอน ${fmt(p.withdrawal)}" title="${p.key} · ฝาก ${fmt(p.deposit)} · ถอน ${fmt(p.withdrawal)}"><div class="bars"><span class="bar" style="height:${100*p.deposit/high}%"></span><span class="bar withdraw" style="height:${100*p.withdrawal/high}%"></span></div><span>${p.key.slice(8)}/${p.key.slice(5,7)}</span></div>`).join('')}</div></div></div>`;
 }
-function overview() {
-  const rows=sorted(visible(state.txs));
-  const day=isoDay(time());
-  const daily=rows.filter(t=>t.status==='completed'&&isoDay(t.created)===day);
-  const deposited=daily.filter(t=>t.type==='deposit').reduce((n,t)=>n+t.amount,0);
-  const withdrawn=daily.filter(t=>t.type==='withdrawal').reduce((n,t)=>n+bookedAmount(t),0);
-  const pending=rows.filter(t=>['pending','review','matched'].includes(t.status));
-  const total=workspaceBalance();
-  const queue=[['slips','slip','สลิปรอตรวจ',rows.filter(t=>t.status==='review').length],['withdrawals','upload','ถอนรอดำเนินการ',pending.filter(t=>t.type==='withdrawal').length],['callbacks','callback','Callback รอส่งหรือผิดพลาด',visible(state.jobs).filter(t=>t.status!=='delivered').length]];
-  const queues=queue.filter(([path])=>canPage(path)).map(([path,glyph,label,count])=>`<a href="#${path}"><span class="metric-ic">${icon(glyph)}</span><span>${label}</span><strong class="push number">${count}</strong></a>`).join('');
-  return pageHead('ภาพรวม',isAdmin()?(scope?tenantName(scope):'ยอดและรายการรวมทุกร้านค้า'):`ยอดและรายการของ ${tenantName(currentUser().tenant)}`)
-    +`<div class="metrics">${metric('เครดิตใช้ได้',fmt(total.available),`กันยอด ${fmt(total.locked)}`,'wallet')}${metric('ฝากสำเร็จวันนี้',fmt(deposited),`${daily.filter(t=>t.type==='deposit').length} รายการ`,'download')}${metric('ถอนสำเร็จวันนี้',fmt(withdrawn),`${daily.filter(t=>t.type==='withdrawal').length} รายการ`,'upload')}${metric('งานรอดำเนินการ',String(pending.length),'รวมรายการฝากและถอน','clock')}</div>`
-    +`<div class="overview-grid">${panel('ยอดธุรกรรม 7 วัน',trend(rows),'','รายการสำเร็จ · บาท')}${panel('คิวงาน',`<div class="queue-list">${queues}</div>`)}</div>`
-    +panel('รายการล่าสุด',logRows(rows.slice(0,7),txCols(true)),go('ดูรายการฝาก','deposits'));
+const performanceCacheMs=5*60000;
+const performanceChannels=[
+  {key:'deposit',label:'ฝาก P2P'},{key:'withdrawal',label:'ถอน P2P'},
+  {key:'brand',label:'Brand-Bank'},{key:'assist',label:'ช่วยถอน'}
+];
+let performancePeriod={preset:'today'},performanceDraft=null,performanceEditing=false,performanceCache=null;
+let performanceHour=null,performanceDetail=null,performanceReport=null;
+const hiddenSeries=new Set();
+const hourLabel=hour=>String(hour).padStart(2,'0')+':00';
+function perfText(pattern,...args){
+  return t(pattern).replace(/\{(\d+)\}/g,(_,i)=>String(args[i]??''));
 }
+function perfNumber(value,decimals=0){
+  return value.toLocaleString(languages[language].tag,{maximumFractionDigits:decimals});
+}
+function perfRate(part,whole){
+  return whole?perfNumber(100*part/whole,1)+'%':'—';
+}
+function perfChange(value,previous){
+  return previous?((value>previous?'+':'')+perfNumber((value-previous)*100/previous,1)+'%'):'—';
+}
+function shiftPerfDay(value,days){
+  const result=new Date(value);result.setDate(result.getDate()+days);return result.getTime();
+}
+function perfSpan(){
+  const period=performancePeriod;
+  const [from,to]=period.preset?dateRange(period.preset):[period.from,period.to];
+  const fromTime=period.fromTime||'',toTime=period.toTime||'';
+  const start=new Date(from+'T'+(fromTime||'00:00')).getTime();
+  const end=toTime?new Date(to+'T'+toTime).getTime()+60000:shiftPerfDay(new Date(to+'T00:00'),1);
+  const days=1+Math.round((Date.parse(to)-Date.parse(from))/86400000);
+  return {from,to,fromTime,toTime,start,end,days};
+}
+function periodName(span){
+  const label=datePresets.find(([key])=>key===performancePeriod.preset)?.[1];
+  const dateFormat=new Intl.DateTimeFormat(languages[language].tag,{day:'numeric',month:'short',year:'numeric'});
+  const stamp=(day,clock)=>dateFormat.format(new Date(day+'T12:00'))+(clock?' '+clock:'');
+  const dates=span.from===span.to&&!span.fromTime&&!span.toTime?stamp(span.from,''):stamp(span.from,span.fromTime)+' – '+stamp(span.to,span.toTime);
+  return (label?t(label)+' · ':'')+dates;
+}
+const perfTotal=(entries,field='amount')=>entries.reduce((n,e)=>n+e[field],0);
+const perfDuration=e=>(e.row.settled||e.row.updated)-e.row.created;
+function performanceEntries(){
+  const entries=visible(state.txs).map(row=>{
+    const playerId=String(row.playerId||row.customerId||'').trim();
+    const name=String(row.customer||'').trim().toLowerCase();
+    const player=playerId?'id/'+playerId:name?'name/'+name:'';
+    return {row,channel:brandDeposit(row)?'brand':row.type,at:row.created,amount:row.amount,
+      paid:bookedAmount(row),player:player?row.tenant+'/'+player:''};
+  });
+  for(const row of visible(state.assists)){
+    entries.push({row,channel:'assist',at:row.status==='completed'?(row.updated||row.created):row.created,
+      amount:row.amount,paid:row.status==='completed'?row.amount:0,player:''});
+  }
+  return entries.sort((a,b)=>b.at-a.at||a.row.id.localeCompare(b.row.id));
+}
+function collectPerformance(span,now){
+  const all=performanceEntries(),between=(set,start,end)=>set.filter(e=>e.at>=start&&e.at<end);
+  const isP2p=e=>e.channel==='deposit'||e.channel==='withdrawal';
+  const isOpen=e=>reportStatus(e.row)==='pending';
+  const complete=e=>e.row.status==='completed';
+  const failed=e=>['cancelled','expired'].includes(e.row.status);
+  const selected=between(all,span.start,span.end),p2p=all.filter(isP2p),active=selected.filter(isP2p);
+  const daily=channel=>selected.filter(e=>e.channel===channel);
+  const deposits=daily('deposit'),withdrawals=daily('withdrawal'),brand=daily('brand'),assists=daily('assist');
+  const finished=active.filter(complete),stopped=active.filter(failed);
+  const midnight=new Date(span.to+'T00:00').getTime();
+  const weekStart=shiftPerfDay(midnight,-6),monthStart=shiftPerfDay(midnight,-29);
+  const calendarStart=new Date(midnight);calendarStart.setDate(1);
+  const week=between(p2p,weekStart,span.end),priorWeek=between(p2p,shiftPerfDay(weekStart,-7),shiftPerfDay(span.end,-7));
+  const month=between(p2p,monthStart,span.end),mtd=between(p2p,calendarStart.getTime(),span.end);
+  const previous=between(p2p,shiftPerfDay(span.start,-span.days),shiftPerfDay(span.end,-span.days));
+  const buckets=Array.from({length:24},(_,hour)=>({hour,rows:[],channels:Object.fromEntries(performanceChannels.map(c=>[c.key,{amount:0,count:0}]))}));
+  for(const e of selected){
+    const bin=buckets[new Date(e.at).getHours()];bin.rows.push(e);
+    bin.channels[e.channel].amount+=e.amount;bin.channels[e.channel].count++;
+  }
+  let peak=null;
+  for(const bin of buckets){
+    const {deposit,withdrawal}=bin.channels;
+    const value=deposit.amount+withdrawal.amount;
+    if(value>0&&(!peak||value>peak.value))peak={bin,value};
+  }
+  const measured=finished.filter(e=>Number.isFinite(perfDuration(e))&&perfDuration(e)>=0);
+  const elapsed=measured.map(perfDuration).sort((a,b)=>a-b);
+  const seconds=ms=>ms==null?'—':perfText('{0} วินาที',perfNumber(ms/1000,1));
+  const percentile=p=>elapsed.length?elapsed[Math.ceil(elapsed.length*p)-1]:null;
+  const unique=items=>new Set(items.map(e=>e.player).filter(Boolean)).size;
+  const amount=items=>fmt(perfTotal(items)),paid=items=>fmt(perfTotal(items,'paid'));
+  const count=items=>perfNumber(items.length);
+  const countLabel=items=>perfText('{0} รายการ',count(items));
+  const doneNote=items=>perfText('สำเร็จ {0} · {1}',count(items.filter(complete)),paid(items.filter(complete)));
+  const details=new Map();
+  function metric(key,title,value,note,rows,definition,groups){
+    const result={key,title,value,note,rows,definition,groups};
+    details.set(key,result);return result;
+  }
+  const main=[
+    metric('deposits','ฝาก P2P',amount(deposits),countLabel(deposits)+' · '+doneNote(deposits),deposits,'ยอดที่ขอฝากผ่าน P2P ตามเวลาสร้างรายการ'),
+    metric('withdrawals','ถอน P2P',amount(withdrawals),countLabel(withdrawals)+' · '+doneNote(withdrawals),withdrawals,'ยอดที่ขอถอนตามเวลาสร้างรายการ ยอดสำเร็จใช้ยอดที่จ่ายจริง'),
+    metric('settled','ยอดเงินสำเร็จ',paid(finished),perfText('ฝาก {0} · ถอน {1}',paid(deposits.filter(complete)),paid(withdrawals.filter(complete))),finished,'รวมยอดที่รับฝากและจ่ายถอนจริงของรายการ P2P ที่สำเร็จ'),
+    metric('success','อัตราสำเร็จ',perfRate(finished.length,active.length),perfText('{0} จาก {1} รายการ',count(finished),count(active)),active,'จำนวนรายการ P2P สำเร็จ หารด้วยรายการ P2P ทุกสถานะ')
+  ];
+  const volume=perfTotal(active),prevVolume=perfTotal(previous),diff=volume-prevVolume;
+  const comparison=span.days===1?'เทียบวันก่อนหน้า':'เทียบช่วงก่อนหน้า';
+  const comparisons=[{label:'ช่วงที่เลือก',rows:active},{label:'ช่วงก่อนหน้า',rows:previous}];
+  const peakNote=peak?perfText('ฝาก {0} · ถอน {1} · {2}',perfNumber(peak.bin.channels.deposit.count),perfNumber(peak.bin.channels.withdrawal.count),fmt(peak.value)):t('ไม่มีรายการในช่วงนี้');
+  const operations=[
+    metric('turnover','ยอดหมุนเวียน',fmt(volume),t('ยอดขอฝากและถอนรวมกัน'),active,'รวมยอดที่ขอทำรายการฝากและถอน P2P ทุกสถานะ'),
+    metric('stopped','ยกเลิก / หมดเวลา',count(stopped),perfText('ยกเลิก {0} · หมดเวลา {1}',count(stopped.filter(e=>e.row.status==='cancelled')),count(stopped.filter(e=>e.row.status==='expired'))),stopped,'นับเฉพาะสถานะยกเลิกและหมดเวลาของ P2P'),
+    metric('duration','เวลาเฉลี่ย',seconds(elapsed.length?elapsed.reduce((s,v)=>s+v,0)/elapsed.length:null),'P50 '+seconds(percentile(.5))+' · P95 '+seconds(percentile(.95)),measured,'เวลาจากสร้างถึงสำเร็จของ P2P เฉพาะรายการที่มีเวลาครบ P50 และ P95 คือเปอร์เซ็นไทล์ที่ 50 และ 95'),
+    metric('players','ผู้เล่นที่ใช้งาน',perfNumber(unique(active)),perfText('ฝาก {0} · ถอน {1}',perfNumber(unique(deposits)),perfNumber(unique(withdrawals))),active.filter(e=>e.player),'นับผู้เล่นไม่ซ้ำภายในแต่ละร้าน ใช้รหัสผู้เล่นหรือชื่อลูกค้าที่บันทึกไว้'),
+    metric('previous',comparison,(diff<0?'−':diff>0?'+':'')+fmt(Math.abs(diff)),perfChange(volume,prevVolume)+' · '+perfText('ก่อนหน้า {0}',fmt(prevVolume)),[...active,...previous],'เทียบยอดหมุนเวียนกับช่วงก่อนหน้าที่มีจำนวนวันและเวลาเท่ากัน',comparisons),
+    metric('peak','ชั่วโมงที่ยอดสูงสุด',peak?hourLabel(peak.bin.hour):'—',peakNote,peak?peak.bin.rows.filter(isP2p):[],'ชั่วโมงที่มียอดขอฝากและถอน P2P รวมสูงสุดในช่วงที่เลือก')
+  ];
+  const weekVolume=perfTotal(week),priorVolume=perfTotal(priorWeek);
+  const history=[
+    metric('week','ยอด 7 วัน',fmt(weekVolume),perfText('เฉลี่ย {0} ต่อวัน',fmt(Math.round(weekVolume/7))),week,'รวมยอด P2P ย้อนหลัง 7 วันถึงวันสิ้นสุดที่เลือก'),
+    metric('month','ยอด 30 วัน',amount(month),countLabel(month)+' · '+perfText('เดือนนี้ {0}',amount(mtd)),month,'ยอดย้อนหลัง 30 วัน และยอดตั้งแต่วันที่ 1 ของเดือนถึงวันสิ้นสุดที่เลือก', [{label:'30 วัน',rows:month},{label:'เดือนนี้',rows:mtd}]),
+    metric('trend','แนวโน้ม 7 วัน',perfChange(weekVolume,priorVolume),perfText('7 วันก่อน {0}',fmt(priorVolume)),[...week,...priorWeek],'เปรียบเทียบยอด P2P สองช่วง ช่วงละ 7 วัน', [{label:'7 วัน',rows:week},{label:'7 วันก่อน',rows:priorWeek}]),
+    metric('brand','บัญชีแบรนด์',countLabel(brand),perfText('สำเร็จ {0} · รอ {1} · {2}',count(brand.filter(complete)),count(brand.filter(isOpen)),paid(brand.filter(complete))),brand,'รายการฝากเข้าบัญชี Brand-Bank ยอดสำเร็จคิดจากรายการที่รับเงินแล้ว'),
+    metric('assist','ช่วยถอน (Assist)',countLabel(assists),doneNote(assists),assists,'งานช่วยถอนสำเร็จนับตามเวลายืนยันเครดิต งานสถานะอื่นนับตามเวลาจอง')
+  ];
+  const open=p2p.filter(isOpen),openDeposits=open.filter(e=>e.channel==='deposit'),openWithdrawals=open.filter(e=>e.channel==='withdrawal');
+  const waitingSlips=openDeposits.filter(e=>e.row.status==='review');
+  const wdDue=openWithdrawals.reduce((s,e)=>s+e.amount-e.paid,0);
+  const pendingDeposit=metric('pending-deposit','ฝากที่รอของฉัน',countLabel(openDeposits),perfText('ค้าง {0} · รอสลิป {1} · รอตรวจ {2}',amount(openDeposits),perfNumber(openDeposits.length-waitingSlips.length),count(waitingSlips)),openDeposits,'คิวฝาก P2P ที่ยังเปิดอยู่ทุกวัน รวมรอโอนและรอตรวจสลิป');
+  const pendingWithdrawal=metric('pending-withdrawal','ถอนที่รอของฉัน',countLabel(openWithdrawals),perfText('ค้าง {0} · รอจับคู่ {1} · จับคู่แล้ว {2}',fmt(wdDue),count(openWithdrawals.filter(e=>e.row.status==='pending')),count(openWithdrawals.filter(e=>e.row.status==='matched'))),openWithdrawals,'งานถอนที่ยังเปิดอยู่ทุกวัน ยอดคงเหลือหักส่วนที่จ่ายแล้ว');
+  metric('open','งานรอดำเนินการ',countLabel(open),t('รวมรายการฝากและถอน'),open,'คิว P2P ที่ยังเปิดอยู่ทุกวัน');
+  const comparisonRows=[['complete','สำเร็จ',complete],['unsuccessful','ยกเลิก / หมดเวลา',failed]].map(([key,title,pick])=>{
+    const p=deposits.filter(pick),b=brand.filter(pick),n=p.length+b.length;
+    const pBase=key==='complete'?[...p,...b]:deposits.filter(e=>complete(e)||failed(e));
+    const bBase=key==='complete'?pBase:brand.filter(e=>complete(e)||failed(e));
+    const ratioRule=key==='complete'?'สัดส่วนของช่องทางต่อยอดจำนวนฝากสำเร็จทั้งสองช่องทาง':'จำนวนยกเลิกและหมดเวลาหารด้วยจำนวนสำเร็จ ยกเลิก และหมดเวลาภายในช่องทางเดียวกัน';
+    const drill=(tag,label,value,items,note,rule)=>metric(key+'-'+tag,label,value,note,items,rule);
+    return {key,title,cells:[
+      drill('p2p','ฝาก P2P',count(p),p,t(title),'จำนวนรายการฝาก P2P ในกลุ่มสถานะนี้'),
+      drill('brand','Brand-Bank',count(b),b,t(title),'จำนวนรายการฝาก Brand-Bank ในกลุ่มสถานะนี้'),
+      drill('total','รวม',perfNumber(n),[...p,...b],t(title),'รวมจำนวนรายการฝากของทั้งสองช่องทาง'),
+      drill('p2p-rate','% P2P',perfRate(p.length,pBase.length),pBase,count(p)+' / '+count(pBase),ratioRule),
+      drill('brand-rate','% Brand-Bank',perfRate(b.length,bBase.length),bBase,count(b)+' / '+count(bBase),ratioRule)
+    ]};
+  });
+  metric('all','รายการทั้งหมด',countLabel(selected),periodName(span),selected,'รายการ P2P, Brand-Bank และงานช่วยถอนในช่วงที่เลือก');
+  return {span,now,selected,active,main,operations,history,open,openDeposits,waitingSlips,pendingDeposit,pendingWithdrawal,
+    weekVolume,priorVolume,peak,buckets,comparisonRows,details,weekTx:between(all,weekStart,span.end).filter(e=>e.channel!=='assist').map(e=>e.row)};
+}
+function currentPerformance(){
+  const now=time(),span=perfSpan();
+  const key=[signedIn,scope,language,state.revision,span.start,span.end,performancePeriod.preset].join('|');
+  if(!performanceCache||performanceCache.key!==key||now-performanceCache.data.now>=performanceCacheMs){
+    performanceCache={key,revision:state.revision,data:collectPerformance(span,now)};
+  }
+  return performanceCache.data;
+}
+
+let relativeClock,relativeLanguage;
+function perfAge(stamp){
+  if(relativeLanguage!==language){
+    relativeLanguage=language;relativeClock=new Intl.RelativeTimeFormat(languages[language].tag,{numeric:'always'});
+  }
+  const secs=Math.max(0,Math.floor((time()-stamp)/1000));
+  const [n,unit]=secs<60?[secs,'second']:secs<3600?[Math.floor(secs/60),'minute']:secs<86400?[Math.floor(secs/3600),'hour']:[Math.floor(secs/86400),'day'];
+  return relativeClock.format(-n,unit);
+}
+function perfControls(span){
+  const opts=[...datePresets.slice(0,5),['custom','กำหนดเอง']];
+  const draft=performanceDraft||span;
+  return `<section class="section perf-controls" aria-label="${esc(t('ช่วงเวลาของแดชบอร์ด'))}">
+    <div class="perf-range-line"><div class="perf-range-label">${icon('clock')}<div><strong>ช่วงเวลา</strong><small>${esc(periodName(span))} · ${esc(perfText('{0} วัน',perfNumber(span.days)))}</small></div></div>
+    ${choiceGroup({key:'dashboard-period',label:'ช่วงเวลาของแดชบอร์ด',action:'perf-period',options:opts,active:performanceEditing?'custom':performancePeriod.preset||'custom'})}</div>
+    ${performanceEditing?`<form id="performance-range" class="perf-range-form">
+      ${input('วันที่เริ่ม','from',{type:'date',value:draft.from})}${input('เวลาเริ่ม','fromTime',{type:'time',value:draft.fromTime||'',required:false})}
+      ${input('วันที่สิ้นสุด','to',{type:'date',value:draft.to})}${input('เวลาสิ้นสุด','toTime',{type:'time',value:draft.toTime||'',required:false})}
+      <button class="btn primary" type="submit">${icon('search')}ดูผล</button>
+      <p class="notice error" id="perf-period-error" role="alert" hidden></p></form>`:''}</section>`;
+}
+function perfMetric(m,large=false){
+  return `<button type="button" class="perf-metric${large?' major':''}" data-action="perf-detail" data-id="${esc(m.key)}" title="${esc(t(m.definition))}">
+    <span class="perf-metric-label">${esc(t(m.title))}${icon('info')}</span><strong class="metric-value">${esc(m.value)}</strong><small>${esc(m.note)}</small></button>`;
+}
+function clearingNotice(bank){
+  const notice=state.bankNotices?.find(n=>n.bank===bank);
+  return notice?perfText('{0}–{1} ทุกวัน อาจดึงรายการล่าช้า',notice.start,notice.end):'';
+}
+function bankSummary(){
+  const banks=state.bankStatus,ready=banks.filter(b=>b.status==='available'&&b.withdraw!==false);
+  const interrupted=banks.filter(b=>!ready.includes(b));
+  const label=!banks.length?'ไม่มีรายงาน':!ready.length?'หยุดให้บริการ':interrupted.length?'เปิดบริการบางส่วน':'ออนไลน์';
+  return {banks,ready,interrupted,label,signal:!banks.length?'unknown':!ready.length?'down':interrupted.length?'attention':''};
+}
+function perfPulse(data){
+  const bank=bankSummary(),notices=bank.interrupted.map(b=>t(b.bank)+' · '+t(b.status==='maintenance'?'ปิดปรับปรุง':'ถอนหยุดชั่วคราว'));
+  for(const b of bank.banks){const schedule=clearingNotice(b.bank);if(schedule)notices.push(t(b.bank)+' · '+t('รอบเคลียร์ยอด')+' '+schedule);}
+  function item(action,key,label,value,note,glyph,mark=''){
+    return `<button class="perf-pulse-item" type="button" data-action="${action}" data-id="${key}">
+      <span class="perf-pulse-label">${icon(glyph)}${esc(t(label))}</span>
+      <strong>${mark}${esc(value)}</strong><small>${esc(note)}</small></button>`;
+  }
+  return `<div class="perf-pulse">
+    ${item('perf-system','','ระบบทดลอง',t(bank.label),perfText('พร้อมทั้งฝากและถอน {0} / {1} ธนาคาร',bank.ready.length,bank.banks.length),'pulse','<i class="system-light '+bank.signal+'"></i>')}
+    ${item('perf-detail','pending-withdrawal',data.pendingWithdrawal.title,data.pendingWithdrawal.value,data.pendingWithdrawal.note,'upload')}
+    ${item('perf-detail','pending-deposit',data.pendingDeposit.title,data.pendingDeposit.value,data.pendingDeposit.note,'download')}
+    ${item('perf-detail','success',performancePeriod.preset==='today'?'สำเร็จวันนี้':'สำเร็จในช่วงที่เลือก',data.main[3].value,data.main[3].note,'check')}
+    </div>${notices.length?`<div class="perf-announcement">${icon('info')}<strong>ประกาศธนาคาร</strong><span>${esc(notices.join(' / '))}</span></div>`:''}`;
+}
+function perfSystem(){
+  const bank=bankSummary();
+  dialog('สถานะธนาคารในระบบทดลอง',logRows(bank.banks,[['ธนาคาร',b=>esc(b.bank)],['ฝาก',b=>badge(b.status)],['ถอน',b=>badge(b.withdraw===false?'maintenance':b.status)],['รอบเคลียร์ยอด',b=>esc(clearingNotice(b.bank)||'—')],['อัปเดต',b=>date(b.updated)]]),
+    {wide:true,actions:canPage('bank-status')?go('ดู Live Config','bank-status','pulse'):''});
+}
+function perfCompare(data){
+  const labels=['ผลลัพธ์','ฝาก P2P','Brand-Bank','รวม','% P2P','% Brand-Bank'];
+  return panel('จำนวนรายการฝาก',`<div class="perf-compare"><table><thead><tr>${labels.map(x=>`<th scope="col">${esc(t(x))}</th>`).join('')}</tr></thead><tbody>
+    ${data.comparisonRows.map(row=>`<tr><th scope="row"><span class="perf-result-icon ${row.key}">${icon(row.key==='complete'?'check':'close')}</span>${esc(t(row.title))}</th>
+      ${row.cells.map((m,i)=>`<td data-label="${esc(t(labels[i+1]))}"><button type="button" class="perf-cell" data-action="perf-detail" data-id="${m.key}" aria-label="${esc([t(row.title),t(labels[i+1]),m.value].join(' · '))}">${esc(m.value)}</button></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div><p class="perf-footnote">แถวสำเร็จแสดงส่วนแบ่งของแต่ละช่องทาง แถวยกเลิกและหมดเวลาแสดงอัตราภายในช่องทางนั้น</p>`,'',periodName(data.span));
+}
+function perfRecordButton(e){
+  const routeFor=e.channel==='assist'?'assist':e.row.type==='withdrawal'?'withdrawals':'deposits';
+  return canPage(routeFor)?`<button type="button" class="link-button mono" data-action="perf-record" data-id="${esc(e.row.id)}">${esc(e.row.id)}</button>`:rawText(e.row.id);
+}
+function perfTable(rows,relative=false,key=''){
+  return logRows(rows,[
+    ['เลขรายการ',e=>perfRecordButton(e)+(e.row.ref&&e.row.ref!==e.row.id?`<small class="cell-sub mono">${esc(e.row.ref)}</small>`:'')],
+    ['ประเภท',e=>esc(t(performanceChannels.find(c=>c.key===e.channel).label))],
+    ...(!relative&&isAdmin()&&!scope?[['ร้านค้า',e=>tenantText(e.row.tenant)]]:[]),
+    ...(key==='players'?[['ผู้เล่น',e=>rawText(e.row.playerId||e.row.customerId||e.row.customer||'—')]]:[]),
+    ['จำนวนเงิน',e=>`<strong class="number">${esc(fmt(e.amount))}</strong>`],
+    ...(['settled','deposits','withdrawals','assist','brand','pending-withdrawal'].includes(key)?[['รับหรือจ่ายจริง',e=>esc(fmt(e.paid))]]:[]),
+    ...(key==='pending-withdrawal'?[['คงเหลือ',e=>esc(fmt(e.amount-e.paid))]]:[]),
+    ...(key==='duration'?[['ระยะเวลาดำเนินการ',e=>esc(perfText('{0} วินาที',perfNumber(perfDuration(e)/1000,1)))]]:[]),
+    ['สถานะ',e=>badge(e.row.status)],
+    ['เวลา',e=>`<time datetime="${new Date(e.at).toISOString()}" title="${esc(date(e.at))}"${relative?' data-perf-time="'+e.at+'"':''}>${esc(relative?perfAge(e.at):date(e.at))}</time>`]
+  ]);
+}
+function perfInsights(data){
+  const {peak,priorVolume,weekVolume,openDeposits,waitingSlips}=data;
+  const peakInfo=peak?perfText('{0}–{1} · ฝาก {2} · ถอน {3} · {4}',hourLabel(peak.bin.hour),hourLabel((peak.bin.hour+1)%24),peak.bin.channels.deposit.count,peak.bin.channels.withdrawal.count,fmt(peak.value)):t('ไม่มีรายการในช่วงนี้');
+  const trendInfo=priorVolume?perfText('ยอด 7 วัน {0} เทียบกับ {1} ใน 7 วันก่อน',fmt(weekVolume),fmt(priorVolume)):t('ยังไม่มียอดใน 7 วันก่อนสำหรับเปรียบเทียบ');
+  const waitInfo=perfText('รอโอนหรือแนบสลิป {0} · รอตรวจสลิป {1} · รวม {2}',openDeposits.length-waitingSlips.length,waitingSlips.length,fmt(perfTotal(openDeposits)));
+  const trendAction=weekVolume<priorVolume?'ตรวจจำนวนผู้เล่นที่กลับมาทำรายการ':weekVolume>priorVolume?'ตรวจยอดพร้อมจ่ายให้พอกับปริมาณที่เพิ่มขึ้น':'ติดตามยอดสัปดาห์ถัดไป';
+  const waitAction=openDeposits.length>waitingSlips.length?'ติดตามรายการที่ยังไม่ส่งสลิป':waitingSlips.length?'เปิดรายการเพื่อตรวจสลิป':'คิวฝากว่าง';
+  const items=[['peak','ชั่วโมงที่ยอดสูงสุด',peakInfo+(peak?' · '+t('เตรียมยอดพร้อมจ่ายในชั่วโมงนี้'):''),'clock'],
+    ['trend','แนวโน้ม 7 วัน',(priorVolume?perfChange(weekVolume,priorVolume)+' · ':'')+trendInfo+(priorVolume?' · '+t(trendAction):''),'report'],
+    ['pending-deposit','คิวฝากขณะนี้',waitInfo+' · '+t(waitAction),'slip']];
+  return `<section class="section perf-insights"><div class="section-head"><h2>คำแนะนำของฉัน</h2><span class="perf-count">3</span></div>
+    <div class="perf-insight-list">${items.map(([key,title,note,glyph])=>`<button type="button" data-action="perf-detail" data-id="${key}">${icon(glyph)}<span><strong>${esc(t(title))}</strong><small>${esc(note)}</small></span>${icon('chevron')}</button>`).join('')}</div>
+    ${canPage('reports')||canPage('withdraw-report')?`<div class="perf-report-links">${canPage('reports')?act('รายงานฝาก P2P','perf-report','reports','','report'):''}${canPage('withdraw-report')?act('รายงานถอน P2P','perf-report','withdraw-report','','report'):''}</div>`:''}</section>`;
+}
+function performanceBody(data){
+  const balance=workspaceBalance();
+  const queues=[['slips','slip','สลิปรอตรวจ',visible(state.txs).filter(e=>e.status==='review').length],['withdrawals','upload','ถอนรอดำเนินการ',data.pendingWithdrawal.rows.length],
+    ['callbacks','callback','Callback รอส่งหรือผิดพลาด',visible(state.jobs).filter(e=>e.status!=='delivered').length]];
+  const queueLinks=queues.filter(([path])=>canPage(path)).map(([path,glyph,label,count])=>`<a href="#${path}"><span class="metric-ic">${icon(glyph)}</span><span>${esc(t(label))}</span><strong class="push number">${count}</strong></a>`).join('');
+  return perfPulse(data)
+    +`<section class="section perf-kpis"><div class="section-head"><div><h2>ผลการดำเนินงาน P2P</h2><p class="muted small">${esc(periodName(data.span))}</p></div></div>
+      <div class="perf-leads">${data.main.map(m=>perfMetric(m,true)).join('')}</div>
+      <div class="perf-operations">${data.operations.map(m=>perfMetric(m)).join('')}</div></section>
+      <section class="section"><div class="section-head"><h2>ยอดย้อนหลังและช่องทางเสริม</h2></div><div class="perf-history">${data.history.map(m=>perfMetric(m)).join('')}</div></section>`
+    +perfCompare(data)+perfChart(data)
+    +`<div class="perf-bottom">${panel('รายการล่าสุด',perfTable(data.selected.slice(0,6),true),act('ดูทั้งหมด','perf-detail','all','','list'),periodName(data.span))}${perfInsights(data)}</div>
+      <div class="overview-grid perf-existing">${panel('ยอดธุรกรรม 7 วัน',trend(data.weekTx,data.span.to),'','ยอดสำเร็จของรายการฝากและถอน')}
+        ${panel('คิวงานขณะนี้',`<div class="perf-wallet"><span>เครดิตใช้ได้</span><strong class="metric-value">${esc(fmt(balance.available))}</strong><small>${esc(perfText('กันยอด {0}',fmt(balance.locked)))}</small></div>
+        <div class="queue-list">${queueLinks}<button type="button" class="perf-open" data-action="perf-detail" data-id="open">${esc(t('งานรอดำเนินการ'))}<b>${data.open.length}</b></button></div>`,canPage('wallet')?go('กระเป๋าเครดิต','wallet','wallet'):'')}</div>`;
+}
+function overview(){
+  const data=currentPerformance();
+  const who=scope?tenantName(scope):isAdmin()?t('ทุกร้านค้า'):tenantName(currentUser().tenant);
+  return `<div class="performance"><header class="perf-heading"><div><h1>ภาพรวมการทำงาน</h1><p>${rawText(who)}<span aria-hidden="true"> · </span>${esc(t('ข้อมูลทดลองในเครื่อง'))}</p></div>
+    <div class="perf-sync"><div><strong data-perf-sync>${esc(perfText('อัปเดต {0}',perfAge(data.now)))}</strong><small>แคช 5 นาที</small></div>${act('รีเฟรช','perf-refresh','','primary','refresh')}</div></header>
+    ${perfControls(data.span)}<div id="performance-body" data-loaded="${data.now}">${performanceBody(data)}</div></div>`;
+}
+function perfDetailModel(key,data){
+  if(key.startsWith('hour-')){
+    const bin=data.buckets[Number(key.slice(5))];if(!bin)return null;
+    return {title:'กิจกรรมรายชั่วโมง',value:hourLabel(bin.hour),note:periodName(data.span),rows:bin.rows,definition:'รายการทุกช่องทางที่เกิดในชั่วโมงนี้'};
+  }
+  return data.details.get(key);
+}
+function showPerfDetail(key,page=1,group=null){
+  const data=currentPerformance(),m=perfDetailModel(key,data);
+  assert(m,'ไม่พบรายการ');
+  const chosen=Number.isInteger(group)?m.groups?.[group]:null;
+  const sortedRows=[...(chosen?.rows||m.rows)].sort((a,b)=>b.at-a.at||a.row.id.localeCompare(b.row.id));
+  const pages=Math.max(1,Math.ceil(sortedRows.length/12));page=Math.min(pages,Math.max(1,page));
+  performanceDetail={key,page,group};
+  const groups=m.groups?`<div class="perf-drill-groups">${m.groups.map((g,i)=>`<button type="button" data-action="perf-group" data-id="${i}" aria-pressed="${chosen===g||!chosen&&g.rows===m.rows}"><span>${esc(t(g.label))}</span><strong>${esc(fmt(perfTotal(g.rows)))}</strong><small>${esc(perfText('{0} รายการ',perfNumber(g.rows.length)))}</small></button>`).join('')}</div>`:'';
+  const pager=(label,n,disabled)=>`<button type="button" class="btn compact" data-action="perf-page" data-id="${n}"${disabled?' disabled':''}>${esc(t(label))}</button>`;
+  const body=`<div class="perf-detail-summary"><strong>${esc(m.value)}</strong><span>${esc(m.note)}</span><p>${esc(t(m.definition))}</p></div>${groups}
+    ${perfTable(sortedRows.slice((page-1)*12,page*12),false,key)}<div class="table-foot row space"><span>${esc(perfText('{0} รายการ · หน้า {1} / {2}',perfNumber(sortedRows.length),page,pages))}</span>
+    ${pages>1?`<div class="row">${pager('ก่อนหน้า',page-1,page===1)}${pager('ถัดไป',page+1,page===pages)}</div>`:''}</div>`;
+  dialog(t(m.title),body,{wide:true});
+}
+function showPerfRecord(id){
+  const data=currentPerformance();
+  const prior=modal.open?performanceDetail:null;
+  const assist=visible(state.assists).find(row=>row.id===id);
+  if(assist){
+    assert(canPage('assist'),'บัญชีนี้ไม่มีสิทธิ์เปิดรายการนี้');
+    dialog(t('รายละเอียดงานช่วยถอน'),`<div class="detail-grid">${info('รายการ',rawText(assist.id))}${info('รายการถอน',rawText(assist.offer))}
+      ${info('ร้านค้า',tenantText(assist.tenant))}${info('สถานะ',badge(assist.status))}${info('จำนวนเงิน',esc(fmt(assist.amount)))}
+      ${info('บัญชีต้นทาง',rawText(assist.account||'—'))}${info('บัญชีปลายทาง',rawText(assist.destination||'—'))}
+      ${info('สร้างเมื่อ',esc(date(assist.created)))}${info('อัปเดต',esc(date(assist.updated||assist.created)))}</div>`,{wide:true});
+  }else{
+    const row=visible(state.txs).find(tx=>tx.id===id);
+    assert(row&&canPage(row.type==='deposit'?'deposits':'withdrawals'),'บัญชีนี้ไม่มีสิทธิ์เปิดรายการนี้');
+    transactionDialog(id);
+  }
+  if(prior&&perfDetailModel(prior.key,data))modal.querySelector('.dialog-body').insertAdjacentHTML('afterbegin',act(t('กลับไปยังรายการที่นำมาคำนวณ'),'perf-back','','compact','list'));
+}
+function choosePerformancePeriod(key){
+  if(key==='custom'){
+    performanceEditing=true;performanceDraft=performanceDraft||{...perfSpan()};
+  }else{
+    assert(datePresets.some(([value])=>key===value),'ช่วงวันที่ไม่ถูกต้อง');
+    performancePeriod={preset:key};performanceEditing=false;performanceDraft=null;performanceHour=null;
+  }
+  render();
+  if(key==='custom')document.querySelector('#performance-range [name=from]')?.focus({preventScroll:true});
+}
+function applyPerformancePeriod(form){
+  const draft=Object.fromEntries(new FormData(form));
+  const start=new Date(draft.from+'T'+(draft.fromTime||'00:00')).getTime();
+  const end=new Date(draft.to+'T'+(draft.toTime||'23:59')).getTime();
+  if(!Number.isFinite(start)||!Number.isFinite(end)||end<start){
+    const error=form.querySelector('#perf-period-error');error.hidden=false;error.textContent=t('วันและเวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มหรือเป็นเวลาเดียวกัน');
+    form.elements.to.focus();return;
+  }
+  performancePeriod={...draft,preset:''};performanceDraft={...draft};performanceHour=null;render();
+  document.querySelector('#performance-range button[type=submit]')?.focus({preventScroll:true});
+}
+function goPerformanceReport(routeId){
+  assert(canPage(routeId)&&['reports','withdraw-report'].includes(routeId),'บัญชีนี้ไม่มีสิทธิ์เปิดรายการนี้');
+  performanceReport={route:routeId,...perfSpan()};goto(routeId);
+}
+
+function selectedPerfHour(data){
+  if(performanceHour!==null)return performanceHour;
+  const now=time();return now>=data.span.start&&now<data.span.end?new Date(now).getHours():(data.peak?.bin.hour??0);
+}
+function perfHourReadout(bin){
+  return performanceChannels.map(({key,label})=>`<div><span>${esc(t(label))}</span><strong>${esc(fmt(bin.channels[key].amount))}</strong><small>${esc(perfText('{0} รายการ',perfNumber(bin.channels[key].count)))}</small></div>`).join('');
+}
+function perfChart(data){
+  const hour=selectedPerfHour(data);
+  const toggles=performanceChannels.map(({key,label})=>`<fieldset class="perf-series" style="--series:var(--plot-${key})"><legend><i></i>${esc(t(label))}</legend>
+    ${[['amount','ยอดเงิน'],['count','จำนวน']].map(([measure,title])=>`<label><input type="checkbox" data-perf-series="${key}-${measure}" aria-label="${esc(t(label)+' · '+t(title))}"${hiddenSeries.has(key+'-'+measure)?'':' checked'}>${esc(t(title))}</label>`).join('')}</fieldset>`).join('');
+  const options=data.buckets.map(b=>opt(String(b.hour),hourLabel(b.hour),String(hour))).join('');
+  return `<section class="section perf-chart"><div class="section-head"><div><h2>กิจกรรมรายชั่วโมง</h2><p class="muted small">${esc(t('ยอดเงินและจำนวนรายการในแต่ละชั่วโมง'))} · ${esc(periodName(data.span))}</p></div></div>
+    <div class="perf-series-grid">${toggles}</div>
+    <div class="perf-plot-key"><span>${icon('report')}แท่งแสดงยอดเงิน (฿)</span><span>เส้นประแสดงจำนวนรายการ</span></div>
+    <div class="perf-plot"><canvas id="performance-plot" tabindex="0" role="slider" aria-label="ชั่วโมงที่แสดง" aria-valuemin="0" aria-valuemax="23" aria-valuenow="${hour}" aria-valuetext="${hourLabel(hour)}" aria-describedby="perf-chart-help"></canvas></div>
+    <p id="perf-chart-help" class="perf-footnote">ชี้หรือแตะกราฟเพื่อดูรายละเอียด ใช้ปุ่มลูกศรเพื่อเปลี่ยนชั่วโมง</p>
+    <div class="perf-hour-readout"><div class="perf-hour-line"><label><span>ชั่วโมงที่แสดง</span><select id="performance-hour">${options}</select></label>
+      <button type="button" class="btn compact" id="perf-hour-detail" data-action="perf-detail" data-id="hour-${hour}">${icon('list')}ดูรายการในชั่วโมงนี้</button></div>
+    <div class="perf-hour-values" id="performance-hour-values">${perfHourReadout(data.buckets[hour])}</div></div></section>`;
+}
+let performancePlotObserver=null;
+const perfPlotMargin={left:57,right:35,top:26,bottom:29};
+function paintPerformancePlot(){
+  const canvas=document.getElementById('performance-plot');if(!canvas||!performanceCache)return;
+  const data=performanceCache.data,ctx=canvas.getContext('2d');if(!ctx)return;
+  const width=canvas.clientWidth,height=canvas.clientHeight;if(!width||!height)return;
+  const ratio=Math.min(2,window.devicePixelRatio||1);
+  if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){
+    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+  }
+  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
+  const styles=getComputedStyle(canvas),color=key=>styles.getPropertyValue(key).trim();
+  const series=performanceChannels.map(c=>({...c,color:color('--plot-'+c.key),money:!hiddenSeries.has(c.key+'-amount'),counts:!hiddenSeries.has(c.key+'-count')}));
+  const m=perfPlotMargin,base=height-m.bottom,innerW=width-m.left-m.right,dy=base-m.top,dx=innerW/24;
+  const center=h=>m.left+(h+.5)*dx;
+  const top=(n,max)=>base-(n/max)*dy;
+  const ceiling=(n,min)=>{const unit=Math.max(min,10**Math.floor(Math.log10(Math.max(n/4,min))));return Math.max(unit,Math.ceil(n/(4*unit))*unit)*4;};
+  let largestAmount=0,largestCount=0;
+  for(const b of data.buckets)for(const s of series){
+    if(s.money)largestAmount=Math.max(largestAmount,b.channels[s.key].amount/100);
+    if(s.counts)largestCount=Math.max(largestCount,b.channels[s.key].count);
+  }
+  const maxAmount=ceiling(largestAmount,1),maxCount=ceiling(largestCount,1);
+  const format=new Intl.NumberFormat(languages[language].tag,{notation:'compact',maximumFractionDigits:1});
+  ctx.font='12px '+styles.fontFamily;ctx.lineWidth=1;ctx.textBaseline='middle';
+  const current=time(),live=current>=data.span.start&&current<data.span.end?new Date(current).getHours():-1;
+  const selected=selectedPerfHour(data);
+  ctx.fillStyle=color('--hover');ctx.fillRect(m.left+selected*dx,m.top,dx,dy);
+  for(let row=0;row<=4;row++){
+    const y=base-dy*row/4;ctx.strokeStyle=color('--divider');ctx.setLineDash(row?[3,4]:[]);
+    ctx.beginPath();ctx.moveTo(m.left,y+.5);ctx.lineTo(width-m.right,y+.5);ctx.stroke();
+    ctx.fillStyle=color('--muted');ctx.textAlign='right';ctx.fillText(format.format(maxAmount*row/4),m.left-7,y);
+    ctx.textAlign='left';ctx.fillText(format.format(maxCount*row/4),width-m.right+6,y);
+  }
+  ctx.setLineDash([]);
+  const money=series.filter(s=>s.money);
+  const barWidth=Math.min(10,dx*.85/(money.length||1));
+  data.buckets.forEach(b=>money.forEach((s,i)=>{
+    const value=b.channels[s.key].amount;if(!value)return;
+    const y=top(value/100,maxAmount);ctx.fillStyle=s.color;
+    ctx.fillRect(center(b.hour)+(i-money.length/2)*barWidth,y,Math.max(1,barWidth-.5),Math.max(1,base-y));
+  }));
+  for(const s of series.filter(s=>s.counts)){
+    if(!data.buckets.some(b=>b.channels[s.key].count))continue;
+    ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=1.7;ctx.setLineDash([4,3]);ctx.beginPath();
+    data.buckets.forEach((b,i)=>{const y=top(b.channels[s.key].count,maxCount);if(i)ctx.lineTo(center(b.hour),y);else ctx.moveTo(center(b.hour),y);});ctx.stroke();
+    ctx.setLineDash([]);
+    for(const b of data.buckets.filter(b=>b.channels[s.key].count)){ctx.beginPath();ctx.arc(center(b.hour),top(b.channels[s.key].count,maxCount),2.7,0,2*Math.PI);ctx.fill();}
+  }
+  ctx.setLineDash([]);ctx.textAlign='center';ctx.fillStyle=color('--muted');
+  const step=dx<15?4:dx<28?2:1;
+  for(let h=0;h<24;h++)if(h%step===0||h===23&&dx>=15)ctx.fillText(String(h).padStart(2,'0'),center(h),base+15);
+  if(live>=0){
+    const x=center(live);ctx.strokeStyle=color('--field-edge');ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(x,m.top);ctx.lineTo(x,base);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=color('--ink');ctx.textAlign=live<3?'left':live>20?'right':'center';ctx.fillText(perfText('ตอนนี้ {0}',hourLabel(live)),x,m.top-12);
+  }
+  if(!data.selected.length||hiddenSeries.size===8){
+    ctx.textAlign='center';const text=t(hiddenSeries.size===8?'เลือกชุดข้อมูลเพื่อดูกราฟ':'ไม่มีรายการในช่วงนี้');
+    const x=m.left+innerW/2,y=m.top+dy/2,size=ctx.measureText(text).width;
+    ctx.fillStyle=color('--surface');ctx.fillRect(x-size/2-9,y-11,size+18,22);ctx.fillStyle=color('--muted');ctx.fillText(text,x,y);
+  }
+}
+function setPerformanceHour(hour){
+  const data=performanceCache?.data;if(!data)return;
+  performanceHour=Math.min(23,Math.max(0,hour));
+  const canvas=document.getElementById('performance-plot');if(!canvas)return;
+  canvas.setAttribute('aria-valuenow',String(performanceHour));canvas.setAttribute('aria-valuetext',hourLabel(performanceHour));
+  document.getElementById('performance-hour').value=String(performanceHour);
+  document.getElementById('perf-hour-detail').dataset.id='hour-'+performanceHour;
+  drawMarkup(document.getElementById('performance-hour-values'),perfHourReadout(data.buckets[performanceHour]));
+  paintPerformancePlot();
+}
+function mountPerformancePlot(){
+  performancePlotObserver?.disconnect();
+  const canvas=document.getElementById('performance-plot');if(!canvas)return;
+  function point(event){
+    const rect=canvas.getBoundingClientRect(),m=perfPlotMargin;
+    const x=event.clientX-rect.left;if(x<m.left||x>rect.width-m.right)return;
+    const h=Math.min(23,Math.floor((x-m.left)*24/(rect.width-m.left-m.right)));
+    if(h!==selectedPerfHour(performanceCache.data))setPerformanceHour(h);
+  }
+  canvas.onpointermove=event=>{if(event.pointerType==='mouse')point(event);};
+  canvas.onpointerdown=point;
+  canvas.onkeydown=event=>{
+    const current=selectedPerfHour(performanceCache.data);
+    const next={ArrowLeft:current-1,ArrowDown:current-1,ArrowRight:current+1,ArrowUp:current+1,Home:0,End:23}[event.key];
+    if(next!==undefined){event.preventDefault();setPerformanceHour(next);}
+  };
+  if(typeof ResizeObserver!=='undefined'){
+    performancePlotObserver??=new ResizeObserver(paintPerformancePlot);
+    performancePlotObserver.observe(canvas);
+  }
+  paintPerformancePlot();
+}
+function tickPerformance(){
+  if(document.hidden||modal.open||route!=='overview'||!performanceCache||!document.getElementById('performance-body'))return;
+  const previous=performanceCache.data,span=perfSpan();
+  const body=document.getElementById('performance-body');
+  const needsRefresh=time()-previous.now>=performanceCacheMs||performanceCache.revision!==state.revision||span.start!==previous.span.start||span.end!==previous.span.end||Number(body.dataset.loaded)!==previous.now;
+  if(needsRefresh){
+    const focus=body.contains(document.activeElement)?document.activeElement:null;
+    const data=currentPerformance();
+    drawMarkup(body,performanceBody(data));body.dataset.loaded=String(data.now);mountPerformancePlot();
+    const period=app.querySelector('.perf-range-label small');if(period)period.textContent=periodName(span)+' · '+perfText('{0} วัน',perfNumber(span.days));
+    if(focus){
+      const same=[...body.querySelectorAll('button,input,select,a,canvas,[tabindex]')].find(el=>el.tagName===focus.tagName&&
+        (focus.id?el.id===focus.id:focus.dataset.perfSeries?el.dataset.perfSeries===focus.dataset.perfSeries:
+        focus.dataset.action?el.dataset.action===focus.dataset.action&&el.dataset.id===focus.dataset.id:
+        focus.hasAttribute('href')?el.getAttribute('href')===focus.getAttribute('href'):el.className===focus.className));
+      same?.focus({preventScroll:true});
+    }
+
+  }
+  const synced=app.querySelector('[data-perf-sync]');if(synced)synced.textContent=perfText('อัปเดต {0}',perfAge(performanceCache.data.now));
+  for(const timer of app.querySelectorAll('[data-perf-time]'))timer.textContent=perfAge(Number(timer.dataset.perfTime));
+}
+setInterval(tickPerformance,1000);
 const datePresets=[['today','วันนี้'],['yesterday','เมื่อวาน'],['week','7 วัน'],['month30','30 วัน'],['month','เดือนนี้'],['last','เดือนที่แล้ว']];
 function dateRange(key) {
   const start=new Date(), end=new Date();
@@ -2464,6 +3246,7 @@ function readFilters(form) {
   if(form.elements.failed) next.failed=form.elements.failed.checked;
   if(next.from!==filters.from || next.to!==filters.to) next.preset='';
   assert(!next.from||!next.to||next.from<=next.to,'วันที่เริ่มต้องไม่เกินวันที่สิ้นสุด');
+  assert(!next.from||next.from!==next.to||!next.fromTime||!next.toTime||next.fromTime<=next.toTime,'เวลาสิ้นสุดต้องไม่ก่อนเวลาเริ่ม');
   assert(!next.min||!next.max||Number(next.min)<=Number(next.max),'ยอดขั้นต่ำต้องไม่เกินยอดสูงสุด');
   return next;
 }
@@ -2487,13 +3270,20 @@ function txBank(tx) {
   return (tx.bankId && state.banks.find(b=>b.id===tx.bankId)) || state.banks.find(b=>b.tenant===tx.tenant&&b.kind==='operating');
 }
 function slipRef(tx) { return tx.slip?`SLIP-${tx.id}`:''; }
+function inReportPeriod(stamp){
+  const day=isoDay(stamp);
+  if(filters.from&&day<filters.from||filters.to&&day>filters.to)return false;
+  if(!filters.fromTime&&!filters.toTime)return true;
+  const date=new Date(stamp),clock=String(date.getHours()).padStart(2,'0')+':'+String(date.getMinutes()).padStart(2,'0');
+  return !(filters.fromTime&&(!filters.from||day===filters.from)&&clock<filters.fromTime
+    ||filters.toTime&&(!filters.to||day===filters.to)&&clock>filters.toTime);
+}
 function transactionRows(type='all') {
   const q=filters.q.trim().toLowerCase();
   const numeric=q.replaceAll(',','');
   return sorted(visible(state.txs)).filter(tx=>{
     if (type!=='all' && tx.type!==type) return false;
-    const day=isoDay(tx.created);
-    if ((filters.from && day<filters.from) || (filters.to && day>filters.to)) return false;
+    if(!inReportPeriod(tx.created))return false;
     if (filters.status && tx.status!==filters.status) return false;
     if (filters.failed && !['mismatch','unavailable'].includes(tx.slip?.scenario)) return false;
     if (filters.min && tx.amount<Math.round(Number(filters.min)*100) || filters.max && tx.amount>Math.round(Number(filters.max)*100)) return false;
@@ -2729,7 +3519,7 @@ function reportsPage(type='deposit') {
   if(type==='deposit'){
     for(const assist of visible(state.assists).filter(a=>a.status==='completed')){
       const day=isoDay(assist.updated||assist.created);
-      if((filters.from&&day<filters.from)||(filters.to&&day>filters.to))continue;
+      if(!inReportPeriod(assist.updated||assist.created))continue;
       const key=mode==='daily'?assist.tenant+'/'+day:assist.tenant;
       if(!groups.has(key))groups.set(key,{tenant:assist.tenant,day,rows:[]});
     }
@@ -2758,11 +3548,12 @@ function reportsPage(type='deposit') {
     cols.push(['แบรนด์ (฿)',g=>fmt(g.rows.reduce((v,r)=>v+(brandDeposit(r)?bookedAmount(r):0),0))],
       ['ช่วยถอน (฿)',g=>fmt(visible(state.assists).filter(a=>{
         const day=isoDay(a.updated||a.created);
-        return a.tenant===g.tenant&&a.status==='completed'&&(mode!=='daily'||g.day===day)&&(!filters.from||day>=filters.from)&&(!filters.to||day<=filters.to);
+        return a.tenant===g.tenant&&a.status==='completed'&&(mode!=='daily'||g.day===day)&&inReportPeriod(a.updated||a.created);
       }).reduce((v,a)=>v+a.amount,0))]);
   }
+  const hours=filters.fromTime||filters.toTime?`<div class="date-inputs">${input('เวลาเริ่ม','fromTime',{type:'time',value:filters.fromTime||'',required:false})}${input('เวลาสิ้นสุด','toTime',{type:'time',value:filters.toTime||'',required:false})}</div>`:'';
   return pageHead(type==='deposit'?'รายงานฝาก P2P':'รายงานถอน P2P')
-    +`<form id="filters" class="section record-filters">${dateChoices()}${filterLine(dateFields())}</form>`
+    +`<form id="filters" class="section record-filters">${dateChoices()}${filterLine(dateFields()+hours)}</form>`
     +viewTabs([['total','รวม'],['daily','แยกรายวัน']],mode)+panel('สรุปรายการ',logRows([...groups.values()],cols,true));
 }
 function merchantsPage() {
@@ -2832,7 +3623,7 @@ function bankStatusPage() {
   return pageHead('Live Config','สถานะธนาคารในระบบทดลอง',go('สถานะธนาคารสด','bank-health','pulse')+act('รีเฟรช','refresh-view','','','refresh'))
     +`<div class="report-strip">${info('ทั้งหมด',String(banks.length))}${info('ฝากเปิด',String(banks.filter(b=>b.status==='available').length))}${info('ถอนเปิด',String(banks.filter(b=>b.status==='available'&&b.withdraw!==false).length))}${info('หยุดชั่วคราว',String(banks.filter(b=>b.status==='maintenance').length))}</div>`
     +viewTabs([['all','ทั้งหมด'],['deposit','ฝาก'],['withdraw','ถอน'],['pause','หยุดชั่วคราว']],tab)
-    +panel('สถานะธนาคาร',logRows(rows,[['ธนาคาร',b=>esc(b.bank)],['ฝาก',b=>badge(b.status)],['ถอน',b=>badge(b.withdraw===false?'maintenance':b.status)],['อัปเดต',b=>date(b.updated)]]))+liveConfigDetails();
+    +panel('สถานะธนาคาร',logRows(rows,[['ธนาคาร',b=>esc(b.bank)],['ฝาก',b=>badge(b.status)],['ถอน',b=>badge(b.withdraw===false?'maintenance':b.status)],['รอบเคลียร์ยอด',b=>esc(clearingNotice(b.bank)||'—')],['อัปเดต',b=>date(b.updated)]]))+liveConfigDetails();
 }
 
 const bankFeedKey='p2pclone.bank-feed.v1';
@@ -2913,13 +3704,13 @@ function openapiSpec() {
     servers:[{url:'https://sandbox.example.invalid'}], security:[{ApiKey:[]}],
     paths:{
       '/deposit-choice':{get:{summary:'Preview matching withdrawals in the local demo',parameters:[{name:'amount',in:'query',required:true,schema:{type:'number',exclusiveMinimum:0}}],responses:{'200':response('Matching demo withdrawals')}}},
-      ...Object.fromEntries([['/deposit','deposit'],['/withdraw','withdrawal']].map(([path,type])=>[path,{post:{summary:`Create a local ${type}`,requestBody:{required:true,content:{'application/json':{schema:{type:'object',required:['amount','reference'],properties:{amount:{type:'number',exclusiveMinimum:0},reference:{type:'string'}}}}}},responses:{'200':response('Existing transaction',transaction),'201':response('Created',transaction)}}}])),
+      ...Object.fromEntries([['/deposit','deposit'],['/withdraw','withdrawal']].map(([path,type])=>[path,{post:{summary:`Create a local ${type}`,requestBody:{required:true,content:{'application/json':{schema:{type:'object',required:['amount','reference'],properties:{amount:{type:'number',exclusiveMinimum:0},reference:{type:'string'},playerId:{type:'string'}}}}}},responses:{'200':response('Existing transaction',transaction),'201':response('Created',transaction)}}}])),
       '/transactions':{post:{summary:'Create a simulated transaction',requestBody:{required:true,content:{'application/json':{schema:{$ref:'#/components/schemas/CreateTransaction'}}}},responses:{'200':response('Existing transaction with the same reference',transaction),'201':response('Created',transaction),'400':response('Invalid request',error),'401':response('Invalid API key',error),'403':response('IP is not allowlisted',error)}}},
       '/transactions/{id}':{get:{summary:'Read a simulated transaction',parameters:[{name:'id',in:'path',required:true,schema:{type:'string'},example:'DP-1101'}],responses:{'200':response('Transaction',transaction),'401':response('Invalid API key',error),'403':response('IP is not allowlisted',error),'404':response('Transaction not found',error)}}}
     },
     components:{securitySchemes:{ApiKey:{type:'apiKey',in:'header',name:'X-API-Key'}},schemas:{
-      CreateTransaction:{type:'object',required:['type','amount','reference'],properties:{type:{type:'string',enum:['deposit','withdrawal']},amount:{type:'number',exclusiveMinimum:0,multipleOf:0.01},reference:{type:'string',maxLength:50}}},
-      Transaction:{type:'object',properties:{status:{type:'integer'},data:{type:'object',properties:{id:{type:'string'},type:{type:'string'},status:{type:'string'},amount:{type:'number'},currency:{type:'string',const:'THB'},reference:{type:'string'},payment_path:{type:'string'}}},idempotent:{type:'boolean'}},required:['status','data']},
+      CreateTransaction:{type:'object',required:['type','amount','reference'],properties:{type:{type:'string',enum:['deposit','withdrawal']},amount:{type:'number',exclusiveMinimum:0,multipleOf:0.01},reference:{type:'string',maxLength:50},playerId:{type:'string'}}},
+      Transaction:{type:'object',properties:{status:{type:'integer'},data:{type:'object',properties:{id:{type:'string'},type:{type:'string'},status:{type:'string'},amount:{type:'number'},currency:{type:'string',const:'THB'},reference:{type:'string'},playerId:{type:'string'},payment_path:{type:'string'}}},idempotent:{type:'boolean'}},required:['status','data']},
       Error:{type:'object',required:['status','error'],properties:{status:{type:'integer'},error:{type:'string'}}}
     }}
   };
@@ -2928,7 +3719,7 @@ function apiInputs(operation) {
   if(operation==='get') return input('เลขรายการ','ref',{placeholder:'DP-1101'});
   const sum=input('ยอด (บาท)','amount',{type:'number',value:operation==='choices'?'900.00':'150.00',min:'0.01',step:'0.01'});
   const source=operation==='deposit'?`<label class="field"><span>ธนาคารต้นทาง (จำลอง)</span><select name="sourceBank">${opt('','ไม่ระบุ','')}${bankNames.map(name=>opt(name,name,'')).join('')}</select></label>`:'';
-  return operation==='choices'?sum:input('เลขอ้างอิง','ref',{value:`API-${time().toString().slice(-7)}`})+sum+source;
+  return operation==='choices'?sum:input('เลขอ้างอิง','ref',{value:`API-${time().toString().slice(-7)}`})+sum+source+input('รหัสผู้เล่น (ถ้ามี)','playerId',{required:false});
 }
 function apiLinks(result) {
   const path=result?.data?.payment_path;
@@ -3185,7 +3976,7 @@ function transactionDialog(id) {
   }
   if(writable && isAdmin()) actions.push(act('แก้ไขอ้างอิงและหมายเหตุ','edit-tx',tx.id));
   const slipDetails=slip?`<div class="section section-pad stack-sm"><h3>ข้อมูลสลิป</h3><div class="detail-grid">${info('สลิป',esc(slip.file))}${info('เลขอ้างอิงสลิป',esc(slipRef(tx)))}${info('อัปโหลดเมื่อ',date(slip.uploaded))}${info('OCR · ยอดที่อ่านได้',fmt(slip.inferred))}${info('ผลยืนยันจากบริการจำลอง',badge(slip.verification))}</div>${slip.verification==='mismatch'?'<p class="notice warn">ยอดในสลิปจำลองต่างจากยอดรายการ</p>':''}</div>`:'';
-  dialog(`${isDeposit?'ฝาก':'ถอน'} · ${tx.id}`,`<div class="detail-grid">${info('สถานะ',badge(tx.status))}${info('ยอด',fmt(tx.amount))}${info('ร้านค้า',tenantText(tx.tenant))}${info('ลูกค้าทดสอบ',customerText(tx))}${info('บัญชี',esc(txBank(tx)?.number||'—'))}${info('ค่าธรรมเนียมทดลอง',fmt(tx.fee||0))}${info('อ้างอิง',rawText(tx.ref))}${info('สร้างเมื่อ',date(tx.created))}${info('หมดเวลา',date(tx.expires))}${info('หมายเหตุ',rawText(tx.note||'—'))}</div>${!isDeposit?withdrawalDetail(tx):''}${isDeposit&&tx.parts.length?`<div class="notice">รายการที่จับคู่ ${tx.parts.map(p=>`${esc(p.tx)} (${fmt(p.amount)})`).join(', ')}</div>`:''}${slipDetails}`,{actions,wide:true});
+  dialog(`${isDeposit?'ฝาก':'ถอน'} · ${tx.id}`,`<div class="detail-grid">${info('สถานะ',badge(tx.status))}${info('ยอด',fmt(tx.amount))}${info('ร้านค้า',tenantText(tx.tenant))}${info('ลูกค้าทดสอบ',customerText(tx))}${tx.playerId?info('รหัสผู้เล่น',rawText(tx.playerId)):''}${info('บัญชี',esc(txBank(tx)?.number||'—'))}${info('ค่าธรรมเนียมทดลอง',fmt(tx.fee||0))}${info('อ้างอิง',rawText(tx.ref))}${info('สร้างเมื่อ',date(tx.created))}${info('หมดเวลา',date(tx.expires))}${info('หมายเหตุ',rawText(tx.note||'—'))}</div>${!isDeposit?withdrawalDetail(tx):''}${isDeposit&&tx.parts.length?`<div class="notice">รายการที่จับคู่ ${tx.parts.map(p=>`${esc(p.tx)} (${fmt(p.amount)})`).join(', ')}</div>`:''}${slipDetails}`,{actions,wide:true});
 }
 function txStateDialog(id, next) {
   const tx=getTx(id);
@@ -3502,6 +4293,7 @@ function portalPage(token) {
 function render() {
   if(!state)return;
   choiceObserver?.disconnect();
+  performancePlotObserver?.disconnect();
   const path=location.hash.slice(1) || (isAdmin()?'overview':'deposits');
   if(path.startsWith('pay/')) {
     if (canPage(route)) portalBack=route;
@@ -3520,6 +4312,11 @@ function render() {
   const routeChanged=route!==next;
   if(routeChanged) {
     route=next;filters=emptyFilters();filtersExpanded=false;ipDraft=null;pageNum=1;pageView='';apiResult='';
+    if(performanceReport?.route===route){
+      const {from,to,fromTime,toTime}=performanceReport;
+      Object.assign(filters,{from,to,fromTime,toTime});
+    }
+    performanceReport=null;
     const group=nav.find(({glyph,links})=>glyph&&links.some(([id])=>id===route));
     if(group)expandedNav.add(group.id);
   }
@@ -3527,6 +4324,7 @@ function render() {
   document.title=`${t(pages[route].label)} · P2PCLONE`;
   drawMarkup(app,shell(views[route]()));
   observeChoices();
+  if(route==='overview')mountPerformancePlot();
   if(route==='bank-health')queueMicrotask(()=>refreshHealth());
   const sideNav=app.querySelector('.side-nav');
   sideNav.scrollTop=sideScroll;
@@ -3549,6 +4347,8 @@ function login(data) {
   const requested=location.hash.slice(1);goto(canPage(requested)?requested:(isAdmin()?'overview':'deposits'));notify(`เข้าสู่ระบบในฐานะ${roleNames[user.role]}`);
 }
 function logout() {
+  performanceCache=null;performanceDetail=null;performanceReport=null;performancePeriod={preset:'today'};
+  performanceEditing=false;performanceDraft=null;performanceHour=null;hiddenSeries.clear();
   signedIn=null;scope='';writeJson('sessionStorage',sessionKey,null);closeDialog();goto('login');notify('ออกจากระบบแล้ว');
 }
 function csvCell(value) {
@@ -3635,7 +4435,7 @@ function processApi(data) {
       assert(tx,'404 · ไม่พบรายการสำหรับร้านค้านี้');
       result={status:200,data:apiTx(tx)};
     } else {
-      const out=newTransaction({tenant:key.tenant,keyId:key.id,type:data.operation,ref:data.ref,amount:amount(data.amount),sourceBank:data.sourceBank},`Sandbox API · ${key.name}`);
+      const out=newTransaction({tenant:key.tenant,keyId:key.id,type:data.operation,ref:data.ref,amount:amount(data.amount),sourceBank:data.sourceBank,playerId:data.playerId},`Sandbox API · ${key.name}`);
       result={status:out.duplicate?200:201,data:apiTx(out.tx),...(out.duplicate?{idempotent:true}:{})};
     }
   } catch(e) { result={status:Number(e.message.match(/^\d{3}/)?.[0]||400),error:e.message}; }
@@ -3643,7 +4443,7 @@ function processApi(data) {
   document.getElementById('api-result').textContent=apiResult;
   drawMarkup(document.getElementById('api-links'),apiLinks(result));
 }
-function apiTx(tx) { return {id:tx.id,type:tx.type,status:tx.status,amount:tx.amount/100,currency:'THB',reference:tx.ref,...(tx.type==='deposit'?{payment_path:`#pay/${tx.token}`}:{paid:withdrawalProgress(tx).paid/100,refunded:(tx.refund||0)/100})}; }
+function apiTx(tx) { return {id:tx.id,type:tx.type,status:tx.status,amount:tx.amount/100,currency:'THB',reference:tx.ref,...(tx.playerId?{playerId:tx.playerId}:{}),...(tx.type==='deposit'?{payment_path:`#pay/${tx.token}`}:{paid:withdrawalProgress(tx).paid/100,refunded:(tx.refund||0)/100})}; }
 function flip(list,id,name) {
   const row=visible(list).find(r=>r.id===id);assert(row,'ไม่พบข้อมูล');requireEdit(row.tenant);
   if(list===state.ipRules&&row.status!=='active')assert(list.filter(r=>r.tenant===row.tenant&&r.status==='active').length<20,'ตั้งได้สูงสุด 20 IP ต่อร้านค้า');
@@ -3705,6 +4505,12 @@ const guestActions = {
   }
 };
 const signedActions = {
+  'perf-refresh':()=>{performanceCache=null;render();notify('แสดงข้อมูลล่าสุดในเครื่องแล้ว');},
+  'perf-period':choosePerformancePeriod,'perf-system':perfSystem,'perf-detail':key=>showPerfDetail(key),
+  'perf-record':showPerfRecord,'perf-report':goPerformanceReport,
+  'perf-group':id=>{if(performanceDetail)showPerfDetail(performanceDetail.key,1,performanceDetail.group===Number(id)?null:Number(id));},
+  'perf-page':page=>{if(performanceDetail)showPerfDetail(performanceDetail.key,Number(page),performanceDetail.group);},
+  'perf-back':()=>{if(performanceDetail)showPerfDetail(performanceDetail.key,performanceDetail.page,performanceDetail.group);},
   'menu':()=>{
     const shell=document.querySelector('.shell');if(!shell)return;
     const open=shell.classList.toggle('menu-open');shell.querySelector('.mobile-menu').setAttribute('aria-expanded',String(open));
@@ -3743,7 +4549,7 @@ const signedActions = {
     if(id!=='custom'){filters.min=id;filters.max='';}
     pageNum=1;render();
   },
-  'date-range':id=>{const f=document.getElementById('filters');if(f) filters=readFilters(f);[filters.from,filters.to]=dateRange(id);filters.preset=id;pageNum=1;render();},
+  'date-range':id=>{const f=document.getElementById('filters');if(f)filters=readFilters(f);filters.fromTime='';filters.toTime='';[filters.from,filters.to]=dateRange(id);filters.preset=id;pageNum=1;render();},
   'view-tab':id=>{pageView=id;pageNum=1;render();},
   'tx-state':id=>txStateDialog(...id.split('|')), 'edit-tx':editTransaction,
   'rk-example':runExample,
@@ -3794,12 +4600,15 @@ document.addEventListener('click',async event=>{
     if(Object.hasOwn(guestActions,action)) await guestActions[action](button.dataset.id,button);
     else if(currentUser()&&Object.hasOwn(signedActions,action)) {
       const run=()=>signedActions[action](button.dataset.id,button);
-      if(['health-refresh','menu','set-language','set-theme','draft-ip-remove','ip-reset','view-tab','clear-filters','page','amount-band','date-range','tx-status'].includes(action))await run();else await withWorkspace(run,action==='save-ips');
+      if(action.startsWith('perf-')||['health-refresh','menu','set-language','set-theme','draft-ip-remove','ip-reset','view-tab','clear-filters','page','amount-band','date-range','tx-status'].includes(action))await run();else await withWorkspace(run,action==='save-ips');
     }
   } catch(error) { notify(error.message,true); }
 });
 document.addEventListener('submit',async event=>{
   const form=event.target;
+  if(form.id==='performance-range'){
+    event.preventDefault();if(route==='overview'&&canPage('overview'))applyPerformancePeriod(form);return;
+  }
   if(!['login-form','filters','dialog-form','portal-form','api-form','help-form','ip-draft-form'].includes(form.id))return;
   event.preventDefault();
   const data=Object.fromEntries(new FormData(form));
@@ -3827,6 +4636,12 @@ document.addEventListener('submit',async event=>{
 });
 document.addEventListener('change',event=>{
   const target=event.target;
+  if(target.matches('[data-perf-series]')){
+    const key=target.dataset.perfSeries;
+    if(target.checked)hiddenSeries.delete(key);else hiddenSeries.add(key);
+    paintPerformancePlot();return;
+  }
+  if(target.id==='performance-hour'){setPerformanceHour(Number(target.value));return;}
   if(target.matches('select[data-choice-action]')&&currentUser()){applyChoice(target,target.dataset.choiceAction,target.value);return;}
   if(target.hasAttribute('data-ip-tenant')){ipTenant=target.value;render();return;}
   if(target.hasAttribute('data-include-lifted')){pageView=target.checked?'all':'';pageNum=1;render();return;}
@@ -3856,6 +4671,7 @@ document.addEventListener('keydown',event=>{
 });
 document.addEventListener('input',event=>{
   const target=event.target;
+  if(target.form?.id==='performance-range'){performanceDraft=Object.fromEntries(new FormData(target.form));return;}
   if(!target.matches('.record-search input')||event.isComposing)return;
   filters.q=target.value;pageNum=1;
   drawMarkup(document.getElementById('tx-results'),transactionTable(route==='deposits'?'deposit':'withdrawal'));
@@ -3903,7 +4719,7 @@ window.addEventListener('storage',event=>{
 });
 function openWorkspace(){
   const stored=readJson('localStorage',storageKey);
-  const needsExamples=!stored?.statusExamplesVersion;
+  const needsExamples=!stored?.statusExamplesVersion||!stored?.performanceHistoryVersion||!stored?.bankNotices;
   state=migrateWorkspace(stored||seed());
   if(needsExamples)save();
   render();
