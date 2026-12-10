@@ -30,7 +30,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -836,6 +836,37 @@ dialog{overscroll-behavior:contain}.rule-form .grid-2{align-items:end}
 .perf-drill-groups>button:hover {border-color:var(--field-edge)}
 .perf-drill-groups>button[aria-pressed=true] {background:var(--brand);color:white;border-color:var(--brand)}
 .perf-drill-groups>button[aria-pressed=true] small {color:white}
+/* Account directory and permission matrix use the same controls as the payment workspace. */
+.access-summary{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.access-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:0 16px}
+.access-facts>div{padding:10px 0;border-block-end:1px solid var(--divider);min-width:0}
+.access-facts dt,.access-group small,.access-person small,.access-endpoint-meta,.access-checks small{color:var(--muted);font-size:.8rem}
+.access-facts dd{margin:3px 0 0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.access-person{display:flex;align-items:center;justify-content:space-between;gap:12px}.access-person h3{margin:0;overflow-wrap:anywhere}
+.access-actions.command-set{display:grid;inline-size:100%;gap:8px}
+.access-actions>.btn{width:100%;white-space:normal;text-wrap:balance}
+.access-group{border-bottom:1px solid var(--divider);min-width:0}
+.access-group summary{display:flex;align-items:center;gap:9px;padding:10px 6px;min-height:42px;cursor:pointer;color:var(--ink);font-weight:600}
+.access-group summary::before{content:'›';font-size:1.15rem;line-height:1;transform-origin:center}.access-group[open]>summary::before{transform:rotate(90deg)}
+.access-group summary::marker{content:''}.access-group summary::-webkit-details-marker{display:none}.access-group summary b{margin-inline-start:auto;color:var(--muted);font-size:.79rem;font-variant-numeric:tabular-nums}
+.access-group summary:hover,.access-checks label:hover,.access-group summary:focus-visible{background:var(--hover)}
+.access-group ul{list-style:none;margin:0 0 9px;padding:0}.access-group li,.access-checks label{display:flex;align-items:center;gap:9px;padding:7px 9px;font-size:.88rem}
+.access-group li>small:last-child,.access-checks label>small:last-child{margin-inline-start:auto;white-space:nowrap}
+.access-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;margin:0 0 10px}
+.access-checks label{min-width:0;cursor:pointer}.access-checks input{width:16px;height:16px;accent-color:var(--brand);flex:none}
+.access-checks label span,.access-group li>div{min-width:0;overflow-wrap:anywhere}.access-checks small.mono{display:block;font-size:.72rem}
+.access-compare-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+.access-matrix{max-width:100%;overflow-x:auto}.access-matrix table{width:100%;min-width:0;table-layout:fixed}
+.access-matrix :is(td,th){text-align:center;white-space:normal;overflow-wrap:anywhere;padding:8px 10px}
+.access-matrix :is(td,th):first-child{text-align:start;width:40%}.access-matrix tbody th{font-weight:550;background:var(--surface)}
+.access-matrix .access-group-head th{background:var(--surface-sub);color:var(--muted);font-weight:650}
+.access-mark .icon{width:15px;height:15px;color:var(--muted)}.access-mark.granted .icon{color:var(--success-text);stroke-width:2.6}
+.access-workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.access-workbench form,.access-output,.access-workbench .field{min-width:0}.access-workbench textarea{resize:vertical;width:100%;min-height:90px}
+.access-output h3{margin:0 0 8px}.access-output pre{max-height:52vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+.access-endpoint-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.access-endpoint-meta>span:first-child{color:var(--ink);background:var(--surface-sub);padding:3px 8px;border:1px solid var(--divider);border-radius:4px}
+@media(max-width:760px){.access-summary{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}.access-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.access-workbench,.access-checks{grid-template-columns:minmax(0,1fr)}.access-matrix :is(td,th){font-size:.81rem;padding:6px}.access-matrix .cell-sub{font-size:.69rem}.access-compare-controls{padding:12px}.access-compare-controls select{width:100%;min-width:0}.access-actions[data-count]{--more-display:inline-flex;--extra-display:none;--open-display:grid;--command-flow:row;--command-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:410px){.access-facts{gap:0 9px}.access-checks label{padding-inline:2px}.access-matrix :is(td,th){padding:5px 3px}}
 </style>
 </head>
 <body>
@@ -862,7 +893,7 @@ const roleNames = {admin:'เจ้าของระบบ', merchant:'ผู�
 const status = {
   pending:['รอดำเนินการ','amber'], review:['รอตรวจสลิป','amber','slip'], matched:['จับคู่แล้ว','blue','match'],
   completed:['สำเร็จ','green'], cancelled:['ยกเลิก','cancelled','close'], rejected:['ไม่ผ่าน','red'], expired:['หมดเวลา','expired','hourglass'],
-  active:['เปิดใช้งาน','green'], inactive:['ปิดใช้งาน',''], queued:['รอส่ง','amber'],
+  archived:['เก็บเข้าคลัง','neutral','clock'], active:['เปิดใช้งาน','green'], inactive:['ปิดใช้งาน',''], queued:['รอส่ง','amber'],
   delivered:['ส่งสำเร็จ','green'], failed:['ส่งไม่สำเร็จ','red'], available:['ออนไลน์','green'],
   maintenance:['ปิดปรับปรุง','amber'], blocked:['ระงับ','red'], lifted:['ยกเลิกการระงับ',''],
   paid:['ชำระแล้ว','green'],unpaid:['รอชำระ','amber'],passed:['ยืนยันผ่าน','green'],waiting:['รอตรวจ','amber'],mismatch:['ยอดต่าง','red'],error:['บริการไม่พร้อม','red']
@@ -916,14 +947,13 @@ const nav = [
     ['whitelist','IP Whitelist','shield'], ['api','คีย์ API จำลอง','key'], ['docs','ทดลอง API','code']
   ]},
   {id:'team', label:'ผู้ใช้และสิทธิ์', glyph:'users', links:[
-    ['users','จัดการผู้ใช้','users'], ['roles','บทบาทและสิทธิ์','key']
+    ['account','บัญชีของฉัน','users'], ['users','จัดการผู้ใช้','users'], ['roles','บทบาทและสิทธิ์','key']
   ]},
   {id:'help', label:'คู่มือและข้อกำหนด', glyph:'file', links:[
     ['faq','คำถามที่พบบ่อย','file'], ['terms','ข้อกำหนดและเงื่อนไข','file']
   ]}
 ];
 const pages = Object.fromEntries(nav.flatMap(({links}) => links.map(([id,label,glyph]) => [id,{label,glyph}])));
-const merchantPages = new Set(Object.keys(pages).filter(id=>id!=='merchants'));
 const viewerPages = new Set(['overview','deposits','withdrawals','slips','wallet','ledger','reports','withdraw-report','bank-status','bank-health','faq','terms','docs']);
 const currencies = {THB:'฿', USDT:''};
 const bankNames = ['Aster Bank (ทดลอง)','Harbor Bank (ทดลอง)','Cedar Bank (ทดลอง)'];
@@ -1871,6 +1901,131 @@ const uiMessages=new Map([
   ["กดเพิ่มข้างช่อง IP แล้วกดบันทึกที่มุมขวาบน แต่ละร้านบันทึกได้ 20 รายการ รองรับ IPv4, IPv6 และ CIDR",["Select Add next to the IP field, then Save at the top right. Each merchant can store 20 IPv4, IPv6 or CIDR entries.","在 IP 输入框旁选择添加，再点右上角保存。每个商户最多可保存 20 条 IPv4、IPv6 或 CIDR 记录。"]],
   ["คำสั่งเพิ่มเติม",["More actions","更多操作"]],
   ["กลุ่มร้านค้า",["Merchant group","商户范围"]],
+  ["API ธุรกรรม",["Payments API","交易 API"]],
+  ["API ผู้ใช้และสิทธิ์",["Users and access API","用户与权限 API"]],
+  ["คู่มือ API",["API guide","API 指南"]],
+  ["เก็บเข้าคลัง",["Archived","已归档"]],
+  ["เก็บและกู้คืนบัญชี",["Archive and restore accounts","归档与恢复账号"]],
+  ["เก็บบัญชีเข้าคลัง",["Archive account","归档账号"]],
+  ["เข้าสู่ระบบล่าสุด",["Last sign-in","上次登录"]],
+  ["เซสชันเดิมของผู้ใช้จะสิ้นสุดลง",["The user’s existing sessions will end.","该用户的现有会话将结束。"]],
+  ["เปลี่ยนกติกาการจับคู่",["Change matching rules","更改匹配规则"]],
+  ["เปลี่ยนการตั้งค่า Fallback",["Change fallback settings","更改备用收款设置"]],
+  ["เปลี่ยนรหัสผ่านตนเอง",["Change your password","更改本人密码"]],
+  ["เปิดหรือระงับบัญชี",["Activate and suspend accounts","启用与停用账号"]],
+  ["เมธอดนี้ใช้กับเส้นทางนี้ไม่ได้",["This method is unavailable for this path.","此路径不支持该方法。"]],
+  ["เมื่อเลือกสิทธิ์ทำงาน ระบบจะเลือกหน้าที่จำเป็นให้ด้วย",["Selecting an action also selects the pages it requires.","选择操作权限时，系统会同时选中所需页面。"]],
+  ["เลขรุ่นต้องเป็นจำนวนเต็มบวก",["Version must be a positive integer.","版本号必须是正整数。"]],
+  ["เลือกบทบาทของร้านค้าที่คุณมีสิทธิ์มอบหมาย",["Choose a role you can assign in this merchant.","请选择您有权为该商户分配的角色。"]],
+  ["เลือกสิทธิ์",["Select permissions","选择权限"]],
+  ["เส้นทาง",["Path","路径"]],
+  ["เส้นทางคำขอไม่ถูกต้อง",["Invalid request path.","请求路径无效。"]],
+  ["แก้ไขโปรไฟล์",["Edit profile","编辑个人资料"]],
+  ["แก้ไขโปรไฟล์ตนเอง",["Edit your profile","编辑本人资料"]],
+  ["แก้ไขข้อมูลผู้ใช้",["Edit user details","编辑用户资料"]],
+  ["แก้ไขบทบาท",["Edit role","编辑角色"]],
+  ["แก้ไขบทบาทและสิทธิ์",["Edit roles and permissions","编辑角色与权限"]],
+  ["แก้ไขล่าสุด",["Last updated","上次更新"]],
+  ["แค็ตตาล็อกสิทธิ์",["Permission catalog","权限目录"]],
+  ["ใช้ที่อยู่อีเมลเมื่อเว้นว่าง",["Defaults to the email address","留空时使用邮箱"]],
+  ["ใช้รหัสผ่าน 8–256 ตัวอักษร",["Use a password of 8–256 characters.","密码长度须为 8–256 个字符。"]],
+  ["ไม่พบข้อมูลในขอบเขตที่เข้าถึงได้",["No matching record in your scope.","在您的访问范围内找不到该记录。"]],
+  ["กรอกชื่อบทบาท",["Enter a role name.","请输入角色名称。"]],
+  ["กรอกอีเมลให้ถูกต้อง",["Enter a valid email address.","请输入有效的邮箱。"]],
+  ["กลับไปที่รายละเอียด",["Back to details","返回详情"]],
+  ["การจัดการทีม",["Team administration","团队管理"]],
+  ["การดำเนินการ",["Action","操作"]],
+  ["การดำเนินงานร้านค้า",["Merchant operations","商户操作"]],
+  ["กำหนดบทบาท",["Assign role","分配角色"]],
+  ["กำหนดบทบาทผู้ใช้",["Assign a user role","分配用户角色"]],
+  ["กำหนดหน้าที่เปิดได้และงานที่สมาชิกทำได้ใน UI และ API",["Choose the pages members can open and the actions they can take in the UI and API.","设置成员可访问的页面，以及可在界面和 API 中执行的操作。"]],
+  ["กู้คืนบัญชี",["Restore account","恢复账号"]],
+  ["กู้คืนบัญชีก่อนแก้ไข",["Restore the account before editing it.","请先恢复账号再编辑。"]],
+  ["ขอบเขต",["Scope","范围"]],
+  ["ข้อมูลถูกแก้ไขแล้ว เปิดรายการล่าสุดอีกครั้ง",["This record has changed. Reopen the latest version.","记录已变更，请重新打开最新版本。"]],
+  ["ข้อมูลที่ใช้เข้าสู่ระบบและสิทธิ์ที่ได้รับ",["Your sign-in details and effective permissions.","您的登录资料和当前权限。"]],
+  ["ข้อมูลบัญชี",["Account details","账号资料"]],
+  ["ข้อมูลผู้ใช้",["User details","用户详情"]],
+  ["ค่าหน้าและขนาดหน้าไม่ถูกต้อง",["Invalid page number or page size.","页码或每页数量无效。"]],
+  ["คำอธิบาย",["Description","说明"]],
+  ["คำอธิบายยาวได้สูงสุด 500 ตัวอักษร",["The description can contain up to 500 characters.","说明最多为 500 个字符。"]],
+  ["จองและยืนยันงานช่วยถอน",["Reserve and confirm assisted withdrawals","预订并确认协助出款"]],
+  ["จัดการ Address และรายการ USDT",["Manage addresses and USDT transactions","管理地址及 USDT 交易"]],
+  ["จัดการคีย์ร้านค้า",["Manage merchant keys","管理商户密钥"]],
+  ["จัดการร้านค้า เครดิต และอนุมัติระดับระบบ",["Manage merchants, credit and platform approvals","管理商户、额度及平台审批"]],
+  ["จัดการรายการถอน",["Manage withdrawals","管理出款"]],
+  ["จัดการรายการฝาก",["Manage deposits","管理入款"]],
+  ["จัดการรายการระงับ",["Manage blocked entries","管理拦截记录"]],
+  ["ช่องทาง",["Channel","渠道"]],
+  ["ชำระบิลค่าบริการ",["Pay service bills","支付服务账单"]],
+  ["ชื่อ อีเมล หรือรหัสผู้ใช้…",["Name, email or user ID…","姓名、邮箱或用户编号…"]],
+  ["ชื่อเข้าสู่ระบบ",["Sign-in name","登录名"]],
+  ["ชื่อเข้าสู่ระบบต้องไม่มีช่องว่าง",["The sign-in name cannot contain spaces.","登录名不能包含空格。"]],
+  ["ชื่อเข้าสู่ระบบหรืออีเมลนี้ถูกใช้แล้ว",["This sign-in name or email is already in use.","该登录名或邮箱已被使用。"]],
+  ["ชื่อบทบาทนี้ใช้แล้วในร้านค้า",["This role name is already used by this merchant.","该商户已使用此角色名称。"]],
+  ["ชื่อหรือรหัสบทบาท…",["Role name or ID…","角色名称或编号…"]],
+  ["ดูตัวเลือกจับคู่",["View matching choices","查看匹配选项"]],
+  ["ดูสมาชิก",["View members","查看成员"]],
+  ["ตรวจข้อมูลที่จำเป็นและความยาวของข้อความ",["Check the required fields and text length.","请检查必填字段及文本长度。"]],
+  ["ตรวจรูปแบบ JSON ในคำขอ",["Check the JSON format of the request.","请检查请求的 JSON 格式。"]],
+  ["ตั้งรหัสผ่านให้ผู้ใช้",["Reset a user’s password","重置用户密码"]],
+  ["ตั้งรหัสผ่านใหม่",["Reset password","重置密码"]],
+  ["ตารางเปรียบเทียบสิทธิ์",["Compare permissions","权限对照表"]],
+  ["ทดลอง Access API",["Try the access API","试用权限 API"]],
+  ["ทดสอบและจับคู่รายการ",["Preview and apply matches","预览和执行匹配"]],
+  ["ทุกบทบาท",["All roles","全部角色"]],
+  ["บทบาทของร้าน",["Custom role","商户自定义角色"]],
+  ["บทบาทที่มอบหมายได้",["Assignable roles","可分配的角色"]],
+  ["บทบาทมาตรฐาน",["Built-in role","内置角色"]],
+  ["บทบาทระบบ",["System role","系统角色"]],
+  ["บัญชี บทบาท และการเข้าใช้งานของสมาชิกในร้าน",["Manage merchant team accounts, roles and sign-in access.","管理商户成员账号、角色及登录权限。"]],
+  ["บัญชีของฉัน",["My account","我的账号"]],
+  ["บัญชีที่กู้คืนจะอยู่ในสถานะปิดใช้งาน",["Restored accounts are inactive.","恢复后的账号处于停用状态。"]],
+  ["บัญชีนี้ไม่มีสิทธิ์ดำเนินการ",["Your account does not have permission for this action.","您的账号无权执行此操作。"]],
+  ["ประเภทบทบาท",["Role type","角色类型"]],
+  ["ประเภทบทบาทไม่ถูกต้อง",["Invalid role type.","角色类型无效。"]],
+  ["ประวัติของบัญชี",["Account activity","账号操作记录"]],
+  ["ประวัติของบัญชีจะยังดูย้อนหลังได้",["The account activity will remain available.","归档后仍可查看此账号的操作记录。"]],
+  ["ประวัติบทบาท",["Role activity","角色操作记录"]],
+  ["ผู้ใช้จะเข้าสู่ระบบด้วยบทบาทที่กำหนด",["The user will sign in with their assigned role.","该用户将以所分配的角色登录。"]],
+  ["ผู้ดำเนินการ",["Performed by","操作人"]],
+  ["พบรหัสสิทธิ์ที่ไม่รู้จัก",["Unknown permission code.","未知权限代码。"]],
+  ["ฟิลด์คำขอไม่ถูกต้อง",["Invalid request fields.","请求字段无效。"]],
+  ["ย้ายสมาชิกออกจากบทบาทนี้ก่อนลบ",["Reassign the members before deleting this role.","请先为成员重新分配角色，再删除此角色。"]],
+  ["รหัสผ่านเริ่มต้น",["Initial password","初始密码"]],
+  ["รหัสผู้ใช้",["User ID","用户编号"]],
+  ["ระงับบัญชี",["Suspend account","停用账号"]],
+  ["ระบุข้อมูลที่ต้องการเปลี่ยน",["Specify the fields you want to change.","请指定要更改的字段。"]],
+  ["ร้านค้านี้ยังไม่เปิดใช้งาน",["This merchant is inactive.","该商户尚未启用。"]],
+  ["รายการบทบาท",["Role directory","角色列表"]],
+  ["รายชื่อบทบาท",["List roles","查询角色列表"]],
+  ["รายชื่อผู้ใช้",["List users","查询用户列表"]],
+  ["รายละเอียดบทบาท",["Role details","角色详情"]],
+  ["ลบบทบาท",["Delete role","删除角色"]],
+  ["ลบบทบาทแล้ว",["Role deleted","角色已删除"]],
+  ["ลบบทบาทที่ไม่มีสมาชิก",["Delete roles with no members","删除没有成员的角色"]],
+  ["ส่งรายการรหัสสิทธิ์เป็นอาร์เรย์",["Supply an array of permission codes.","请以数组形式提交权限代码。"]],
+  ["สถานะบัญชีไม่ถูกต้อง",["Invalid account status.","账号状态无效。"]],
+  ["สมาชิก",["Members","成员"]],
+  ["สมาชิกในบทบาท",["Role members","角色成员"]],
+  ["สร้างบทบาท",["Create role","创建角色"]],
+  ["สร้างบัญชีผู้ใช้",["Create user account","创建用户账号"]],
+  ["สร้างรายการถอน",["Create withdrawal","创建出款"]],
+  ["สร้างรายการฝาก",["Create deposit","创建入款"]],
+  ["สิทธิ์ตามบทบาท",["Role permissions","角色权限"]],
+  ["สิทธิ์ที่ใช้ได้",["Effective permissions","有效权限"]],
+  ["อ่านสถานะธุรกรรม",["Read transaction status","读取交易状态"]],
+  ["อีเมล",["Email","邮箱"]],
+  ["ไม่มีสิทธิ์",["No access","无权限"]],
+  ["เปรียบเทียบกับ",["Compare with","对比角色"]],
+  ["เลือกบทบาท",["Select role","选择角色"]],
+  ["บทบาทตัวอย่างสำหรับดูยอดและตรวจสถานะธุรกรรม",["Sample role for reviewing balances and checking transaction status.","用于查看余额及查询交易状态的示例角色。"]],
+  ["ใช้รหัสผ่านอย่างน้อย 8 ตัวอักษร",["Use at least 8 characters","至少输入 8 个字符"]],
+  ["ไม่มีบทบาทที่มอบหมายได้",["No assignable roles","没有可分配的角色"]],
+  ["สร้างบัญชีที่ไม่มีสิทธิ์พิเศษ",["Create a basic account","创建基础账号"]],
+  ["สรุปบัญชีผู้ใช้",["User account summary","用户账号汇总"]],
+  ["รายการสิทธิ์",["Permissions","权限列表"]],
+  ["เลือกบทบาทเพื่อเปรียบเทียบ",["Select roles to compare","选择要比较的角色"]],
 ]);
 const argumentToken=/^\{(\d+)\}$/;
 const uiPatterns=[];
@@ -2191,11 +2346,14 @@ function migrateWorkspace(workspace) {
     addPerformanceHistory(workspace,time());
     workspace.performanceHistoryVersion=1;
   }
+  addAccessExamples(workspace);
   return workspace;
 }
 
 let state;
-let signedIn = readJson('sessionStorage',sessionKey)?.id || null;
+const savedOperator=readJson('sessionStorage',sessionKey)||{};
+let signedIn=savedOperator.id||null;
+let sessionAccessVersion=savedOperator.authVersion||0;
 let scope = '';
 let route = '';
 let portalBack = 'deposits';
@@ -2221,6 +2379,7 @@ let submitAction = null;
 let apiResult = '';
 
 let batchSave=false;
+let workspaceQueue=Promise.resolve();
 function save(){if(batchSave)return;state.revision=(state.revision||0)+1;writeJson('localStorage',storageKey,state);}
 async function withWorkspace(action,staleForm=false){
   const run=()=>{
@@ -2231,29 +2390,22 @@ async function withWorkspace(action,staleForm=false){
     }
     return action();
   };
-  return navigator.locks?.request?navigator.locks.request(storageKey,run):run();
+  if(navigator.locks?.request)return navigator.locks.request(storageKey,run);
+  const pending=workspaceQueue.then(run,run);workspaceQueue=pending.catch(()=>{});return pending;
 }
 function currentUser() {
-  const u = state.users.find(person => person.id === signedIn && person.status === 'active');
-  if (!u || (u.tenant && tenant(u.tenant)?.status !== 'active')) return null;
+  const u = state?.users.find(person => person.id === signedIn && person.status === 'active');
+  if (!u || (u.authVersion||0)!==sessionAccessVersion || (u.tenant && tenant(u.tenant)?.status !== 'active')) return null;
   return u;
 }
 function tenant(id) { return state.tenants.find(t=>t.id===id); }
 function tenantName(id) { return tenant(id)?.name || 'ระบบ'; }
 function tenantText(id){return tenant(id)?rawText(tenantName(id)):esc(t('ระบบ'));}
-function canPage(id) {
-  const u=currentUser();
-  if(!u || !Object.hasOwn(pages,id)) return false;
-  if(u.customRole) {
-    const custom=state.roles.find(r=>r.id===u.customRole && r.tenant===u.tenant);
-    return Boolean(custom && custom.allowed.includes(id));
-  }
-  return u.role==='admin' || (u.role==='merchant' ? merchantPages : viewerPages).has(id);
-}
+function canPage(id){return Object.hasOwn(pages,id)&&hasGrant(pageGrant(id));}
 function isAdmin() { return currentUser()?.role==='admin'; }
-function canEdit(id) {
+function canEdit(id,permission){
   const u=currentUser();
-  return Boolean(u && (u.role==='admin' || (u.role==='merchant' && u.tenant===id)));
+  return !!u&&accessScope(id)&&(permission?hasGrant(permission):u.role==='admin'||u.role==='merchant');
 }
 function visible(items) {
   const u=currentUser();
@@ -2267,7 +2419,7 @@ function activeTenants() {
   return state.tenants.filter(t=>t.status==='active' && (u.role==='admin' ? !scope || t.id===scope : t.id===u.tenant));
 }
 function assert(condition, message) { if (!condition) throw new Error(message); }
-function requireEdit(id) { assert(canEdit(id),'บัญชีนี้ไม่มีสิทธิ์แก้ไขข้อมูลของร้านค้านี้'); }
+function requireEdit(id,permission){assert(canEdit(id,permission),'บัญชีนี้ไม่มีสิทธิ์แก้ไขข้อมูลของร้านค้านี้');}
 function audit(action, target, tenantId=null, actor) {
   state.audit.unshift({id:mint('AU'),tenant:tenantId,actor:actor || currentUser()?.name || 'Payment Portal',action,target,created:time()});
 }
@@ -2454,7 +2606,7 @@ function submitSimulatedSlip(tx, scenario='match', actor) {
   save();
 }
 function verifySlip(tx) {
-  requireEdit(tx.tenant);
+  requireEdit(tx.tenant,'slips.verify');
   assert(tx.status==='review'&&tx.slip,'รายการนี้ไม่มีสลิปรอตรวจ');
   const slip=tx.slip;
   slip.verification=slip.scenario==='unavailable'?'error':slip.inferred===tx.amount?'passed':'mismatch';
@@ -2557,8 +2709,14 @@ function act(label, action, id='', css='', glyph='') {
 }
 function go(label, path, glyph='') { return `<a class="btn" href="#${esc(path)}">${glyph?icon(glyph):''}${esc(label)}</a>`; }
 function input(label,name,options={}) {
-  const {type='text',value='',required=true,placeholder='',min='',max='',step=''}=options;
-  return `<label class="field"><span>${esc(label)}</span><input class="control" type="${esc(type)}" name="${esc(name)}" value="${esc(value)}" placeholder="${esc(placeholder)}"${required?' required':''}${min!==''?` min="${esc(min)}"`:''}${max!==''?` max="${esc(max)}"`:''}${step!==''?` step="${esc(step)}"`:''} maxlength="120" /></label>`;
+  const {type='text',value='',required=true,placeholder='',min='',max='',step='',minLength='',maxLength=120,autocomplete=''}=options;
+  const bounds=Object.entries({min,max,step,minlength:minLength,maxlength:maxLength,autocomplete})
+    .filter(([,v])=>v!=='').map(([key,v])=>` ${key}="${esc(v)}"`).join('');
+  return `<label class="field"><span>${esc(label)}</span><input class="control" type="${esc(type)}" name="${esc(name)}" value="${esc(value)}" placeholder="${esc(placeholder)}"${required?' required':''}${bounds}></label>`;
+}
+function accessPasswordInput(label,name,current=false){
+  return input(label,name,{type:'password',minLength:current?'':8,maxLength:256,autocomplete:current?'current-password':'new-password',
+    placeholder:current?'':'ใช้รหัสผ่านอย่างน้อย 8 ตัวอักษร'});
 }
 function select(label,name,options,selected) {
   return `<label class="field"><span>${esc(label)}</span><select name="${esc(name)}" required>${options.map(([v,l])=>opt(v,l,selected,name==='tenant'||name==='key'||(name==='role'&&String(v).startsWith('ROLE-')))).join('')}</select></label>`;
@@ -2670,7 +2828,8 @@ function shell(content) {
   const u=currentUser();
   const allTenants=state.tenants.map(merchant=>[merchant.id,merchant.name+(merchant.status==='inactive'?' ('+t('ปิด')+')':'')]);
   const short=u.name.split(/\s+/).slice(0,2).map(a=>a[0]).join('').slice(0,2).toUpperCase();
-  const balance=workspaceBalance();
+  const showBalance=canPage('wallet')||canPage('overview');
+  const balance=showBalance?workspaceBalance():null;
   const fees=visible(state.tenants.map(s=>({tenant:s.id}))).reduce((sum,s)=>sum+usdtBalance(s.tenant),0);
   const scopeControl=isAdmin()
     ? `<select id="scope" aria-label="เลือกร้านค้า">${opt('','ทุกร้านค้า',scope)}${allTenants.map(([v,l])=>opt(v,l,scope,true)).join('')}</select>`
@@ -2678,18 +2837,18 @@ function shell(content) {
   return `<div class="shell">
     <button type="button" class="skip-link" data-action="skip-main">ข้ามไปยังเนื้อหา</button>
     <aside class="sidebar" id="sidebar">${brand()}<button class="mobile-nav-close" data-action="menu" type="button" aria-label="ปิดเมนู">${icon('close')}</button>
-      <section class="side-balance" aria-label="ยอดเงิน"><div class="balance-head"><span>ยอดเงิน</span><button class="balance-refresh" type="button" data-action="balance-refresh" aria-label="รีเฟรชยอดเงิน">${icon('refresh')}</button></div>
+      ${showBalance?`<section class="side-balance" aria-label="ยอดเงิน"><div class="balance-head"><span>ยอดเงิน</span><button class="balance-refresh" type="button" data-action="balance-refresh" aria-label="รีเฟรชยอดเงิน">${icon('refresh')}</button></div>
         <p class="balance-amount"><strong class="number">${ob.format(balance.total/100)}</strong><span class="balance-unit" translate="no">THB</span></p>
         <div class="balance-line"><span>ล็อก P2P</span><b class="number">${fmt(balance.locked)}</b></div>
         <div class="balance-line"><span>ใช้ได้</span><b class="number">${fmt(balance.available)}</b></div>
         <div class="balance-line fee-balance"><span>ยอดค่าธรรมเนียม</span><b class="number">${fmt(fees,'USDT')}</b></div>
-      </section><div class="side-nav"><nav aria-label="เมนูหลัก">${navSections()}</nav></div></aside>
+      </section>`:''}<div class="side-nav"><nav aria-label="เมนูหลัก">${navSections()}</nav></div></aside>
     <button class="mobile-scrim" type="button" data-action="menu" aria-label="ปิดเมนู"></button>
     <div class="work"><header class="topbar"><div class="row workspace">
       <button type="button" class="btn mobile-menu" data-action="menu" aria-label="เปิดเมนู" aria-controls="sidebar" aria-expanded="false">${icon('menu')}<span>เมนู</span></button>
       <div class="workspace-switch">${icon('store')}${scopeControl}</div></div><div class="header-actions">${preferenceControls()}<span class="header-separator" aria-hidden="true"></span>
       <details class="profile"><summary><span class="avatar">${esc(short)}</span><span class="profile-label" translate="no">${esc(u.name)}</span>${icon('chevron')}</summary>
-      <div class="profile-menu"><div class="section-pad stack-sm"><strong translate="no">${esc(u.name)}</strong><small class="muted">${u.customRole?rawText(roleTitle(u)):esc(roleTitle(u))}</small></div>${act('เปลี่ยนรหัสผ่าน','password','','quiet','lock')}${act('ออกจากระบบ','logout','','quiet','out')}</div></details>
+      <div class="profile-menu"><div class="section-pad stack-sm"><strong translate="no">${esc(u.name)}</strong><small class="muted">${u.customRole?rawText(roleTitle(u)):esc(roleTitle(u))}</small></div>${go('บัญชีของฉัน','account','users')}${act('เปลี่ยนรหัสผ่าน','password','','quiet','lock')}${act('ออกจากระบบ','logout','','quiet','out')}</div></details>
     </div></header><main class="content" id="main" tabindex="-1">${content}</main>${supportLauncher()}</div></div>`;
 }
 function trend(txs,endDay=isoDay(time())) {
@@ -3393,7 +3552,7 @@ function walletPage() {
     +panel('ยอดรายร้านค้า',logRows(stores,[['ร้านค้า',r=>rawText(r.name)],['ยอดเครดิต',r=>fmt(wallet(r.id).total)],['ยอดกันไว้',r=>fmt(wallet(r.id).locked)],['ยอดใช้ได้',r=>fmt(wallet(r.id).available)]]),go('ดูประวัติเครดิต','ledger','list'));
 }
 function runExample(id){
-  requireEdit(id);
+  requireEdit(id,'matching.run');
   const ref='RK-100000-'+id;
   const past=state.txs.find(w=>w.type==='withdrawal'&&w.tenant===id&&w.ref===ref);
   if(past){transactionDialog(past.id);return;}
@@ -3423,9 +3582,9 @@ function matchingPage() {
   const matched=sorted(visible(state.matches));
   const settings=activeTenants().map(t=>({...t,...state.config[t.id]}));
   const openWithdrawals=sorted(visible(state.txs).filter(t=>t.type==='withdrawal'&&['pending','matched'].includes(t.status)));
-  return pageHead('ทดสอบการจับคู่','เครื่องมือสำหรับลองสถานการณ์ในพื้นที่เดโม',[...activeTenants().filter(s=>canEdit(s.id)).slice(0,1).map(s=>act('ลองตัวอย่างถอน 100,000 บาท','rk-example',s.id,'primary','match')),...(isAdmin()?[act('ประมวลผลคิว Callback','process-queue'),act('ตรวจรายการหมดเวลา','expire','','caution','clock'),act('เพิ่มรายการระงับ','ban-new','','danger','ban')]:[])])
-    +panel('กติกาการจับคู่และสถานะ Callback',logRows(settings,[['ร้านค้า',r=>rawText(r.name)],['จับคู่',r=>badge(r.matching?'active':'inactive')],['แบ่งยอด',r=>r.split?'อนุญาต':'ตรงยอดเท่านั้น'],['อายุรายการ',r=>`${r.ttl} นาที`],['ขั้นต่ำ',r=>fmt(r.min)],['',r=>canEdit(r.id)?act('ตั้งค่า','match-config',r.id,'compact'):'—']]))
-    +panel('รายการฝากที่ยังไม่จับคู่',logRows(deposits,[['เลขรายการ',recordLink],['ร้านค้า',r=>tenantText(r.tenant)],['ยอด',r=>fmt(r.amount)],['ผลจำลอง',r=>`${matchingPlan(r).length} รายการที่ตรงกติกา`],['',r=>canEdit(r.tenant)?act('ดูผลจับคู่','preview-match',r.id,'compact'):'—']]))
+  return pageHead('ทดสอบการจับคู่','เครื่องมือสำหรับลองสถานการณ์ในพื้นที่เดโม',[...activeTenants().filter(s=>canEdit(s.id,'matching.run')).slice(0,1).map(s=>act('ลองตัวอย่างถอน 100,000 บาท','rk-example',s.id,'primary','match')),...(isAdmin()?[act('ประมวลผลคิว Callback','process-queue'),act('ตรวจรายการหมดเวลา','expire','','caution','clock'),act('เพิ่มรายการระงับ','ban-new','','danger','ban')]:[])])
+    +panel('กติกาการจับคู่และสถานะ Callback',logRows(settings,[['ร้านค้า',r=>rawText(r.name)],['จับคู่',r=>badge(r.matching?'active':'inactive')],['แบ่งยอด',r=>r.split?'อนุญาต':'ตรงยอดเท่านั้น'],['อายุรายการ',r=>`${r.ttl} นาที`],['ขั้นต่ำ',r=>fmt(r.min)],['',r=>canEdit(r.id,'settings.manage')?act('ตั้งค่า','match-config',r.id,'compact'):'—']]))
+    +panel('รายการฝากที่ยังไม่จับคู่',logRows(deposits,[['เลขรายการ',recordLink],['ร้านค้า',r=>tenantText(r.tenant)],['ยอด',r=>fmt(r.amount)],['ผลจำลอง',r=>`${matchingPlan(r).length} รายการที่ตรงกติกา`],['',r=>canEdit(r.tenant,'matching.run')?act('ดูผลจับคู่','preview-match',r.id,'compact'):'—']]))
     +panel('รายการช่วยถอน',logRows(openWithdrawals,txCols()),go('ดูรายการถอน','withdrawals'))
     +panel('ประวัติจับคู่',logRows(matched,[['เลขจับคู่',r=>esc(r.id)],['รายการฝาก',r=>esc(r.tx)],['รายการถอน',r=>r.parts.map(p=>`${esc(p.tx)} · ${fmt(p.amount)}${p.released?' (ยกเลิกจับคู่)':''}`).join('<br>')],['เวลา',r=>date(r.created)]]));
 }
@@ -3440,14 +3599,14 @@ function usdtPage() {
   const intro=pageHead('จัดการ USDT');
   if(selected==='address') return intro+tabs+panel('Address ของฉัน',stores.map(t=>
     `<div class="section-pad account-row"><div><h3>${rawText(t.name)}</h3><p class="muted small">${t.usdtAddress?`<span class="mono">${esc(t.usdtAddress)}</span>`:'ยังไม่ได้ลงทะเบียน Address'}</p></div>
-    ${!t.usdtAddress&&canEdit(t.id)?act('ลงทะเบียน TRC-20 Address','register-address',t.id,'primary'):''}</div>`).join(''));
-  return intro+tabs+panel(selected==='deposit'?'เติม USDT':'ถอน USDT',logRows(ready,[['ร้านค้า',r=>rawText(r.name)],['Address จำลอง',r=>esc(r.usdtAddress)],['ยอดใช้ได้',r=>fmt(usdtBalance(r.id),'USDT')]]),act(selected==='deposit'?'เติมเงินจำลอง':'ถอนจำลอง','usdt-new',selected,'primary'))
+    ${!t.usdtAddress&&canEdit(t.id,'usdt.manage')?act('ลงทะเบียน TRC-20 Address','register-address',t.id,'primary'):''}</div>`).join(''));
+  return intro+tabs+panel(selected==='deposit'?'เติม USDT':'ถอน USDT',logRows(ready,[['ร้านค้า',r=>rawText(r.name)],['Address จำลอง',r=>esc(r.usdtAddress)],['ยอดใช้ได้',r=>fmt(usdtBalance(r.id),'USDT')]]),ready.some(t=>canEdit(t.id,'usdt.manage'))?act(selected==='deposit'?'เติมเงินจำลอง':'ถอนจำลอง','usdt-new',selected,'primary'):'')
     +panel('ประวัติรายการ',logRows(sorted(visible(state.usdt)).filter(r=>r.type===selected),[['อ้างอิง',r=>rawText(r.ref)],['จำนวน',r=>fmt(Math.abs(r.amount),'USDT')],['TxID จำลอง',r=>esc(r.hash)],['เวลา',r=>date(r.created)]],true));
 }
 function registerAddress(id) {
-  requireEdit(id);
+  requireEdit(id,'usdt.manage');
   confirmAction('ลงทะเบียน Address ทดลอง',`ใช้ DEMO-TRC20-${esc(tenant(id).code)} สำหรับลองเติมและถอน USDT ในไฟล์นี้`,()=>{
-    requireEdit(id);const t=tenant(id);assert(!t.usdtAddress,'ร้านค้านี้ลงทะเบียนแล้ว');t.usdtAddress=`DEMO-TRC20-${t.code}`;
+    requireEdit(id,'usdt.manage');const t=tenant(id);assert(!t.usdtAddress,'ร้านค้านี้ลงทะเบียนแล้ว');t.usdtAddress=`DEMO-TRC20-${t.code}`;
     audit('ลงทะเบียน Address จำลอง',t.code,id);save();notify('เปิดแท็บเติมเงินและถอนแล้ว');
   },'ลงทะเบียนจำลอง');
 }
@@ -3465,22 +3624,22 @@ function banksPage() {
   const today=isoDay(time());
   const activity=b=>bankUsage(b).filter(tx=>isoDay(tx.created)===today);
   const received=b=>activity(b).reduce((v,tx)=>v+bookedAmount(tx),0);
-  return pageHead('บัญชีแบรนด์ของฉัน','',act('รีเฟรช','refresh-view','','','refresh'))
+  return pageHead('บัญชีแบรนด์ของฉัน','',[activeTenants().some(t=>canEdit(t.id,'banks.manage'))?act('เพิ่มบัญชี','bank-new','reserve','primary','plus'):'',act('รีเฟรช','refresh-view','','','refresh')])
     +`<div class="report-strip">${info('บัญชีทั้งหมด',all.length)}${info('เปิดใช้งาน',all.filter(b=>b.status==='active').length)}${info('จับคู่วันนี้',all.reduce((v,b)=>v+activity(b).length,0))}${info('ยอดเข้าวันนี้',fmt(all.reduce((v,b)=>v+received(b),0)))}</div>`
     +viewTabs([['all','ทั้งหมด'],['active','เปิด'],['inactive','ปิด']],active)
-    +panel('รายการบัญชี',logRows(banks,[['ธนาคาร',b=>esc(b.bank)],['บัญชี',b=>`${rawText(b.name)}<small class="cell-sub mono">${esc(b.number)}</small>`],['จับคู่วันนี้',b=>activity(b).length],['ยอดเข้าวันนี้',b=>fmt(received(b))],['ขั้นต่ำ–สูงสุด',b=>fmt(Math.max(b.minAmount||0,rulesFor(b.tenant).min))+' – '+(b.maxAmount?fmt(b.maxAmount):esc(t('ไม่จำกัด')))],['วงเงินต่อวัน',b=>b.dailyCap?fmt(b.dailyCap):esc(t('ไม่จำกัด'))],['สถานะ',b=>badge(b.status)],['ดูรายการ',b=>act('ดูรายการ','bank-view',b.id,'compact')]],true));
+    +panel('รายการบัญชี',logRows(banks,[['ธนาคาร',b=>esc(b.bank)],['บัญชี',b=>`${rawText(b.name)}<small class="cell-sub mono">${esc(b.number)}</small>`],['จับคู่วันนี้',b=>activity(b).length],['ยอดเข้าวันนี้',b=>fmt(received(b))],['ขั้นต่ำ–สูงสุด',b=>fmt(Math.max(b.minAmount||0,rulesFor(b.tenant).min))+' – '+(b.maxAmount?fmt(b.maxAmount):esc(t('ไม่จำกัด')))],['วงเงินต่อวัน',b=>b.dailyCap?fmt(b.dailyCap):esc(t('ไม่จำกัด'))],['สถานะ',b=>badge(b.status)],['ดูรายการ',b=>commands([act('ดูรายการ','bank-view',b.id,'compact'),canEdit(b.tenant,'banks.manage')?act('ตั้งค่าบัญชี','bank-edit',b.id,'compact'):''])]],true));
 }
 function fallbackPage() {
   const banks=reserveBanks(), stores=activeTenants();
   const incoming=banks.flatMap(bankUsage).filter(r=>r.status==='completed');
-  const accounts=logRows(banks,[['ธนาคาร',b=>esc(b.bank)],['เลขบัญชี',b=>esc(b.number)],['ชื่อบัญชี',b=>rawText(b.name)],['ใช้วันนี้',b=>fmt(bankUsage(b).filter(r=>isoDay(r.created)===isoDay(time())).reduce((v,r)=>v+r.amount,0))],['คงเหลือจำลอง',b=>fmt((b.balance||0)+bankUsage(b).reduce((v,r)=>v+bookedAmount(r),0))],['สถานะ',b=>badge(b.status)],['จัดการ',b=>act('ตั้งค่าบัญชี','bank-edit',b.id,'compact')]]);
+  const accounts=logRows(banks,[['ธนาคาร',b=>esc(b.bank)],['เลขบัญชี',b=>esc(b.number)],['ชื่อบัญชี',b=>rawText(b.name)],['ใช้วันนี้',b=>fmt(bankUsage(b).filter(r=>isoDay(r.created)===isoDay(time())).reduce((v,r)=>v+r.amount,0))],['คงเหลือจำลอง',b=>fmt((b.balance||0)+bankUsage(b).reduce((v,r)=>v+bookedAmount(r),0))],['สถานะ',b=>badge(b.status)],['จัดการ',b=>canEdit(b.tenant,'banks.manage')?act('ตั้งค่าบัญชี','bank-edit',b.id,'compact'):'—']]);
   return pageHead('ตั้งค่า Fallback')+`<div class="report-strip">${info('ยอดเงินเข้า',fmt(incoming.reduce((v,r)=>v+r.amount,0)))}${info('รายการ',String(incoming.length))}${info('บัญชีทั้งหมด',String(banks.length))}</div>`
-    +panel('Brand-Bank Fallback','<p class="section-pad muted fallback-note">ยอดฝากที่รับผ่านบัญชีสำรองจะเข้าบัญชีธนาคารของร้านโดยตรง ดูยอดได้ในหน้านี้ และตรวจค่า via ในประวัติ Callback</p>'+stores.map(t=>`<div class="section-pad account-row"><div><strong>${rawText(t.name)}</strong><p class="muted small">รับฝากเข้าบัญชีแบรนด์เมื่อไม่พบคู่ถอนที่ใช้ได้</p></div><div class="account-actions">${badge(state.config[t.id].fallback?'active':'inactive')}${act('ตั้งค่า','fallback-config',t.id,'compact','settings')}</div></div>`).join(''))
-    +panel('บัญชีสำหรับรับฝาก',accounts,stores.some(t=>canEdit(t.id))?act('เพิ่มบัญชี','bank-new','reserve','primary','plus'):'');
+    +panel('Brand-Bank Fallback','<p class="section-pad muted fallback-note">ยอดฝากที่รับผ่านบัญชีสำรองจะเข้าบัญชีธนาคารของร้านโดยตรง ดูยอดได้ในหน้านี้ และตรวจค่า via ในประวัติ Callback</p>'+stores.map(t=>`<div class="section-pad account-row"><div><strong>${rawText(t.name)}</strong><p class="muted small">รับฝากเข้าบัญชีแบรนด์เมื่อไม่พบคู่ถอนที่ใช้ได้</p></div><div class="account-actions">${badge(state.config[t.id].fallback?'active':'inactive')}${canEdit(t.id,'fallback.manage')?act('ตั้งค่า','fallback-config',t.id,'compact','settings'):''}</div></div>`).join(''))
+    +panel('บัญชีสำหรับรับฝาก',accounts,stores.some(t=>canEdit(t.id,'banks.manage'))?act('เพิ่มบัญชี','bank-new','reserve','primary','plus'):'');
 }
 function changeFallback(id) {
-  requireEdit(id); dialog('ตั้งค่า Fallback',checkbox('เปิดใช้บัญชีแบรนด์รับฝาก','enabled',state.config[id].fallback)+checkbox('กระจายยอดเข้าบัญชีสำรอง','spread',state.config[id].spreadFallback!==false),{onSubmit:data=>{
-    requireEdit(id);state.config[id].fallback=data.enabled==='on';state.config[id].spreadFallback=data.spread==='on';audit('ตั้งค่า Fallback',tenant(id).code,id);save();notify('บันทึกการตั้งค่าแล้ว');
+  requireEdit(id,'fallback.manage'); dialog('ตั้งค่า Fallback',checkbox('เปิดใช้บัญชีแบรนด์รับฝาก','enabled',state.config[id].fallback)+checkbox('กระจายยอดเข้าบัญชีสำรอง','spread',state.config[id].spreadFallback!==false),{onSubmit:data=>{
+    requireEdit(id,'fallback.manage');state.config[id].fallback=data.enabled==='on';state.config[id].spreadFallback=data.spread==='on';audit('ตั้งค่า Fallback',tenant(id).code,id);save();notify('บันทึกการตั้งค่าแล้ว');
   }});
 }
 const demoBillFee=10000;
@@ -3489,15 +3648,15 @@ function billingPage() {
   const banks=reserveBanks(), due=banks.filter(b=>paidThrough(b.id)<=time());
   return pageHead('บิลค่าบริการบัญชีแบรนด์','',act('รีเฟรช','refresh-view','','','refresh'))
     +`<div class="report-strip">${info('ค่าบริการต่อบัญชี',fmt(demoBillFee))}${info('รอบบิล','30 '+esc(t('วัน')))}${info('ประมาณการรอบถัดไป',fmt(due.length*demoBillFee))}</div>`
-    +panel('รายการบัญชี',logRows(banks,[['ธนาคาร',b=>esc(b.bank)],['บัญชี',b=>esc(b.number)],['จ่ายถึงวันที่',b=>date(paidThrough(b.id))],['เหลือ (วัน)',b=>Math.max(0,Math.ceil((paidThrough(b.id)-time())/86400000))],['สถานะ',b=>badge(paidThrough(b.id)>time()?'paid':'unpaid')],['จัดการ',b=>canEdit(b.tenant)&&paidThrough(b.id)<=time()?act('ชำระจำลอง','pay-bills',b.id,'compact'):'—']]),
+    +panel('รายการบัญชี',logRows(banks,[['ธนาคาร',b=>esc(b.bank)],['บัญชี',b=>esc(b.number)],['จ่ายถึงวันที่',b=>date(paidThrough(b.id))],['เหลือ (วัน)',b=>Math.max(0,Math.ceil((paidThrough(b.id)-time())/86400000))],['สถานะ',b=>badge(paidThrough(b.id)>time()?'paid':'unpaid')],['จัดการ',b=>canEdit(b.tenant,'billing.pay')&&paidThrough(b.id)<=time()?act('ชำระจำลอง','pay-bills',b.id,'compact'):'—']]),
       act('ดูประวัติทั้งหมด','bill-history')+(due.length?act(`จ่ายหลายบัญชี (${due.length})`,'pay-bills','all','primary'):''));
 }
 function payBills(id) {
-  const banks=reserveBanks().filter(b=>(id==='all'||b.id===id)&&paidThrough(b.id)<=time()&&canEdit(b.tenant));
+  const banks=reserveBanks().filter(b=>(id==='all'||b.id===id)&&paidThrough(b.id)<=time()&&canEdit(b.tenant,'billing.pay'));
   assert(banks.length,'ไม่มีบิลที่ต้องชำระ');const total=banks.length*demoBillFee;
   confirmAction('ชำระบิลจำลอง',`${banks.length} บัญชี รวม ${fmt(total)} หักจากกระเป๋าเครดิตทดลองของร้านค้า ระยะเวลา 30 วัน`,()=>{
     const cost=new Map();
-    for(const b of banks){requireEdit(b.tenant);assert(paidThrough(b.id)<=time(),'มีการชำระบิลนี้แล้ว');cost.set(b.tenant,(cost.get(b.tenant)||0)+demoBillFee);}
+    for(const b of banks){requireEdit(b.tenant,'billing.pay');assert(paidThrough(b.id)<=time(),'มีการชำระบิลนี้แล้ว');cost.set(b.tenant,(cost.get(b.tenant)||0)+demoBillFee);}
     for(const [tenantId,sum] of cost){assert(wallet(tenantId).available>=sum,'เครดิตทดลองของร้านค้าไม่เพียงพอ');}
     const now=time();for(const b of banks){
       const row={id:mint('BILL'),tenant:b.tenant,bankId:b.id,amount:demoBillFee,created:now,until:now+30*86400000};
@@ -3560,18 +3719,14 @@ function merchantsPage() {
   return pageHead('ร้านค้า','จัดการพื้นที่และการเข้าถึงของแต่ละร้าน',act('เพิ่มร้านค้า','merchant-new','','primary','plus'))
     +panel('ร้านค้าทั้งหมด',logRows(visible(state.tenants.map(t=>({...t,tenant:t.id}))),[['รหัส',r=>`<span class="mono">${esc(r.code)}</span>`],['ชื่อร้าน',r=>rawText(r.name)],['สถานะ',r=>badge(r.status)],['เครดิตใช้ได้',r=>fmt(wallet(r.id).available)],['สร้างเมื่อ',r=>date(r.created)],['',r=>act('จัดการ','merchant-edit',r.id,'compact')]]));
 }
-function usersPage() {
-  const rows=visible(state.users);
-  const cols=[['ชื่อผู้ใช้',r=>rawText(r.username||r.email)],['ผู้ใช้',r=>`<strong>${rawText(r.name)}</strong><br><small class="muted">${esc(r.email)}</small>`],['สิทธิ์',r=>r.customRole?rawText(roleTitle(r)):esc(roleTitle(r))],['ร้านค้า',r=>tenantText(r.tenant)],['สถานะ',r=>badge(r.status)],['',r=>r.id===signedIn?'บัญชีของคุณ':canEdit(r.tenant)&&r.role!=='admin'?act('จัดการ','user-edit',r.id,'compact'):'—']];
-  return pageHead('จัดการผู้ใช้','',activeTenants().some(t=>canEdit(t.id))?act('เพิ่มผู้ใช้','user-new','','primary','plus'):'')+panel('บัญชีผู้ใช้งาน',filterBar(['active','inactive'])+logRows(filterRows(rows,r=>[r.name,r.email,r.username,roleTitle(r)]),cols,true));
-}
+
 function apiPage() {
   const keys=sorted(visible(state.keys));
   const ips=visible(state.ipRules);
-  const editable=activeTenants().some(t=>canEdit(t.id));
+  const editable=permission=>activeTenants().some(t=>canEdit(t.id,permission));
   return pageHead('API Key และ IP','จัดการคีย์และรายการ IP ที่อนุญาตใน Sandbox',go('ทดสอบคำขอ API','docs','code'))
-    +panel('API Key',logRows(keys,[['ชื่อ',r=>rawText(r.name)],['ร้านค้า',r=>tenantText(r.tenant)],['คีย์',r=>`<span class="mono">${esc(r.token.slice(0,12))}•••</span>`],['สถานะ',r=>badge(r.status)],['จัดการ',r=>canEdit(r.tenant)?`<div class="row">${act('คัดลอก','copy-key',r.id,'compact','copy')}${act(r.status==='active'?'ยกเลิกคีย์':'เปิดใช้งาน','key-toggle',r.id,r.status==='active'?'danger compact':'positive compact')}</div>`:'—']]),editable?act('สร้างคีย์','key-new','','primary','plus'):'')
-    +panel('IP Whitelist',logRows(ips,[['IP',r=>`<span class="mono">${esc(r.ip)}</span>`],['ร้านค้า',r=>tenantText(r.tenant)],['รายละเอียด',r=>esc(r.note)],['สถานะ',r=>badge(r.status)],['จัดการ',r=>canEdit(r.tenant)?act(r.status==='active'?'ปิดกฎ':'เปิดกฎ','ip-toggle',r.id,r.status==='active'?'caution compact':'positive compact'):'—']]),editable?act('เพิ่ม IP','ip-new','','','plus'):'');
+    +panel('API Key',logRows(keys,[['ชื่อ',r=>rawText(r.name)],['ร้านค้า',r=>tenantText(r.tenant)],['คีย์',r=>`<span class="mono">${esc(r.token.slice(0,12))}•••</span>`],['สถานะ',r=>badge(r.status)],['จัดการ',r=>canEdit(r.tenant,'keys.manage')?`<div class="row">${act('คัดลอก','copy-key',r.id,'compact','copy')}${act(r.status==='active'?'ยกเลิกคีย์':'เปิดใช้งาน','key-toggle',r.id,r.status==='active'?'danger compact':'positive compact')}</div>`:'—']]),editable('keys.manage')?act('สร้างคีย์','key-new','','primary','plus'):'')
+    +panel('IP Whitelist',logRows(ips,[['IP',r=>`<span class="mono">${esc(r.ip)}</span>`],['ร้านค้า',r=>tenantText(r.tenant)],['รายละเอียด',r=>esc(r.note)],['สถานะ',r=>badge(r.status)],['จัดการ',r=>canEdit(r.tenant,'whitelist.manage')?act(r.status==='active'?'ปิดกฎ':'เปิดกฎ','ip-toggle',r.id,r.status==='active'?'caution compact':'positive compact'):'—']]),editable('whitelist.manage')?act('เพิ่ม IP','ip-new','','','plus'):'');
 }
 function callbackPage() {
   const rows=filterRows(sorted(visible(state.jobs)),r=>[r.id,r.tx,r.event,state.txs.find(t=>t.id===r.tx)?.ref,tenantName(r.tenant)]);
@@ -3598,9 +3753,9 @@ function auditPage() {
 function bansPage() {
   const all=pageView==='all';
   const rows=filterRows(sorted(visible(state.bans)),r=>[r.id,r.subject,r.reason,tenantName(r.tenant)]).filter(r=>all||r.status==='blocked');
-  return pageHead('รายการแบนของฉัน','',act('รีเฟรช','refresh-view','','','refresh'))
+  return pageHead('รายการแบนของฉัน','',[activeTenants().some(t=>canEdit(t.id,'bans.manage'))?act('เพิ่มรายการระงับ','ban-new','','danger','ban'):'',act('รีเฟรช','refresh-view','','','refresh')])
     +panel('รายการแบน',filterBar()+`<div class="toolbar"><label class="check"><input type="checkbox" data-include-lifted ${all?'checked':''}>แสดงทั้งหมด (รวมที่ปลดแล้ว)</label></div>`+logRows(rows,[
-      ['บัญชี / อ้างอิง',r=>rawText(r.subject)],['ประเภท',r=>esc(r.reason)],['เวลาที่โดนแบน',r=>date(r.created)],['สถานะ',r=>badge(r.status)],['จัดการ',r=>canEdit(r.tenant)&&r.status==='blocked'?act('ยกเลิกการระงับ','ban-lift',r.id,'positive compact'):'—']],true));
+      ['บัญชี / อ้างอิง',r=>rawText(r.subject)],['ประเภท',r=>esc(r.reason)],['เวลาที่โดนแบน',r=>date(r.created)],['สถานะ',r=>badge(r.status)],['จัดการ',r=>canEdit(r.tenant,'bans.manage')&&r.status==='blocked'?act('ยกเลิกการระงับ','ban-lift',r.id,'positive compact'):'—']],true));
 }
 function liveConfigDetails(){
   const stores=activeTenants(), channels=['ฝาก','ถอน','สลิป'];
@@ -3697,18 +3852,19 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHea
 window.addEventListener('online',()=>refreshHealth(true));window.addEventListener('offline',updateHealthView);
 const response = (description, schema) => ({description,...(schema?{content:{'application/json':{schema}}}:{})});
 function openapiSpec() {
+  const accessSpec=accessApiSpec();
   const transaction = {$ref:'#/components/schemas/Transaction'};
   const error = {$ref:'#/components/schemas/Error'};
   return {
     openapi:'3.1.0', info:{title:'P2PCLONE Sandbox',version:'1.0.0',description:'Browser-local contract used by the API test panel.'},
     servers:[{url:'https://sandbox.example.invalid'}], security:[{ApiKey:[]}],
-    paths:{
+    paths:{...accessSpec.paths,
       '/deposit-choice':{get:{summary:'Preview matching withdrawals in the local demo',parameters:[{name:'amount',in:'query',required:true,schema:{type:'number',exclusiveMinimum:0}}],responses:{'200':response('Matching demo withdrawals')}}},
       ...Object.fromEntries([['/deposit','deposit'],['/withdraw','withdrawal']].map(([path,type])=>[path,{post:{summary:`Create a local ${type}`,requestBody:{required:true,content:{'application/json':{schema:{type:'object',required:['amount','reference'],properties:{amount:{type:'number',exclusiveMinimum:0},reference:{type:'string'},playerId:{type:'string'}}}}}},responses:{'200':response('Existing transaction',transaction),'201':response('Created',transaction)}}}])),
       '/transactions':{post:{summary:'Create a simulated transaction',requestBody:{required:true,content:{'application/json':{schema:{$ref:'#/components/schemas/CreateTransaction'}}}},responses:{'200':response('Existing transaction with the same reference',transaction),'201':response('Created',transaction),'400':response('Invalid request',error),'401':response('Invalid API key',error),'403':response('IP is not allowlisted',error)}}},
       '/transactions/{id}':{get:{summary:'Read a simulated transaction',parameters:[{name:'id',in:'path',required:true,schema:{type:'string'},example:'DP-1101'}],responses:{'200':response('Transaction',transaction),'401':response('Invalid API key',error),'403':response('IP is not allowlisted',error),'404':response('Transaction not found',error)}}}
     },
-    components:{securitySchemes:{ApiKey:{type:'apiKey',in:'header',name:'X-API-Key'}},schemas:{
+    components:{securitySchemes:{ApiKey:{type:'apiKey',in:'header',name:'X-API-Key'}},schemas:{...accessSpec.schemas,
       CreateTransaction:{type:'object',required:['type','amount','reference'],properties:{type:{type:'string',enum:['deposit','withdrawal']},amount:{type:'number',exclusiveMinimum:0,multipleOf:0.01},reference:{type:'string',maxLength:50},playerId:{type:'string'}}},
       Transaction:{type:'object',properties:{status:{type:'integer'},data:{type:'object',properties:{id:{type:'string'},type:{type:'string'},status:{type:'string'},amount:{type:'number'},currency:{type:'string',const:'THB'},reference:{type:'string'},playerId:{type:'string'},payment_path:{type:'string'}}},idempotent:{type:'boolean'}},required:['status','data']},
       Error:{type:'object',required:['status','error'],properties:{status:{type:'integer'},error:{type:'string'}}}
@@ -3726,14 +3882,18 @@ function apiLinks(result) {
   return typeof path==='string'&&/^#pay\/[\w-]+$/.test(path)?go('เปิดหน้าฝากเงินของผู้เล่น',path.slice(1),'eye'):'';
 }
 function docsPage() {
+  const accessTab=pageView==='access';
+  const tabs=viewTabs([['payments','API ธุรกรรม'],['access','API ผู้ใช้และสิทธิ์']],accessTab?'access':'payments');
+  if(accessTab)return pageHead('ทดลอง API','คำขอทั้งหมดประมวลผลในไฟล์นี้',[accessGuide,act('OpenAPI JSON','openapi','','','download')])+tabs+panel('ทดลอง Access API','<div class="section-pad">'+accessWorkbench()+'</div>');
   const keys=visible(state.keys).filter(k=>k.status==='active'&&tenant(k.tenant)?.status==='active');
-  const methods=[['choices','GET /deposit-choice · ดูคู่ถอน'],['deposit','POST /deposit · สร้างฝาก'],['withdrawal','POST /withdraw · สร้างถอน'],['get','GET /transactions/{id} · ดูสถานะ']];
-  const form=keys.length&&currentUser().role!=='viewer'?`<form id="api-form" class="stack-sm">
-    ${select('คีย์ทดสอบ','key',keys.map(k=>[k.id,`${tenantName(k.tenant)} · ${k.name}`]))}${select('คำขอ','operation',methods,'deposit')}
-    <div id="api-meta" class="stack-sm">${apiInputs('deposit')}</div>${input('IP จำลอง','ip',{value:'203.0.113.10'})}
+  const methods=[['choices','GET /deposit-choice · ดูคู่ถอน'],['deposit','POST /deposit · สร้างฝาก'],['withdrawal','POST /withdraw · สร้างถอน'],['get','GET /transactions/{id} · ดูสถานะ']].filter(([op])=>hasGrant(paymentGrants[op]));
+  const initial=methods.some(([op])=>op==='deposit')?'deposit':methods[0]?.[0];
+  const form=keys.length&&methods.length?`<form id="api-form" class="stack-sm">
+    ${select('คีย์ทดสอบ','key',keys.map(k=>[k.id,`${tenantName(k.tenant)} · ${k.name}`]))}${select('คำขอ','operation',methods,initial)}
+    <div id="api-meta" class="stack-sm">${apiInputs(initial)}</div>${input('IP จำลอง','ip',{value:'203.0.113.10'})}
     <button class="btn primary" type="submit">รันคำขอ</button></form>`:'<p>บัญชีนี้ดูคู่มือได้</p>';
   return pageHead('ทดลอง API','คำขอทั้งหมดประมวลผลในไฟล์นี้',act('OpenAPI JSON','openapi','','','download'))
-    +`<div class="grid-2">${panel('คำขอจำลอง',`<div class="section-pad">${form}</div>`)}
+    +tabs+`<div class="grid-2">${panel('คำขอจำลอง',`<div class="section-pad">${form}</div>`)}
     ${panel('ผลตอบกลับ',`<div class="section-pad stack"><pre id="api-result" class="pre" aria-live="polite">${esc(apiResult||t('ยังไม่มีคำขอ'))}</pre><div id="api-links">${apiResult?apiLinks(JSON.parse(apiResult)):''}</div></div>`)}</div>`;
 }
 
@@ -3742,7 +3902,7 @@ function whitelistPage() {
   if(!stores.some(s=>s.id===ipTenant)) ipTenant=stores[0]?.id||'';
   if(!ipDraft) ipDraft=visible(state.ipRules).filter(r=>r.status==='active').map(r=>({...r}));
   const rows=ipDraft.filter(r=>r.tenant===ipTenant&&!r.removed);
-  const editable=canEdit(ipTenant), dirty=ipDraft.some(r=>r.removed||r.fresh);
+  const editable=canEdit(ipTenant,'whitelist.manage'), dirty=ipDraft.some(r=>r.removed||r.fresh);
   const shop=stores.length>1?`<label class="field ip-tenant"><span>ร้านค้า</span><select data-ip-tenant>${stores.map(s=>opt(s.id,s.name,ipTenant,true)).join('')}</select></label>`:'';
   const controls=editable?`<form class="allow-form" id="ip-draft-form"><input type="hidden" name="tenant" value="${esc(ipTenant)}"><label class="filter-label" for="ip-draft-input">เพิ่ม IP Address</label><div class="input-actions"><input id="ip-draft-input" class="control mono" name="ip" aria-describedby="ip-draft-error" autocomplete="off" spellcheck="false" maxlength="64" placeholder="203.0.113.10 / 2001:db8::1 / 203.0.113.0/24" required><button type="submit" class="btn primary">${icon('plus')}เพิ่ม</button></div><p class="notice error" id="ip-draft-error" role="alert" hidden></p></form>`:'';
   const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td class="mono">${esc(r.ip)}</td><td>${editable?`<button class="btn danger icon-only" type="button" data-action="draft-ip-remove" data-id="${esc(r.id)}" aria-label="${esc(t('ลบ IP'))} ${esc(r.ip)}">${icon('trash')}</button>`:''}</td></tr>`).join('');
@@ -3752,7 +3912,7 @@ function whitelistPage() {
     <tbody>${body||'<tr><td colspan="3" class="empty">ยังไม่มี IP ที่ตั้งไว้</td></tr>'}</tbody></table></div><div class="row space"><span class="allow-count" aria-live="polite">${esc(t('ตั้งแล้ว {0} / 20 IP').replace('{0}',rows.length))}</span>${dirty?act('ยกเลิกการแก้ไข','ip-reset','','quiet'):''}</div>${dirty?'<p class="muted small">กดบันทึกเพื่อใช้กฎ</p>':''}</div></div></section>`;
 }
 function addDraftIp(data) {
-  requireEdit(data.tenant);
+  requireEdit(data.tenant,'whitelist.manage');
   const parsed=parseNetwork(data.ip.trim());
   assert(parsed,'กรอก IPv4, IPv6 หรือ CIDR ให้ถูกต้อง');
   const rows=ipDraft.filter(r=>r.tenant===data.tenant&&!r.removed);
@@ -3766,7 +3926,7 @@ function addDraftIp(data) {
 function saveIpRules() {
   assert(canPage('whitelist')&&ipDraft,'เปิดหน้า IP Whitelist ก่อนบันทึก');
   const changed=ipDraft.filter(r=>r.fresh||r.removed);
-  for(const row of changed) requireEdit(row.tenant);
+  for(const row of changed) requireEdit(row.tenant,'whitelist.manage');
   for(const id of new Set(changed.map(r=>r.tenant))){
     assert(ipDraft.filter(r=>r.tenant===id&&!r.removed).length<=20,'ตั้งได้สูงสุด 20 IP ต่อร้านค้า');
   }
@@ -3779,26 +3939,10 @@ function saveIpRules() {
   if(changed.length){for(const id of new Set(changed.map(r=>r.tenant)))audit('บันทึก IP Whitelist',tenant(id).code,id);save();}
   ipDraft=null;render();notify('บันทึก IP Whitelist แล้ว');
 }
-function roleTitle(u) { return state.roles.find(r=>r.id===u.customRole)?.name || roleNames[u.role]; }
-function rolesPage() {
-  const builtins=['viewer','merchant',...(isAdmin()?['admin']:[])].map(role=>({id:role,name:roleNames[role],allowed:role==='viewer'?[...viewerPages]:role==='merchant'?[...merchantPages]:Object.keys(pages)}));
-  const rows=filterRows([...builtins,...visible(state.roles)],r=>[r.name]);
-  return pageHead('บทบาทและสิทธิ์','',activeTenants().some(t=>canEdit(t.id))?act('เพิ่มบทบาท','role-new','','primary','plus'):'')
-    +panel('บทบาท',filterBar()+logRows(rows,[['ชื่อบทบาท',r=>Object.hasOwn(roleNames,r.id)?esc(roleNames[r.id]):rawText(r.name)],['สถานะ',()=>badge('active')],['วันที่สร้าง',r=>date(r.created)],['จัดการ',r=>act('ดูสิทธิ์','role-info',r.id,'compact')]],true));
-}
-function roleInfo(id) {
-  const custom=visible(state.roles).find(r=>r.id===id);
-  const allowed=custom?.allowed || (id==='admin'&&isAdmin()?Object.keys(pages):id==='merchant'?[...merchantPages]:[...viewerPages]);
-  dialog(custom?.name||roleNames[id],`<ul class="permission-list">${allowed.map(p=>`<li>${esc(pages[p].label)}</li>`).join('')}</ul>`);
-}
-function addRole() {
-  const possible=[...viewerPages];
-  dialog('เพิ่มบทบาทดูข้อมูล',tenantPicker()+input('ชื่อบทบาท','name')+`<fieldset class="permission-choices"><legend>หน้าที่อนุญาตให้เปิด</legend>${possible.map(id=>checkbox(pages[id].label,'allow-'+id,['deposits','withdrawals'].includes(id))).join('')}</fieldset>`,{onSubmit:d=>{
-    requireEdit(d.tenant);const name=d.name.trim(),allowed=possible.filter(id=>d['allow-'+id]==='on');
-    assert(name&&allowed.length,'ตั้งชื่อและเลือกอย่างน้อยหนึ่งหน้า');assert(!state.roles.some(r=>r.tenant===d.tenant&&r.name===name),'ชื่อนี้มีอยู่แล้ว');
-    state.roles.push({id:mint('ROLE'),tenant:d.tenant,name,allowed,created:time()});audit('เพิ่มบทบาท',name,d.tenant);save();notify('บันทึกบทบาทแล้ว');
-  }});
-}
+function roleTitle(u) { return state.roles.find(r=>r.id===u.customRole&&r.tenant===u.tenant)?.name || roleNames[u.role]; }
+
+
+
 const assistSamples=[
   {id:'POOL-001',market:'network',amount:80000,bank:bankNames[1],account:'000-9-00041-0'},
   {id:'POOL-002',market:'outside',amount:195000,bank:bankNames[0],account:'000-9-00042-0'}
@@ -3816,13 +3960,13 @@ function assistPage() {
   const tabs=viewTabs([['board','กระดานช่วยถอน'],['mine','รายการที่ฉันช่วย']],mine?'mine':'board');
   const title=pageHead('ระบบช่วยถอน','',act('ดูวิธีการทำงาน','assist-guide')+act('รีเฟรช','refresh-view','','','refresh'));
   if(mine) return title+tabs+panel('รายการที่ฉันช่วย',`<div class="toolbar choice-toolbar">${choiceGroup({key:'assist-history',label:'รายการที่ฉันช่วย',action:'assist-mode',options:[['','กำลังช่วย'],['history','ประวัติ']],active:filters.kind==='history'?'history':''})}</div>`+
-    logRows(history,[['รายการ',r=>esc(r.offer)],['บัญชีต้นทาง',r=>esc(r.account)],['บัญชีปลายทาง',r=>esc(r.destination||'—')],['ยอด',r=>fmt(r.amount)],['สถานะ',r=>badge(r.status)],['จัดการ',r=>r.status==='pending'&&canEdit(r.tenant)?commands([act('ยืนยันสลิปจำลอง','assist-finish',r.id,'positive compact','check'),act('ยกเลิกการจอง','assist-release',r.id,'danger compact','close')],'cell-commands'):'—']],true),
+    logRows(history,[['รายการ',r=>esc(r.offer)],['บัญชีต้นทาง',r=>esc(r.account)],['บัญชีปลายทาง',r=>esc(r.destination||'—')],['ยอด',r=>fmt(r.amount)],['สถานะ',r=>badge(r.status)],['จัดการ',r=>r.status==='pending'&&canEdit(r.tenant,'assist.manage')?commands([act('ยืนยันสลิปจำลอง','assist-finish',r.id,'positive compact','check'),act('ยกเลิกการจอง','assist-release',r.id,'danger compact','close')],'cell-commands'):'—']],true),
     act('ส่งออก CSV','assist-export'));
   const markets={network:'ช่วยร้านอื่น',outside:'ช่วยร้านนอกกลุ่ม',own:'ของฉัน'};
   const rows=boardItems().filter(r=>(board==='board'||r.market===board)&&(!filters.min||r.amount>=Number(filters.min)*100)&&(!filters.max||r.amount<=Number(filters.max)*100));
   return title+tabs+`<section class="section"><div class="toolbar choice-toolbar"><div class="filter-field"><span class="filter-label">กลุ่มร้านค้า</span>${choiceGroup({key:'assist-board',label:'กลุ่มร้านค้า',action:'view-tab',options:[['board','ทั้งหมด'],...Object.entries(markets)],active:board})}</div></div>
     <form id="filters" class="toolbar filter-toolbar">${filterLine(input('ยอดขั้นต่ำ','min',{type:'number',min:0,required:false,value:filters.min})+input('ยอดสูงสุด','max',{type:'number',min:0,required:false,value:filters.max}))}</form>
-    ${logRows(rows,[['รายการถอน',r=>esc(r.id)],['ประเภท',r=>markets[r.market]],['บัญชีปลายทาง',r=>`${esc(r.bank)}<small class="cell-sub mono">${esc(r.account)}</small>`],['ยอดที่ช่วยได้',r=>fmt(r.amount)],['เหลือเวลา',r=>`<time data-assist-expiry="${r.expires}" datetime="${new Date(r.expires).toISOString()}">${assistTime(r.expires)}</time>`],['จัดการ',r=>activeTenants().some(t=>canEdit(t.id))?act('ช่วยถอน','assist-book',r.id,'primary compact'):'—']],true)}</section>`;
+    ${logRows(rows,[['รายการถอน',r=>esc(r.id)],['ประเภท',r=>markets[r.market]],['บัญชีปลายทาง',r=>`${esc(r.bank)}<small class="cell-sub mono">${esc(r.account)}</small>`],['ยอดที่ช่วยได้',r=>fmt(r.amount)],['เหลือเวลา',r=>`<time data-assist-expiry="${r.expires}" datetime="${new Date(r.expires).toISOString()}">${assistTime(r.expires)}</time>`],['จัดการ',r=>activeTenants().some(t=>canEdit(t.id,'assist.manage'))?act('ช่วยถอน','assist-book',r.id,'primary compact'):'—']],true)}</section>`;
 }
 function assistTime(expires){
   const seconds=Math.max(0,Math.ceil((expires-time())/1000));
@@ -3838,18 +3982,18 @@ setInterval(()=>{
 },1000);
 function bookAssist(id) {
   const item=boardItems().find(r=>r.id===id);assert(item,'รายการนี้ไม่เปิดให้จองแล้ว');
-  const banks=visible(state.banks).filter(b=>b.status==='active'&&canEdit(b.tenant)&&(!item.tenant||item.tenant===b.tenant));
+  const banks=visible(state.banks).filter(b=>b.status==='active'&&canEdit(b.tenant,'assist.manage')&&(!item.tenant||item.tenant===b.tenant));
   assert(banks.length,'เพิ่มบัญชีต้นทางที่เปิดใช้งานก่อนจอง');
   dialog('จองรายการช่วยถอน',`<div class="detail-grid">${info('รายการถอน',esc(id))}${info('ยอดที่ช่วยได้',fmt(item.amount))}${info('ธนาคารปลายทาง',esc(item.bank))}${info('บัญชีปลายทาง',esc(item.account))}</div>`+select('บัญชีต้นทาง','bank',banks.map(b=>[b.id,`${b.name} · ${b.number}`])),{submit:'จองจำลอง',onSubmit:d=>{
-    const bank=banks.find(b=>b.id===d.bank);assert(bank&&item.expires>time()&&boardItems().some(r=>r.id===id),'รายการนี้จองไม่ได้');requireEdit(bank.tenant);
+    const bank=banks.find(b=>b.id===d.bank);assert(bank&&item.expires>time()&&boardItems().some(r=>r.id===id),'รายการนี้จองไม่ได้');requireEdit(bank.tenant,'assist.manage');
     state.assists.unshift({id:mint('AS'),offer:id,tenant:bank.tenant,account:bank.number,amount:item.amount,destination:item.account,bank:item.bank,expires:item.expires,status:'pending',created:time()});
     pageView='mine';filters.kind='';audit('จองช่วยถอน',id,bank.tenant);save();notify('จองรายการแล้ว');
   }});
 }
 function finishAssist(id,complete) {
-  const item=visible(state.assists).find(r=>r.id===id&&r.status==='pending');assert(item,'ไม่พบการจอง');requireEdit(item.tenant);
+  const item=visible(state.assists).find(r=>r.id===id&&r.status==='pending');assert(item,'ไม่พบการจอง');requireEdit(item.tenant,'assist.manage');
   confirmAction(complete?'ยืนยันการช่วยถอนจำลอง':'ยกเลิกการจอง',`${item.offer} · ${fmt(item.amount)}`,()=>{
-    requireEdit(item.tenant);assert(item.status==='pending','รายการปิดแล้ว');
+    requireEdit(item.tenant,'assist.manage');assert(item.status==='pending','รายการปิดแล้ว');
     const own=state.txs.find(t=>t.id===item.offer&&t.tenant===item.tenant);
     if(complete){assert((!item.expires||item.expires>time())&&(!own||own.status==='pending'&&own.expires>time()),'รายการถอนนี้ปิดหรือหมดเวลาแล้ว');}
     item.status=complete?'completed':'cancelled';item.updated=time();filters.kind='history';
@@ -3922,11 +4066,662 @@ function faqPage() {
 function termsPage() {
   return pageHead('ข้อกำหนดและเงื่อนไข','', '<a class="btn" href="https://ui-oneday.onedaypayment.com/customer/terms" target="_blank" rel="noopener noreferrer">ข้อกำหนดของ One2P ↗</a>')+panel('การใช้บัญชีทดลอง',`<div class="section-pad stack"><p>บัญชี ร้านค้า และยอดเงินใน P2PCLONE เป็นข้อมูลสมมติ การยืนยันรายการเปลี่ยนเฉพาะข้อมูลในเบราว์เซอร์ที่เปิดไฟล์</p><p>ใช้ข้อมูลตัวอย่างในการทดลองฝาก ถอน ส่งสลิป และลงทะเบียน Address สามารถคืนข้อมูลเริ่มต้นได้จากหน้าเข้าสู่ระบบ</p></div>`);
 }
+const pageGrant=id=>({account:'account.self',users:'users.read',roles:'roles.read'}[id]||'page.'+id);
+const accessCatalog=new Map();
+function addGrant(code,label,group,channel,requires=[],fixed=false){
+  accessCatalog.set(code,{code,label,group,channel,requires,fixed});
+}
+for(const group of nav)for(const [id,label] of group.links){
+  addGrant(pageGrant(id),label,group.label||'ภาพรวม',['account','users','roles'].includes(id)?'UI / API':'UI',[],['merchants','account'].includes(id));
+}
+for(const [resource,actions] of Object.entries({
+  users:{create:'สร้างบัญชีผู้ใช้',update:'แก้ไขข้อมูลผู้ใช้',assign:'กำหนดบทบาทผู้ใช้',status:'เปิดหรือระงับบัญชี',password:'ตั้งรหัสผ่านให้ผู้ใช้',archive:'เก็บและกู้คืนบัญชี'},
+  roles:{create:'สร้างบทบาท',update:'แก้ไขบทบาทและสิทธิ์',delete:'ลบบทบาทที่ไม่มีสมาชิก'}
+})){
+  for(const [action,label] of Object.entries(actions))addGrant(resource+'.'+action,label,'การจัดการทีม','UI / API',[resource+'.read']);
+}
+const operationGrants=[
+  ['deposits','deposits.manage','จัดการรายการฝาก'],['withdrawals','withdrawals.manage','จัดการรายการถอน'],
+  ['slips','slips.verify','ตรวจสลิปจำลอง'],['assist','assist.manage','จองและยืนยันงานช่วยถอน'],
+  ['matching','matching.run','ทดสอบและจับคู่รายการ'],['settings','settings.manage','เปลี่ยนกติกาการจับคู่'],
+  ['banks','banks.manage','จัดการบัญชีธนาคาร'],['fallback','fallback.manage','เปลี่ยนการตั้งค่า Fallback'],
+  ['billing','billing.pay','ชำระบิลค่าบริการ'],['usdt','usdt.manage','จัดการ Address และรายการ USDT'],
+  ['bans','bans.manage','จัดการรายการระงับ'],['api','keys.manage','จัดการคีย์ร้านค้า'],['whitelist','whitelist.manage','บันทึก IP Whitelist']
+];
+for(const [page,code,label] of operationGrants)addGrant(code,label,'การดำเนินงานร้านค้า','UI',[pageGrant(page)]);
+const paymentGrants={choices:'payments.choices',get:'payments.read',deposit:'payments.deposit',withdrawal:'payments.withdraw'};
+for(const [action,label] of Object.entries({choices:'ดูตัวเลือกจับคู่',get:'อ่านสถานะธุรกรรม',deposit:'สร้างรายการฝาก',withdrawal:'สร้างรายการถอน'})){
+  addGrant(paymentGrants[action],label,'API ธุรกรรม','API',['page.docs']);
+}
+addGrant('platform.manage','จัดการร้านค้า เครดิต และอนุมัติระดับระบบ','เจ้าของระบบ','UI',[],true);
+const defaultGrants={
+  admin:new Set(accessCatalog.keys()),
+  merchant:new Set([...accessCatalog.values()].filter(p=>!p.fixed||p.code==='account.self').map(p=>p.code)),
+  viewer:new Set([...viewerPages].map(pageGrant).concat('account.self'))
+};
+function customGrants(role){
+  const saved=Array.isArray(role?.permissions)?role.permissions:(Array.isArray(role?.allowed)?role.allowed:[]).map(pageGrant);
+  return new Set(['account.self',...saved.filter(code=>accessCatalog.has(code)&&!accessCatalog.get(code).fixed)]);
+}
+function effectiveGrants(user){
+  if(!user)return new Set();
+  if(user.customRole)return customGrants(state.roles.find(r=>r.id===user.customRole&&r.tenant===user.tenant));
+  return Object.hasOwn(defaultGrants,user.role)?defaultGrants[user.role]:new Set(['account.self']);
+}
+function hasGrant(code){return effectiveGrants(currentUser()).has(code);}
+function accessCheck(ok,status,code,message){
+  if(!ok)throw Object.assign(new Error(message),{status,code});
+}
+function denyAccess(){accessCheck(false,403,'FORBIDDEN','บัญชีนี้ไม่มีสิทธิ์ดำเนินการ');}
+function missingAccess(){accessCheck(false,404,'NOT_FOUND','ไม่พบข้อมูลในขอบเขตที่เข้าถึงได้');}
+function invalidAccess(message){accessCheck(false,400,'INVALID_REQUEST',message);}
+function accessScope(id){
+  const actor=currentUser();return !!actor&&(actor.role==='admin'?(!scope||id===scope):id===actor.tenant);
+}
+function accessStore(id){
+  if(!id||!accessScope(id)||!tenant(id))missingAccess();
+  accessCheck(tenant(id).status==='active',409,'TENANT_INACTIVE','ร้านค้านี้ยังไม่เปิดใช้งาน');return id;
+}
+function accessSubset(codes){const own=effectiveGrants(currentUser());return [...codes].every(p=>own.has(p));}
+function rolePermissions(id){
+  return Object.hasOwn(defaultGrants,id)?defaultGrants[id]:customGrants(state.roles.find(r=>r.id===id));
+}
+function accessUserTarget(id){
+  const row=state.users.find(u=>u.id===id);
+  if(!row||!accessScope(row.tenant))missingAccess();return row;
+}
+function accessRoleTarget(id){
+  if(Object.hasOwn(roleNames,id)){
+    if(id==='admin'&&!isAdmin())missingAccess();
+    return {id,name:roleNames[id],tenant:null,builtin:true};
+  }
+  const row=state.roles.find(r=>r.id===id&&accessScope(r.tenant));if(!row)missingAccess();return row;
+}
+function userManageable(row){
+  return row.role!=='admin'&&row.id!==signedIn&&accessScope(row.tenant)&&tenant(row.tenant)?.status==='active'&&accessSubset(effectiveGrants(row));
+}
+function roleManageable(row){
+  return !row.builtin&&accessScope(row.tenant)&&tenant(row.tenant)?.status==='active'&&row.id!==currentUser()?.customRole&&accessSubset(customGrants(row));
+}
+function availableRoles(shop){
+  return [{id:'viewer',name:roleNames.viewer},{id:'merchant',name:roleNames.merchant},...state.roles.filter(r=>r.tenant===shop)]
+    .filter(r=>accessSubset(rolePermissions(r.id))&&!(currentUser().customRole&&r.id==='merchant')).map(r=>({id:r.id,name:r.name}));
+}
+function checkRoleAssignment(id,shop){
+  accessCheck(availableRoles(shop).some(r=>r.id===id),403,'ROLE_NOT_ASSIGNABLE','เลือกบทบาทของร้านค้าที่คุณมีสิทธิ์มอบหมาย');
+}
+function normalizeGrants(values){
+  if(!Array.isArray(values))invalidAccess('ส่งรายการรหัสสิทธิ์เป็นอาร์เรย์');
+  const result=new Set(['account.self']);
+  for(const code of values){
+    const meta=accessCatalog.get(code);
+    if(!meta)invalidAccess('พบรหัสสิทธิ์ที่ไม่รู้จัก');
+    if(meta.fixed&&code!=='account.self'||!hasGrant(code))denyAccess();
+    result.add(code);for(const dep of meta.requires)result.add(dep);
+  }
+  return [...result].sort();
+}
+function accessString(value,max=120){
+  if(typeof value!=='string'||!value.trim()||value.trim().length>max)invalidAccess('ตรวจข้อมูลที่จำเป็นและความยาวของข้อความ');
+  return value.trim();
+}
+function identityValues(body,id){
+  const values={};
+  if('name' in body)values.name=accessString(body.name);
+  if('email' in body){
+    values.email=accessString(body.email).toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))invalidAccess('กรอกอีเมลให้ถูกต้อง');
+  }
+  if('username' in body){
+    values.username=accessString(body.username).toLowerCase();
+    if(/\s/.test(values.username))invalidAccess('ชื่อเข้าสู่ระบบต้องไม่มีช่องว่าง');
+  }
+  const identifiers=[values.email,values.username].filter(Boolean);
+  if(identifiers.length){
+    const taken=identifiers.includes('demo')||state.users.some(u=>u.id!==id&&[u.username,u.email].some(x=>x&&identifiers.includes(x.toLowerCase())));
+    accessCheck(!taken,409,'IDENTITY_EXISTS','ชื่อเข้าสู่ระบบหรืออีเมลนี้ถูกใช้แล้ว');
+  }
+  return values;
+}
+function validateNewPassword(value){
+  if(typeof value!=='string'||value.length<8||value.length>256)invalidAccess('ใช้รหัสผ่าน 8–256 ตัวอักษร');
+}
+async function deriveAccessPassword(password,salt){
+  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+  const saltBytes=Uint8Array.from(atob(salt),c=>c.charCodeAt(0));
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:saltBytes,iterations:210000,hash:'SHA-256'},raw,256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+async function makeAccessCredential(password){
+  const salt=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+  return {salt,digest:await deriveAccessPassword(password,salt)};
+}
+async function matchesAccessPassword(user,password){
+  if(typeof password!=='string'||!user)return false;
+  return user.credential?await deriveAccessPassword(password,user.credential.salt)===user.credential.digest:user.password===password;
+}
+function accessUserDto(row){
+  return {id:row.id,tenant:row.tenant,name:row.name,username:row.username||row.email,email:row.email,role:row.customRole||row.role,
+    roleName:roleTitle(row),status:row.status,created:row.created??null,updated:row.updated??null,lastLogin:row.lastLogin??null,version:row.version||1};
+}
+function accessRoleDto(row){
+  return {id:row.id,tenant:row.tenant??null,name:row.name,description:row.description||'',type:row.builtin?'system':'custom',
+    members:visible(state.users).filter(u=>(u.customRole||u.role)===row.id).length,
+    permissions:[...rolePermissions(row.id)].sort(),created:row.created??null,updated:row.updated??null,version:row.version||1};
+}
+function accessAuditRow(action,row,detail=''){
+  const actor=currentUser();
+  state.audit.unshift({id:mint('AU'),type:'access',actorId:actor?.id||signedIn,actor:actor?.name||'Sandbox',target:row.id,tenant:row.tenant??null,action,detail,created:time()});
+}
+function finishAccessUpdate(row,values,action,detail=''){
+  Object.assign(row,values,{updated:time(),version:(row.version||1)+1});
+  accessAuditRow(action,row,detail);save();
+}
+function checkAccessVersion(row,expected){
+  if(expected===undefined)return;
+  accessCheck(Number.isInteger(expected)&&expected>0,400,'INVALID_REQUEST','เลขรุ่นต้องเป็นจำนวนเต็มบวก');
+  accessCheck(expected===(row.version||1),412,'VERSION_CONFLICT','ข้อมูลถูกแก้ไขแล้ว เปิดรายการล่าสุดอีกครั้ง');
+}
+function accessPage(items,query){
+  const numeric=(key,fallback,max)=>{
+    const raw=query.get(key);if(raw===null)return fallback;
+    if(!/^[1-9]\d*$/.test(raw)||!Number.isSafeInteger(Number(raw))||Number(raw)>max)invalidAccess('ค่าหน้าและขนาดหน้าไม่ถูกต้อง');
+    return Number(raw);
+  };
+  const size=numeric('pageSize',10,100),pages=Math.max(1,Math.ceil(items.length/size)),page=Math.min(pages,numeric('page',1,Number.MAX_SAFE_INTEGER));
+  return {data:items.slice((page-1)*size,page*size),meta:{total:items.length,page,pageSize:size,pages}};
+}
+
+// The directory, API console and OpenAPI download use this same operation catalog.
+const accessEndpoints=[
+  ['me','GET','/me','account.self','บัญชีของฉัน'],
+  ['me-edit','PATCH','/me','account.self','แก้ไขโปรไฟล์ตนเอง','name email username'],
+  ['me-password','POST','/me/password','account.self','เปลี่ยนรหัสผ่านตนเอง','currentPassword newPassword'],
+  ['catalog','GET','/permissions','account.self','แค็ตตาล็อกสิทธิ์'],
+  ['role-options','GET','/role-options','account.self','บทบาทที่มอบหมายได้'],
+  ['users','GET','/users','users.read','รายชื่อผู้ใช้'],
+  ['user-add','POST','/users','users.create','สร้างบัญชีผู้ใช้','tenant name email username password role status'],
+  ['user','GET','/users/{id}','users.read','ข้อมูลผู้ใช้'],
+  ['user-edit','PATCH','/users/{id}','users.update','แก้ไขข้อมูลผู้ใช้','name email username'],
+  ['user-grants','GET','/users/{id}/permissions','users.read','สิทธิ์ที่ใช้ได้'],
+  ['user-history','GET','/users/{id}/activity','users.read','ประวัติของบัญชี'],
+  ['user-role','PUT','/users/{id}/role','users.assign','กำหนดบทบาทผู้ใช้','role'],
+  ['user-status','PATCH','/users/{id}/status','users.status','เปิดหรือระงับบัญชี','status'],
+  ['user-password','POST','/users/{id}/reset-password','users.password','ตั้งรหัสผ่านให้ผู้ใช้','newPassword'],
+  ['user-archive','DELETE','/users/{id}','users.archive','เก็บบัญชีเข้าคลัง'],
+  ['user-restore','POST','/users/{id}/restore','users.archive','กู้คืนบัญชี'],
+  ['roles','GET','/roles','roles.read','รายชื่อบทบาท'],
+  ['role-add','POST','/roles','roles.create','สร้างบทบาท','tenant name description permissions'],
+  ['role','GET','/roles/{id}','roles.read','รายละเอียดบทบาท'],
+  ['role-edit','PATCH','/roles/{id}','roles.update','แก้ไขบทบาทและสิทธิ์','name description permissions'],
+  ['role-remove','DELETE','/roles/{id}','roles.delete','ลบบทบาทที่ไม่มีสมาชิก'],
+  ['role-members','GET','/roles/{id}/members','roles.read','สมาชิกในบทบาท'],
+  ['role-history','GET','/roles/{id}/activity','roles.read','ประวัติบทบาท']
+].map(([key,method,suffix,permission,label,fields=''])=>({key,method,path:'/access'+suffix,permission,label,fields:fields?fields.split(' '):[],
+  regex:new RegExp('^/access'+suffix.replace('{id}','([^/]+)')+'$')}));
+function accessRoleRows(shop){
+  const builtins=['viewer','merchant',...(isAdmin()?['admin']:[])].map(accessRoleTarget);
+  return [...builtins,...visible(state.roles).filter(r=>!shop||r.tenant===shop)];
+}
+function directoryList(type,query){
+  const shop=query.get('tenant'),q=(query.get('q')||'').trim().toLowerCase();
+  if(shop&&(!accessScope(shop)||!tenant(shop)))missingAccess();
+  const contains=values=>!q||values.some(x=>String(x||'').toLowerCase().includes(q));
+  if(type==='roles'){
+    const kind=query.get('type');if(kind&&!['system','custom'].includes(kind))invalidAccess('ประเภทบทบาทไม่ถูกต้อง');
+    const roles=accessRoleRows(shop).map(accessRoleDto).filter(r=>(!kind||r.type===kind)&&contains([r.id,r.name,t(r.name),r.description,tenantName(r.tenant)]));
+    if(shop)for(const r of roles)r.members=visible(state.users).filter(u=>u.tenant===shop&&(u.customRole||u.role)===r.id).length;
+    return accessPage(roles,query);
+  }
+  const status=query.get('status'),role=query.get('role');
+  if(status&&!['active','inactive','archived'].includes(status))invalidAccess('สถานะบัญชีไม่ถูกต้อง');
+  const rows=visible(state.users).filter(u=>(!shop||u.tenant===shop)&&(!status||u.status===status)&&(!role||(u.customRole||u.role)===role)
+    &&contains([u.id,u.name,u.username,u.email,roleTitle(u),tenantName(u.tenant)])).map(accessUserDto);
+  rows.sort((a,b)=>a.name.localeCompare(b.name,languages[language].tag)||a.id.localeCompare(b.id));return accessPage(rows,query);
+}
+function accessActivity(row,query){
+  const logs=state.audit.filter(e=>e.target===row.id&&e.tenant===row.tenant);
+  return accessPage(sorted(logs).map(e=>({id:e.id,created:e.created,actor:e.actor,actorId:e.actorId??null,target:e.target,action:e.action,detail:e.detail||''})),query);
+}
+function roleDraft(body,shop,existing=null){
+  const name='name' in body?accessString(body.name,80):existing?.name;
+  if(!name)invalidAccess('กรอกชื่อบทบาท');
+  const duplicate=Object.values(roleNames).some(n=>n.toLowerCase()===name.toLowerCase())||
+    state.roles.some(r=>r.id!==existing?.id&&r.tenant===shop&&r.name.toLowerCase()===name.toLowerCase());
+  accessCheck(!duplicate,409,'ROLE_NAME_EXISTS','ชื่อบทบาทนี้ใช้แล้วในร้านค้า');
+  const desc=body.description??existing?.description??'';
+  if(typeof desc!=='string'||desc.length>500)invalidAccess('คำอธิบายยาวได้สูงสุด 500 ตัวอักษร');
+  const permissions=normalizeGrants('permissions' in body?body.permissions:existing?[...customGrants(existing)]:[]);
+  return {name,description:desc.trim(),permissions,allowed:Object.keys(pages).filter(id=>permissions.includes(pageGrant(id)))};
+}
+async function changeAccessPassword(row,password,self){
+  validateNewPassword(password);
+  const credential=await makeAccessCredential(password);
+  const authVersion=(row.authVersion||0)+1;
+  if(self){sessionAccessVersion=authVersion;writeJson('sessionStorage',sessionKey,{id:row.id,authVersion});}
+  delete row.password;
+  finishAccessUpdate(row,{credential,authVersion},self?'เปลี่ยนรหัสผ่านตนเอง':'ตั้งรหัสผ่านให้ผู้ใช้');
+}
+function selectedIdentityRole(row){return row.customRole||row.role;}
+function assignIdentityRole(id){return Object.hasOwn(roleNames,id)?{role:id,customRole:null}:{role:'viewer',customRole:id};}
+function userMutations(row,code){
+  if(!userManageable(row)||!hasGrant(code)||currentUser().customRole&&row.role==='merchant'&&!row.customRole)denyAccess();
+}
+async function executeAccess(op,id,query,body,expected){
+  const actor=currentUser();accessCheck(actor,401,'AUTH_REQUIRED','กรุณาเข้าสู่ระบบ');
+  if(!hasGrant(op.permission))denyAccess();
+  if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!op.fields.includes(k)))invalidAccess('ฟิลด์คำขอไม่ถูกต้อง');
+  if(op.method==='PATCH'&&!Object.keys(body).length)invalidAccess('ระบุข้อมูลที่ต้องการเปลี่ยน');
+  const result=data=>({status:200,data});
+  switch(op.key){
+    case 'me':return result({...accessUserDto(actor),permissions:[...effectiveGrants(actor)].sort()});
+    case 'me-edit':{
+      checkAccessVersion(actor,expected);const values=identityValues(body,actor.id);
+      finishAccessUpdate(actor,values,'แก้ไขโปรไฟล์ตนเอง',Object.keys(values).join(', '));return result(accessUserDto(actor));
+    }
+    case 'me-password':
+      checkAccessVersion(actor,expected);
+      accessCheck(await matchesAccessPassword(actor,body.currentPassword),403,'PASSWORD_MISMATCH','รหัสผ่านปัจจุบันไม่ถูกต้อง');
+      await changeAccessPassword(actor,body.newPassword,true);return result(accessUserDto(actor));
+    case 'catalog':return result([...accessCatalog.values()].map(g=>({...g,held:hasGrant(g.code),grantable:!g.fixed&&hasGrant(g.code)})));
+    case 'role-options':{
+      if(!['users.create','users.assign','roles.read'].some(hasGrant))denyAccess();
+      return result(availableRoles(accessStore(query.get('tenant')||actor.tenant||scope)));
+    }
+    case 'users':case 'roles':return {status:200,...directoryList(op.key,query)};
+    case 'user-add':{
+      const shop=accessStore(body.tenant||actor.tenant||scope),role=body.role??'viewer',status=body.status??'active';
+      checkRoleAssignment(role,shop);
+      if(!['active','inactive'].includes(status))invalidAccess('สถานะบัญชีไม่ถูกต้อง');
+      const values=identityValues({name:body.name,email:body.email,username:body.username??body.email});
+      validateNewPassword(body.password);
+      const credential=await makeAccessCredential(body.password),stamp=time();
+      const row={id:mint('U'),tenant:shop,...values,...assignIdentityRole(role),status,credential,version:1,authVersion:0,created:stamp,updated:stamp,lastLogin:null};
+      state.users.push(row);accessAuditRow('สร้างบัญชีผู้ใช้',row,role);save();return {status:201,data:accessUserDto(row)};
+    }
+    case 'role-add':{
+      const shop=accessStore(body.tenant||actor.tenant||scope);
+      if(!Array.isArray(body.permissions))invalidAccess('ส่งรายการรหัสสิทธิ์เป็นอาร์เรย์');
+      const values=roleDraft(body,shop),stamp=time();
+      const row={id:mint('ROLE'),tenant:shop,...values,version:1,created:stamp,updated:stamp};
+      state.roles.push(row);accessAuditRow('สร้างบทบาท',row,values.permissions.join(', '));save();return {status:201,data:accessRoleDto(row)};
+    }
+  }
+  if(op.key.startsWith('user')){
+    const row=accessUserTarget(id);
+    if(op.key==='user')return result(accessUserDto(row));
+    if(op.key==='user-grants')return result({id:row.id,role:selectedIdentityRole(row),permissions:[...effectiveGrants(row)].sort()});
+    if(op.key==='user-history')return {status:200,...accessActivity(row,query)};
+    userMutations(row,op.permission);checkAccessVersion(row,expected);
+    if(op.key==='user-archive'||op.key==='user-restore'){
+      const archive=op.key==='user-archive';
+      if(archive&&row.status!=='archived'||!archive&&row.status==='archived'){
+        finishAccessUpdate(row,{status:archive?'archived':'inactive',authVersion:(row.authVersion||0)+1},op.label);
+      }
+      return result(accessUserDto(row));
+    }
+    accessCheck(row.status!=='archived',409,'ACCOUNT_ARCHIVED','กู้คืนบัญชีก่อนแก้ไข');
+    if(op.key==='user-edit'){
+      const values=identityValues(body,row.id);finishAccessUpdate(row,values,op.label,Object.keys(values).join(', '));
+    }else if(op.key==='user-role'){
+      checkRoleAssignment(body.role,row.tenant);
+      if(selectedIdentityRole(row)!==body.role)finishAccessUpdate(row,assignIdentityRole(body.role),op.label,selectedIdentityRole(row)+' → '+body.role);
+    }else if(op.key==='user-status'){
+      if(!['active','inactive'].includes(body.status))invalidAccess('สถานะบัญชีไม่ถูกต้อง');
+      if(body.status!==row.status)finishAccessUpdate(row,{status:body.status,authVersion:(row.authVersion||0)+1},op.label,row.status+' → '+body.status);
+    }else if(op.key==='user-password'){await changeAccessPassword(row,body.newPassword,false);}
+    return result(accessUserDto(row));
+  }
+  const row=accessRoleTarget(id);
+  if(op.key==='role')return result(accessRoleDto(row));
+  if(op.key==='role-history')return {status:200,...accessActivity(row,query)};
+  if(op.key==='role-members'){
+    if(!hasGrant('users.read'))denyAccess();
+    query.set('role',row.id);return {status:200,...directoryList('users',query)};
+  }
+  if(!roleManageable(row))denyAccess();checkAccessVersion(row,expected);
+  if(op.key==='role-remove'){
+    accessCheck(!state.users.some(u=>u.customRole===row.id),409,'ROLE_IN_USE','ย้ายสมาชิกออกจากบทบาทนี้ก่อนลบ');
+    state.roles=state.roles.filter(r=>r.id!==row.id);
+    accessAuditRow(op.label,row,row.name);save();return {status:204,data:null};
+  }
+  const before=customGrants(row),values=roleDraft(body,row.tenant,row);
+  const changes=[...values.permissions.filter(p=>!before.has(p)).map(p=>'+'+p),...[...before].filter(p=>!values.permissions.includes(p)).map(p=>'−'+p)];
+  finishAccessUpdate(row,values,op.label,changes.join(', ')||values.name);return result(accessRoleDto(row));
+}
+async function dispatchAccess(method,path,options={}){
+  try{
+    if(typeof path!=='string'||!path.startsWith('/access/')||path.includes('#'))invalidAccess('เส้นทางคำขอไม่ถูกต้อง');
+    const url=new URL(path,'https://sandbox.example.invalid');
+    const candidates=accessEndpoints.filter(e=>e.regex.test(url.pathname));
+    if(!candidates.length)missingAccess();
+    const op=candidates.find(e=>e.method===String(method).toUpperCase());
+    accessCheck(op,405,'METHOD_NOT_ALLOWED','เมธอดนี้ใช้กับเส้นทางนี้ไม่ได้');
+    const match=op.regex.exec(url.pathname);
+    const response=await executeAccess(op,match[1]&&decodeURIComponent(match[1]),url.searchParams,options.body===undefined?{}:options.body,options.ifMatch);
+    return structuredClone(response);
+  }catch(e){return {status:e.status||400,error:{code:e.code||'INVALID_REQUEST',message:t(e.message)}};}
+}
+window.P2PAccess=Object.freeze({request:async(method,path,options={})=>{
+  const result=await withWorkspace(()=>dispatchAccess(method,path,options));
+  if(result.status<300&&String(method).toUpperCase()!=='GET'&&!modal.open)render();
+  return result;
+}});
+async function submitAccess(method,path,body={},version){
+  const result=await dispatchAccess(method,path,{body,ifMatch:version});
+  if(result.error)throw new Error(result.error.message);
+  return result.data;
+}
+
+const accessGuide='<a class="btn" href="./USER_ACCESS_API.md" target="_blank" rel="noopener">'+icon('file')+'คู่มือ API</a>';
+function accessActions(items){return commands(items,'access-actions');}
+function accessSummary(items){return `<div class="report-strip access-summary">${items.map(([label,n])=>info(label,String(n))).join('')}</div>`;}
+function directoryPager(meta){
+  const button=(label,n,disabled)=>`<button class="btn compact" type="button" data-action="page" data-id="${n}"${disabled?' disabled':''}>${esc(t(label))}</button>`;
+  return `<div class="table-foot row space"><span>${esc(perfText('{0} รายการ · หน้า {1} / {2}',meta.total,meta.page,meta.pages))}</span>
+    <label class="page-size">ต่อหน้า <select aria-label="รายการต่อหน้า" data-page-size>${[10,25,50].map(n=>opt(String(n),n,String(meta.pageSize))).join('')}</select></label>
+    ${meta.pages>1?`<div class="row">${button('ก่อนหน้า',meta.page-1,meta.page===1)}${button('ถัดไป',meta.page+1,meta.page===meta.pages)}</div>`:''}</div>`;
+}
+function directoryQuery(){
+  return new URLSearchParams({q:filters.q,status:filters.status,role:filters.accessRole||'',type:filters.accessType||'',page:String(pageNum),pageSize:String(pageSize)});
+}
+function directoryFilters(roleMode){
+  const search=input('ค้นหา','q',{type:'search',required:false,value:filters.q,placeholder:roleMode?'ชื่อหรือรหัสบทบาท…':'ชื่อ อีเมล หรือรหัสผู้ใช้…'});
+  const choices=(label,key,opts,value)=>`<label class="field"><span>${esc(t(label))}</span><select name="${key}">${opts.map(([id,text])=>opt(id,text,value)).join('')}</select></label>`;
+  const assigned=new Set(visible(state.users).map(selectedIdentityRole));
+  const knownRoles=roleMode?[]:accessRoleRows().filter(r=>hasGrant('roles.read')||assigned.has(r.id));
+  const roles=roleMode?'':choices('บทบาท','accessRole',[['','ทุกบทบาท'],...knownRoles.map(r=>[r.id,r.name])],filters.accessRole||'');
+  const status=roleMode?choices('ประเภทบทบาท','accessType',[['','ทั้งหมด'],['system','บทบาทระบบ'],['custom','บทบาทของร้าน']],filters.accessType||''):
+    choices('สถานะ','status',[['','ทุกสถานะ'],['active','เปิดใช้งาน'],['inactive','ปิดใช้งาน'],['archived','เก็บเข้าคลัง']],filters.status);
+  return `<form class="toolbar filter-toolbar" id="filters">${filterLine(search+roles+status,filterActions('ค้นหา'))}</form>`;
+}
+function usersPage(){
+  const all=visible(state.users),found=directoryList('users',directoryQuery());pageNum=found.meta.page;
+  const cols=[['ผู้ใช้',u=>`<strong>${rawText(u.name)}</strong><small class="cell-sub">${rawText(u.email)}</small>`],
+    ['ชื่อเข้าสู่ระบบ',u=>rawText(u.username)],['บทบาท',u=>Object.hasOwn(roleNames,u.role)?esc(t(u.roleName)):rawText(u.roleName)],['ร้านค้า',u=>tenantText(u.tenant)],
+    ['สถานะ',u=>badge(u.status)],['เข้าสู่ระบบล่าสุด',u=>date(u.lastLogin)],['จัดการ',u=>act('รายละเอียด','access-user',u.id,'compact','eye')]];
+  return pageHead('จัดการผู้ใช้','บัญชี บทบาท และการเข้าใช้งานของสมาชิกในร้าน',[
+    hasGrant('users.create')&&activeTenants().length?act('เพิ่มผู้ใช้','user-new','','primary','plus'):'',act('ทดลอง Access API','access-console','','','code')])
+    +accessSummary([['บัญชีทั้งหมด',all.length],['เปิดใช้งาน',all.filter(u=>u.status==='active').length],['ปิดใช้งาน',all.filter(u=>u.status==='inactive').length],['เก็บเข้าคลัง',all.filter(u=>u.status==='archived').length]])
+    +panel('บัญชีผู้ใช้งาน',directoryFilters(false)+logRows(found.data,cols)+directoryPager(found.meta));
+}
+function userInfoGrid(u){
+  return `<dl class="access-facts">${[['รหัสผู้ใช้',u.id],['ชื่อ',u.name],['ชื่อเข้าสู่ระบบ',u.username],['อีเมล',u.email],
+    ['ร้านค้า',tenantName(u.tenant)],['บทบาท',Object.hasOwn(roleNames,u.role)?t(u.roleName):u.roleName],['สร้างเมื่อ',date(u.created)],['แก้ไขล่าสุด',date(u.updated)],['เข้าสู่ระบบล่าสุด',date(u.lastLogin)]]
+    .map(([label,value])=>`<div><dt>${esc(t(label))}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
+}
+function grantGroups(){
+  const groups=new Map();for(const meta of accessCatalog.values()){if(!groups.has(meta.group))groups.set(meta.group,[]);groups.get(meta.group).push(meta);}return groups;
+}
+function grantList(codes){
+  const held=new Set(codes);
+  return [...grantGroups()].map(([label,items])=>{
+    const granted=items.filter(g=>held.has(g.code));
+    return granted.length?`<details class="access-group"><summary><span>${esc(t(label))}</span><b>${granted.length}</b></summary><ul>${granted.map(g=>`<li><div>${esc(t(g.label))}<small class="cell-sub mono">${esc(g.code)}</small></div><small>${esc(g.channel)}</small></li>`).join('')}</ul></details>`:'';
+  }).join('');
+}
+function userInfo(id){
+  if(!hasGrant('users.read'))denyAccess();
+  const row=accessUserTarget(id),u=accessUserDto(row),ok=userManageable(row)&&!(currentUser().customRole&&row.role==='merchant'&&!row.customRole);
+  const edit=(grant,label,action,css='',glyph='')=>ok&&hasGrant(grant)?act(label,action,u.id,css,glyph):'';
+  const archived=row.status==='archived',live=row.status==='active';
+  const actions=archived?[edit('users.archive','กู้คืนบัญชี','access-restore','positive','reset')]:[
+    edit('users.update','แก้ไขข้อมูลผู้ใช้','user-edit','primary','file'),edit('users.assign','กำหนดบทบาท','access-assign','','key'),
+    edit('users.status',live?'ระงับบัญชี':'เปิดใช้งาน', 'access-status', live?'caution':'positive',live?'ban':'check'),
+    edit('users.password','ตั้งรหัสผ่านใหม่','access-reset','','lock'),edit('users.archive','เก็บบัญชีเข้าคลัง','access-archive','danger','trash')];
+  dialog(t('ข้อมูลผู้ใช้'),`<div class="access-person"><div><h3>${rawText(u.name)}</h3><small>${esc(u.id)}</small></div>${badge(u.status)}</div>${userInfoGrid(u)}
+    ${accessActions(actions)}<h3>สิทธิ์ตามบทบาท</h3>${grantList(effectiveGrants(row))}`,{wide:true,actions:act('ประวัติของบัญชี','access-history','users|'+id,'','clock')});
+}
+function roleOptions(shop,selected){
+  return `<label class="field"><span>บทบาท</span><select name="role" required>${availableRoles(shop).map(r=>opt(r.id,r.name,selected,!Object.hasOwn(roleNames,r.id))).join('')}</select></label>`;
+}
+function userDialog(id){
+  const row=id?accessUserTarget(id):null;
+  if(row)userMutations(row,'users.update');else if(!hasGrant('users.create'))denyAccess();
+  const version=row?(row.version||1):undefined,stores=activeTenants(),shop=row?.tenant||stores[0]?.id;
+  if(!row&&!shop)missingAccess();
+  const body=`${row?'':tenantPicker(stores,shop)}
+    ${input('ชื่อ','name',{value:row?.name||''})}${input('อีเมล','email',{type:'email',value:row?.email||''})}
+    ${input('ชื่อเข้าสู่ระบบ','username',{value:row?.username||row?.email||'',required:false,placeholder:'ใช้ที่อยู่อีเมลเมื่อเว้นว่าง'})}
+    ${row?'':`<div class="grid-2"><div id="access-role-options">${roleOptions(shop,'viewer')}</div>${select('สถานะ','status',[['active','เปิดใช้งาน'],['inactive','ปิดใช้งาน']],'active')}</div>
+      ${accessPasswordInput('รหัสผ่านเริ่มต้น','password')}`}`;
+  dialog(row?'แก้ไขข้อมูลผู้ใช้':'เพิ่มผู้ใช้งาน',body,{onSubmit:async data=>{
+    const values={name:data.name,email:data.email,username:data.username.trim()||data.email};
+    if(!row)Object.assign(values,{tenant:data.tenant,role:data.role,status:data.status,password:data.password});
+    const u=await submitAccess(row?'PATCH':'POST',row?'/access/users/'+id:'/access/users',values,version);
+    notify('บันทึกบัญชีผู้ใช้แล้ว');return ()=>userInfo(u.id);
+  }});
+}
+function accessAssign(id){
+  const row=accessUserTarget(id);userMutations(row,'users.assign');const version=row.version||1;
+  dialog('กำหนดบทบาทผู้ใช้',`<p>${rawText(row.name)} · ${tenantText(row.tenant)}</p>${roleOptions(row.tenant,selectedIdentityRole(row))}`,
+    {onSubmit:async d=>{await submitAccess('PUT','/access/users/'+id+'/role',{role:d.role},version);return ()=>userInfo(id);}});
+}
+function accessUserAction(id,action){
+  const row=accessUserTarget(id),version=row.version||1;
+  const specs={status:['users.status',row.status==='active'?'ระงับบัญชี':'เปิดใช้งาน','PATCH','/status',{status:row.status==='active'?'inactive':'active'}],
+    archive:['users.archive','เก็บบัญชีเข้าคลัง','DELETE','',{}],restore:['users.archive','กู้คืนบัญชี','POST','/restore',{}],
+    reset:['users.password','ตั้งรหัสผ่านใหม่','POST','/reset-password',{}]};
+  const [grant,title,method,suffix,body]=specs[action];userMutations(row,grant);
+  const copy=action==='restore'?'บัญชีที่กู้คืนจะอยู่ในสถานะปิดใช้งาน':action==='archive'?'ประวัติของบัญชีจะยังดูย้อนหลังได้':action==='reset'||body.status==='inactive'?'เซสชันเดิมของผู้ใช้จะสิ้นสุดลง':'ผู้ใช้จะเข้าสู่ระบบด้วยบทบาทที่กำหนด';
+  dialog(title,`<p><strong>${rawText(row.name)}</strong> · ${rawText(row.email)}</p><p class="muted">${esc(t(copy))}</p>
+    ${action==='reset'?accessPasswordInput('รหัสผ่านใหม่','newPassword'):''}`,{submit:title,
+    intent:action==='archive'?'danger':body.status==='inactive'?'caution':'primary',onSubmit:async d=>{
+      await submitAccess(method,'/access/users/'+id+suffix,action==='reset'?{newPassword:d.newPassword}:body,version);
+      return ()=>userInfo(id);
+    }});
+}
+function ownAccountPage(){
+  const row=currentUser(),u=accessUserDto(row);
+  return pageHead('บัญชีของฉัน','ข้อมูลที่ใช้เข้าสู่ระบบและสิทธิ์ที่ได้รับ',[act('แก้ไขโปรไฟล์','access-profile','','primary','file'),act('เปลี่ยนรหัสผ่าน','password','','','lock')])
+    +panel('ข้อมูลบัญชี',`<div class="section-pad">${userInfoGrid(u)}</div>`,badge(u.status))
+    +panel('สิทธิ์ตามบทบาท',`<div class="section-pad">${grantList(effectiveGrants(row))}</div>`,act('ทดลอง Access API','access-console','','','code'));
+}
+function editOwnProfile(){
+  const u=accessUserDto(currentUser());
+  dialog('แก้ไขโปรไฟล์ตนเอง',input('ชื่อ','name',{value:u.name})+input('อีเมล','email',{type:'email',value:u.email})+input('ชื่อเข้าสู่ระบบ','username',{value:u.username}),{onSubmit:async d=>{
+    await submitAccess('PATCH','/access/me',d,u.version);notify('บันทึกบัญชีผู้ใช้แล้ว');
+  }});
+}
+function accessHistory(params){
+  const [type,id,raw]=params.split('|');const isUser=type==='users';
+  if(!hasGrant(isUser?'users.read':'roles.read'))denyAccess();
+  const row=isUser?accessUserTarget(id):accessRoleTarget(id),q=new URLSearchParams({page:raw||'1',pageSize:'10'});
+  const {data,meta}=accessActivity(row,q);
+  const buttons=[meta.page>1?act('ก่อนหน้า','access-history',type+'|'+id+'|'+(meta.page-1)):'',meta.page<meta.pages?act('ถัดไป','access-history',type+'|'+id+'|'+(meta.page+1)):'',
+    act('กลับไปที่รายละเอียด',isUser?'access-user':'role-info',id)];
+  dialog(isUser?'ประวัติของบัญชี':'ประวัติบทบาท',logRows(data,[['เวลา',e=>date(e.created)],['ผู้ดำเนินการ',e=>rawText(e.actor)],['การดำเนินการ',e=>esc(t(e.action))],['รายละเอียด',e=>esc(e.detail||'—')]])+
+    `<p class="muted small">${esc(perfText('{0} รายการ · หน้า {1} / {2}',meta.total,meta.page,meta.pages))}</p>`,{wide:true,actions:buttons.filter(Boolean)});
+}
+
+let compareRoleIds=['merchant','viewer'];
+function rolesPage(){
+  const all=accessRoleRows(),matrix=pageView==='matrix',found=directoryList('roles',directoryQuery());pageNum=found.meta.page;
+  const head=pageHead('บทบาทและสิทธิ์','กำหนดหน้าที่เปิดได้และงานที่สมาชิกทำได้ใน UI และ API',[
+    hasGrant('roles.create')&&activeTenants().length?act('เพิ่มบทบาท','role-new','','primary','plus'):'',act('ทดลอง Access API','access-console','','','code')]);
+  const tabs=viewTabs([['list','รายการบทบาท'],['matrix','ตารางเปรียบเทียบสิทธิ์']],matrix?'matrix':'list');
+  if(matrix)return head+tabs+panel('ตารางเปรียบเทียบสิทธิ์',accessMatrix(all));
+  return head+tabs+panel('รายการบทบาท',directoryFilters(true)+logRows(found.data,[
+    ['ชื่อบทบาท',r=>`<strong>${r.type==='system'?esc(t(r.name)):rawText(r.name)}</strong><small class="cell-sub mono">${esc(r.id)}</small>`],
+    ['ประเภทบทบาท',r=>esc(t(r.type==='system'?'บทบาทระบบ':'บทบาทของร้าน'))],['ขอบเขต',r=>r.tenant?tenantText(r.tenant):esc(t('บทบาทมาตรฐาน'))],
+    ['สมาชิก',r=>String(r.members)],['สิทธิ์',r=>String(r.permissions.length)],['จัดการ',r=>act('ดูสิทธิ์','role-info',r.id,'compact','key')]
+  ])+directoryPager(found.meta));
+}
+function accessMatrix(all){
+  const selected=compareRoleIds.map((id,i)=>all.find(r=>r.id===id)||all[i]||all[0]);
+  const field=(row,i)=>`<label class="field"><span>${esc(t(i?'เปรียบเทียบกับ':'เลือกบทบาท'))}</span><select data-access-compare="${i}">${all.map(r=>opt(r.id,r.tenant?tenantName(r.tenant)+' · '+r.name:t(r.name),row.id,!!r.tenant)).join('')}</select></label>`;
+  const sets=selected.map(r=>rolePermissions(r.id));
+  const rows=[...grantGroups()].map(([group,items])=>`<tbody><tr class="access-group-head"><th colspan="4" scope="rowgroup">${esc(t(group))}</th></tr>${items.map(g=>`<tr><th scope="row">${esc(t(g.label))}<small class="cell-sub mono">${esc(g.code)}</small></th><td>${esc(g.channel)}</td>
+    ${sets.map(held=>`<td><span class="access-mark${held.has(g.code)?' granted':''}">${icon(held.has(g.code)?'check':'minus')}<span class="sr-only">${esc(t(held.has(g.code)?'อนุญาต':'ไม่มีสิทธิ์'))}</span></span></td>`).join('')}</tr>`).join('')}</tbody>`).join('');
+  return `<div class="access-compare-controls">${selected.map(field).join('')}</div><div class="table-wrap access-matrix" tabindex="0" aria-label="${esc(t('ตารางเปรียบเทียบสิทธิ์'))}"><table><thead><tr><th scope="col">สิทธิ์</th><th scope="col">ช่องทาง</th>${selected.map(r=>`<th scope="col">${r.builtin?esc(t(r.name)):rawText(r.name)}</th>`).join('')}</tr></thead>${rows}</table></div>`;
+}
+function roleInfo(id){
+  if(!hasGrant('roles.read'))denyAccess();const row=accessRoleTarget(id),r=accessRoleDto(row);
+  const edit=roleManageable(row);
+  const actions=[hasGrant('users.read')?act('ดูสมาชิก','access-members',id,'','users'):'',act('ประวัติบทบาท','access-history','roles|'+id,'','clock'),
+    edit&&hasGrant('roles.update')?act('แก้ไขบทบาท','access-role-edit',id,'','file'):'',
+    edit&&hasGrant('roles.delete')&&!r.members?act('ลบบทบาท','access-role-delete',id,'danger','trash'):''];
+  dialog('รายละเอียดบทบาท',`<div class="access-person"><h3>${r.type==='system'?esc(t(r.name)):rawText(r.name)}</h3><small class="mono">${esc(id)}</small></div>
+    <p class="muted">${esc(t(r.type==='system'?'บทบาทมาตรฐาน':'บทบาทของร้าน'))}${r.tenant?' · '+tenantText(r.tenant):''} · ${esc(t('สมาชิก'))} ${r.members}</p>
+    ${r.description?`<p>${row.id==='ROLE-REVIEW-'+row.tenant&&r.description==='บทบาทตัวอย่างสำหรับดูยอดและตรวจสถานะธุรกรรม'?esc(t(r.description)):rawText(r.description)}</p>`:''}${accessActions(actions)}<h3>สิทธิ์ตามบทบาท</h3>${grantList(r.permissions)}`,{wide:true});
+}
+function roleMembers(value){
+  const [id,p]=value.split('|');if(!hasGrant('users.read')||!hasGrant('roles.read'))denyAccess();
+  const role=accessRoleTarget(id),{data,meta}=directoryList('users',new URLSearchParams({role:id,page:p||'1',pageSize:'10'}));
+  const back=act('กลับไปที่รายละเอียด','role-info',id);
+  dialog('สมาชิกในบทบาท',`<p>${role.builtin?esc(t(role.name)):rawText(role.name)} · ${meta.total}</p>`+logRows(data,[
+    ['ผู้ใช้',u=>rawText(u.name)],['อีเมล',u=>rawText(u.email)],['สถานะ',u=>badge(u.status)],['จัดการ',u=>act('รายละเอียด','access-user',u.id,'compact')]]),
+    {wide:true,actions:[meta.page>1?act('ก่อนหน้า','access-members',id+'|'+(meta.page-1)):'',meta.page<meta.pages?act('ถัดไป','access-members',id+'|'+(meta.page+1)):'',back].filter(Boolean)});
+}
+function permissionEditor(codes){
+  const held=effectiveGrants(currentUser()),selected=new Set(codes);
+  return `<p class="muted small">เมื่อเลือกสิทธิ์ทำงาน ระบบจะเลือกหน้าที่จำเป็นให้ด้วย</p><div class="access-editor">${[...grantGroups()].map(([label,items])=>{
+    const options=items.filter(g=>!g.fixed&&held.has(g.code));if(!options.length)return '';
+    return `<details class="access-group"${label==='การจัดการทีม'?' open':''}><summary><span>${esc(t(label))}</span><b data-grant-total>${options.filter(g=>selected.has(g.code)).length} / ${options.length}</b></summary><div class="access-checks">${options.map(g=>`<label><input type="checkbox" name="grant-${esc(g.code)}" data-grant="${esc(g.code)}"${selected.has(g.code)?' checked':''}><span>${esc(t(g.label))}<small class="mono">${esc(g.code)}</small></span><small>${esc(g.channel)}</small></label>`).join('')}</div></details>`;
+  }).join('')}</div>`;
+}
+function grantChanged(target){
+  const form=target.form,inputs=[...form.querySelectorAll('[data-grant]')],code=target.dataset.grant;
+  if(target.checked){
+    for(const required of accessCatalog.get(code).requires){const box=inputs.find(e=>e.dataset.grant===required);if(box)box.checked=true;}
+  }else{
+    for(const box of inputs)if(accessCatalog.get(box.dataset.grant).requires.includes(code))box.checked=false;
+  }
+  for(const group of form.querySelectorAll('.access-group')){
+    group.querySelector('[data-grant-total]').textContent=group.querySelectorAll(':checked').length+' / '+group.querySelectorAll('input').length;
+  }
+}
+function editAccessRole(id){
+  const row=id?accessRoleTarget(id):null,version=row?.version||1;
+  if(!hasGrant(row?'roles.update':'roles.create')||row&&!roleManageable(row))denyAccess();
+  const permissions=row?[...customGrants(row)]:[];
+  dialog(row?'แก้ไขบทบาท':'เพิ่มบทบาท',`${row?`<p class="muted">${tenantText(row.tenant)}</p>`:tenantPicker()}${input('ชื่อบทบาท','name',{value:row?.name||'',maxLength:80})}
+    <label class="field"><span>คำอธิบาย</span><textarea class="control" name="description" maxlength="500" rows="2">${esc(row?.description||'')}</textarea></label>
+    <h3>เลือกสิทธิ์</h3>${permissionEditor(permissions)}`,{wide:true,onSubmit:async d=>{
+      const body={name:d.name,description:d.description,permissions:Object.keys(d).filter(k=>k.startsWith('grant-')).map(k=>k.slice(6))};
+      if(!row)body.tenant=d.tenant;
+      const r=await submitAccess(row?'PATCH':'POST',row?'/access/roles/'+id:'/access/roles',body,row?version:undefined);
+      notify('บันทึกบทบาทแล้ว');return ()=>roleInfo(r.id);
+    }});
+}
+function removeAccessRole(id){
+  const r=accessRoleTarget(id),version=r.version||1;if(!hasGrant('roles.delete')||!roleManageable(r))denyAccess();
+  confirmAction('ลบบทบาท',r.name,async()=>{await submitAccess('DELETE','/access/roles/'+id,{},version);notify('ลบบทบาทแล้ว');},'ลบบทบาท',true);
+}
+
+function consoleExample(op){
+  const shop=currentUser().tenant||scope||activeTenants()[0]?.id||'M-101';
+  const examples={tenant:shop,name:'Demo Operator',email:'operator@example.invalid',username:'operator',role:'viewer',status:'active',
+    password:'',currentPassword:'',newPassword:'',description:'',permissions:['page.deposits','page.withdrawals']};
+  if(op.key.startsWith('role-'))examples.name='Operations review';
+  const keys=op.key==='me-edit'||op.key==='user-edit'?['name']:op.fields;
+  return Object.fromEntries(keys.map(k=>[k,examples[k]]));
+}
+function accessConsolePath(op){
+  let path=op.path;
+  if(path.includes('{id}')&&op.method==='GET'&&hasGrant(op.permission)){
+    const row=path.includes('/users/')?visible(state.users)[0]:accessRoleRows()[0];
+    if(row)path=path.replace('{id}',encodeURIComponent(row.id));
+  }
+  if(op.key==='role-options')path+='?tenant='+encodeURIComponent(currentUser().tenant||scope||activeTenants()[0]?.id||'');
+  return path;
+}
+function accessConsoleFields(op){
+  const code=op.permission;
+  const body=op.fields.length?`<label class="field"><span>JSON Body</span><textarea name="payload" rows="5" class="control mono" spellcheck="false">${esc(JSON.stringify(consoleExample(op),null,2))}</textarea></label>`:'';
+  return `${input('เส้นทาง','path',{value:accessConsolePath(op)})}<div class="access-endpoint-meta"><span class="mono">${esc(op.method)}</span><span>${esc(t('สิทธิ์'))} <code>${esc(code)}</code></span></div>${body}
+    <button class="btn ${op.method==='DELETE'?'danger':'primary'}" type="submit">${icon(op.method==='DELETE'?'trash':'code')}${esc(t('รันคำขอ'))}</button>`;
+}
+function accessWorkbench(){
+  return `<div class="access-workbench"><form id="access-api-form" class="stack-sm"><label class="field"><span>คำขอ</span><select name="endpoint">${accessEndpoints.map(op=>opt(op.key,op.method+' '+op.path,'me',true)).join('')}</select></label>
+    <div id="access-api-fields" class="stack-sm">${accessConsoleFields(accessEndpoints[0])}</div></form>
+    <div class="access-output"><h3>ผลตอบกลับ</h3><pre class="pre" id="access-api-result" aria-live="polite">${esc(t('ยังไม่มีคำขอ'))}</pre></div></div>`;
+}
+function openAccessConsole(){dialog('ทดลอง Access API',accessWorkbench(),{wide:true,actions:accessGuide});}
+async function runAccessConsole(form){
+  const output=form.parentElement.querySelector('#access-api-result');
+  const op=accessEndpoints.find(x=>x.key===form.elements.endpoint.value);if(!op)return;
+  try{
+    const payload=form.elements.payload?.value.trim();const body=payload?JSON.parse(payload):{};
+    const result=await withWorkspace(()=>dispatchAccess(op.method,form.elements.path.value,{body}));
+    if(result.status<300&&op.method!=='GET'&&modal.open)render();
+    if(form.isConnected){
+      output.textContent=JSON.stringify(result,null,2);
+      for(const key of ['password','newPassword','currentPassword'])if(Object.hasOwn(body,key))body[key]='';
+      if(form.elements.payload&&op.fields.some(k=>/password/i.test(k)))form.elements.payload.value=JSON.stringify(body,null,2);
+    }
+  }catch(e){output.textContent=JSON.stringify({status:400,error:{code:'INVALID_JSON',message:t('ตรวจรูปแบบ JSON ในคำขอ')}},null,2);}
+}
+function accessApiSpec(){
+  const ref=name=>({$ref:'#/components/schemas/'+name});
+  const str={type:'string'},listStrings={type:'array',items:str},nullable={type:['integer','null']};
+  const props={id:str,name:str,username:str,email:{type:'string',format:'email'},role:str,status:{type:'string',enum:['active','inactive','archived']},tenant:{type:['string','null']},
+    description:{type:'string',maxLength:500},permissions:listStrings,currentPassword:{type:'string',writeOnly:true},password:{type:'string',minLength:8,maxLength:256,writeOnly:true},newPassword:{type:'string',minLength:8,maxLength:256,writeOnly:true}};
+  const schema=(properties,required=[])=>({type:'object',properties,...(required.length?{required}:{})});
+  const user=schema({id:str,tenant:props.tenant,name:str,username:str,email:props.email,role:str,roleName:str,status:props.status,created:nullable,updated:nullable,lastLogin:nullable,version:{type:'integer'}});
+  const schemas={
+    AccessUser:user,AccessMe:{allOf:[ref('AccessUser'),schema({permissions:listStrings})]},
+    AccessRole:schema({id:str,tenant:props.tenant,name:str,description:str,type:{type:'string',enum:['system','custom']},members:{type:'integer'},permissions:listStrings,created:nullable,updated:nullable,version:{type:'integer'}}),
+    AccessGrant:schema({code:str,label:str,group:str,channel:str,requires:listStrings,fixed:{type:'boolean'},held:{type:'boolean'},grantable:{type:'boolean'}}),
+    AccessActivity:schema({id:str,created:{type:'integer'},actor:str,actorId:{type:['string','null']},target:str,action:str,detail:str}),
+    AccessPage:schema(Object.fromEntries(['page','pageSize','pages','total'].map(k=>[k,{type:'integer'}]))),
+    AccessError:schema({status:{type:'integer'},error:schema({code:str,message:str})},['status','error'])
+  };
+  const required={'user-add':['name','email','password'],'role-add':['name','permissions'],'user-status':['status'],'user-role':['role'],
+    'user-password':['newPassword'],'me-password':['currentPassword','newPassword']};
+  const paths={};
+  for(const op of accessEndpoints){
+    const id=op.key,params=[];
+    if(op.path.includes('{id}'))params.push({name:'id',in:'path',required:true,schema:str});
+    const paged=['roles','users','role-members','role-history','user-history'].includes(id);
+    const fields=id==='users'||id==='role-members'?['q','tenant','status',...(id==='users'?['role']:[])]:id==='roles'?['q','tenant','type']:id==='role-options'?['tenant']:[];
+    for(const field of fields)params.push({name:field,in:'query',schema:str});
+    if(paged)for(const key of ['page','pageSize'])params.push({name:key,in:'query',schema:{type:'integer',minimum:1,...(key==='pageSize'?{maximum:100}:{})}});
+    if(op.method!=='GET'&&!['user-add','role-add'].includes(id))params.push({name:'If-Match',in:'header',schema:{type:'string'},description:'Local adapter option ifMatch uses a positive integer version.'});
+    let item=ref(id==='me'?'AccessMe':id==='roles'||id.startsWith('role-')&& !['role-options','role-members','role-history'].includes(id)||id==='role'?'AccessRole':'AccessUser');
+    if(id.endsWith('history'))item=ref('AccessActivity');
+    if(id==='catalog')item=ref('AccessGrant');
+    if(id==='role-options')item=schema({id:str,name:str});
+    if(id==='user-grants')item=schema({id:str,role:str,permissions:listStrings});
+    const success=['role-add','user-add'].includes(id)?201:id==='role-remove'?204:200;
+    const data=paged||['catalog','role-options'].includes(id)?{type:'array',items:item}:item;
+    const responses={[success]:success===204?{description:'Deleted'}:response('Success',schema({status:{type:'integer'},data,...(paged?{meta:ref('AccessPage')}:{})},['status','data']))};
+    for(const n of [400,401,403,404,405,409,412])responses[n]=response('Sandbox error',ref('AccessError'));
+    const properties=Object.fromEntries(op.fields.map(k=>[k,props[k]]));
+    if(properties.status)properties.status={type:'string',enum:['active','inactive']};
+    const req=op.fields.length?{requestBody:{required:true,content:{'application/json':{schema:{...schema(properties,required[id]),additionalProperties:false,minProperties:1}}}}}:{};
+    const extraGrants=id==='role-options'?{'x-permissions-any-of':['users.create','users.assign','roles.read']}:id==='role-members'?{'x-permissions-all-of':['roles.read','users.read']}:{};
+    (paths[op.path]??={})[op.method.toLowerCase()]={operationId:'access-'+id,summary:t(op.label),tags:['Access'],description:'Signed-in local operator session. The browser adapter enforces '+op.permission+'.',
+      security:[],'x-local-session-required':true,'x-permission':op.permission,...extraGrants,parameters:params,...req,responses};
+  }
+  return {paths,schemas};
+}
+
+function addAccessExamples(workspace){
+  if(workspace.accessExamplesVersion)return;
+  const now=time(),day=86400000;
+  for(const shop of workspace.tenants.filter(t=>['M-101','M-102'].includes(t.id))){
+    const id='ROLE-REVIEW-'+shop.id,member='U-FORMER-'+shop.id,email='former.'+shop.code.toLowerCase()+'@example.invalid';
+    if(workspace.roles.some(r=>r.id===id||r.tenant===shop.id&&r.name==='Settlement Review')||
+       workspace.users.some(u=>u.id===member||[u.email,u.username].includes(email)))continue;
+    const pages=['deposits','withdrawals','wallet','docs'];
+    const role={id,tenant:shop.id,name:'Settlement Review',description:'บทบาทตัวอย่างสำหรับดูยอดและตรวจสถานะธุรกรรม',
+      permissions:['account.self','payments.read',...pages.map(pageGrant)],allowed:pages,created:now-14*day,updated:now-14*day,version:1};
+    const user={id:member,tenant:shop.id,name:shop.name+' · Former Reviewer',username:email,email,role:'viewer',customRole:id,
+      status:'archived',created:now-12*day,updated:now-2*day,lastLogin:now-4*day,authVersion:1,version:2,password:demoPassword};
+    workspace.roles.push(role);workspace.users.push(user);
+    for(const [target,action,created,detail] of [[id,'สร้างบทบาท',role.created,role.permissions.join(', ')],[member,'สร้างบัญชีผู้ใช้',user.created,id],[member,'เก็บบัญชีเข้าคลัง',user.updated,'active → archived']]){
+      workspace.audit.unshift({id:'AU-ACCESS-'+target+'-'+created,type:'access',actor:'Sandbox',actorId:null,tenant:shop.id,target,action,detail,created});
+    }
+  }
+  workspace.accessExamplesVersion=1;
+}
+
 const views = {
   overview, deposits:()=>transactions('deposit'), withdrawals:()=>transactions('withdrawal'), assist:assistPage, settings:settingsPage, matching:matchingPage, slips:slipPage,
   wallet:walletPage, ledger:ledgerPage, usdt:usdtPage, banks:banksPage, fallback:fallbackPage, billing:billingPage,
   reports:()=>reportsPage('deposit'), 'withdraw-report':()=>reportsPage('withdrawal'), faq:faqPage, terms:termsPage,
-  merchants:merchantsPage, users:usersPage, roles:rolesPage, api:apiPage, whitelist:whitelistPage,
+  merchants:merchantsPage, account:ownAccountPage, users:usersPage, roles:rolesPage, api:apiPage, whitelist:whitelistPage,
   callbacks:callbackPage, audit:auditPage, bans:bansPage, 'bank-status':bankStatusPage, 'bank-health':bankHealthPage, docs:docsPage
 };
 
@@ -3954,7 +4749,7 @@ function reportError(formId, id, error) {
 function confirmAction(title,message,action,submit='ยืนยัน',danger=false,intent='primary') {
   dialog(title,`<p>${esc(message)}</p>`,{onSubmit:action,submit,danger,intent});
 }
-function txWritable(tx) { return canEdit(tx.tenant) && ['pending','review','matched'].includes(tx.status); }
+function txWritable(tx) { return canEdit(tx.tenant,tx.type==='withdrawal'?'withdrawals.manage':'deposits.manage') && ['pending','review','matched'].includes(tx.status); }
 function transactionDialog(id) {
   const rows=visible(state.txs);
   const tx=rows.find(t=>t.id===id);
@@ -3964,8 +4759,8 @@ function transactionDialog(id) {
   const slip=tx.slip;
   const actions=[];
   if (isDeposit) actions.push(go('เปิดหน้าลูกค้า',`pay/${tx.token}`,'eye'),act('คัดลอกลิงก์','copy-portal',tx.id,'','copy'));
-  if(writable && isDeposit && !tx.parts.length && matchingPlan(tx).length) actions.push(act('ดูผลจับคู่','preview-match',tx.id));
-  if(writable && isDeposit && tx.status==='review' && slip) actions.push(act('ตรวจสลิปจำลอง','verify-slip',tx.id,'','check'));
+  if(canEdit(tx.tenant,'matching.run') && ['pending','review'].includes(tx.status) && isDeposit && !tx.parts.length && matchingPlan(tx).length) actions.push(act('ดูผลจับคู่','preview-match',tx.id));
+  if(canEdit(tx.tenant,'slips.verify') && isDeposit && tx.status==='review' && slip) actions.push(act('ตรวจสลิปจำลอง','verify-slip',tx.id,'','check'));
   if(writable && isDeposit && isAdmin() && ['pending','review'].includes(tx.status)) actions.push(act('เพิ่มสลิปจำลองย้อนหลัง','backfill',tx.id));
   if(writable && isAdmin() && (tx.type==='withdrawal'?!tx.parts.length&&tx.expires>time():slip?.verification==='passed')) actions.push(act(tx.type==='deposit'?'อนุมัติรายการ':'ยืนยันถอนสำเร็จ','tx-state',`${tx.id}|completed`,'positive','check'));
   if(writable && isAdmin() && slip?.verification==='mismatch') actions.push(act('ไม่อนุมัติ','tx-state',`${tx.id}|rejected`,'danger'));
@@ -3980,12 +4775,12 @@ function transactionDialog(id) {
 }
 function txStateDialog(id, next) {
   const tx=getTx(id);
-  requireEdit(tx.tenant);
+  requireEdit(tx.tenant,tx.type==='withdrawal'?'withdrawals.manage':'deposits.manage');
   assert(['completed','cancelled','rejected'].includes(next),'สถานะไม่ถูกต้อง');
   assert(next==='cancelled' || isAdmin(),'เจ้าของระบบเท่านั้นที่ปิดรายการได้');
   const action=next==='completed'?'ยืนยันสำเร็จ':status[next][0];
   dialog(`${action} · ${tx.id}`,`<p>ยอด ${fmt(tx.amount)} · ${tenantText(tx.tenant)}</p>${input('หมายเหตุ','note',{required:false,placeholder:'เหตุผลสำหรับ Audit Log'})}`,{submit:action,intent:'positive',danger:next!=='completed',onSubmit:data=>{
-    requireEdit(tx.tenant);
+    requireEdit(tx.tenant,tx.type==='withdrawal'?'withdrawals.manage':'deposits.manage');
     assert(next==='cancelled' || isAdmin(),'เจ้าของระบบเท่านั้นที่ปิดรายการได้');
     if (next!=='completed' && tx.parts.length) releaseMatch(tx);
     endTransaction(tx,next,data.note.trim());
@@ -4007,7 +4802,7 @@ function releaseMatch(tx){
 }
 function matchDialog(id) {
   const tx=getTx(id);
-  requireEdit(tx.tenant);
+  requireEdit(tx.tenant,'matching.run');
   const parts=matchingPlan(tx);
   const total=parts.reduce((s,p)=>s+p.amount,0);
   const list=panel('ผลการจับคู่จำลอง',logRows(parts,[['รายการถอน',r=>esc(r.tx)],['ยอดที่จับคู่',r=>fmt(r.amount)]]));
@@ -4028,12 +4823,12 @@ function settingsPage(){
         ${ruleRow('เครือข่ายที่จับคู่',t(c.networkMode==='network'?'ร้านตัวเองก่อน แล้วจึงร้านในเครือ':'เฉพาะร้านตัวเอง'))}
         ${ruleRow('ยอดตรง 1:1 ก่อน',t(c.exactFirst?'เปิด':'ปิด'))}
         ${ruleRow('บัญชีสำรองเมื่อไม่มีคู่',t(c.fallback?'เปิด':'ปิด'))}${ruleRow('บัญชีกลางธนาคารเดียวกัน (No QR)',t(c.noQrFallback?'เปิด':'ปิด'))}</dl>`,
-        canEdit(s.id)?act('แก้ไขการตั้งค่า','match-config',s.id,'primary','settings'):'');
+        canEdit(s.id,'settings.manage')?act('แก้ไขการตั้งค่า','match-config',s.id,'primary','settings'):'');
     }).join('')+go('ทดสอบการจับคู่','matching','match');
 }
 function ruleRow(label,value){return `<div><dt>${esc(t(label))}</dt><dd>${esc(value)}</dd></div>`;}
 function matchingConfig(id){
-  requireEdit(id);const c=rulesFor(id);
+  requireEdit(id,'settings.manage');const c=rulesFor(id);
   const onOff=(label,name,selected)=>checkbox(label,name,selected);
   const fields=`<div class="rule-form"><fieldset><legend>ยอดและเวลา</legend><div class="grid-2">
     ${input('ยอดขั้นต่ำ (บาท)','min',{type:'number',min:100,step:'0.01',value:(c.min/100).toFixed(2)})}
@@ -4050,7 +4845,7 @@ function matchingConfig(id){
     <fieldset><legend>บัญชีสำรองและ Callback</legend>${onOff('บัญชีสำรองเมื่อไม่มีคู่','fallback',c.fallback)}
     ${onOff('บัญชีกลางธนาคารเดียวกัน (No QR)','noQrFallback',c.noQrFallback)}${onOff('จำลองให้ Callback ล้มเหลว เพื่อทดสอบ Retry','fail',c.failCallback)}</fieldset></div>`;
   dialog('ตั้งค่า P2P · '+tenantName(id),fields,{wide:true,onSubmit:data=>{
-    requireEdit(id);
+    requireEdit(id,'settings.manage');
     const integer=(key,min,max)=>{const value=Number(data[key]);assert(Number.isInteger(value)&&value>=min&&value<=max,'ค่าที่ระบุอยู่นอกช่วง');return value;};
     const network=isAdmin()?String(data.network||'').trim():c.network;
     assert(network&&network.length<=60,'กรอกรหัสเครือร้านค้าไม่เกิน 60 ตัวอักษร');
@@ -4063,21 +4858,21 @@ function matchingConfig(id){
   }});
 }
 function extendWithdrawal(id){
-  const w=readonlyRow(id);requireEdit(w.tenant);
+  const w=readonlyRow(id);requireEdit(w.tenant,'withdrawals.manage');
   const initial=w.initialExpiry||w.expires;
   assert(openWithdrawal(w)&&rulesFor(w.tenant).extension==='manual'&&!w.extensionMinutes&&time()<initial+1800000,'ต่อเวลาไม่ได้');
   dialog('ต่อเวลารายการถอน',input('จำนวนนาที','minutes',{type:'number',min:1,max:30,value:30}),{submit:'ต่อเวลา',onSubmit:data=>{
-    const live=getTx(id), minutes=Number(data.minutes);requireEdit(live.tenant);
+    const live=getTx(id), minutes=Number(data.minutes);requireEdit(live.tenant,'withdrawals.manage');
     assert(openWithdrawal(live)&&rulesFor(live.tenant).extension==='manual'&&!live.extensionMinutes&&Number.isInteger(minutes)&&minutes>=1&&minutes<=30&&initial+minutes*60000>time(),'เลือกเวลาที่สิ้นสุดในอนาคต ภายใน 30 นาทีจากกำหนดเดิม');
     live.initialExpiry=initial;live.extensionMinutes=minutes;live.expires=initial+minutes*60000;live.updated=time();
     matchWaitingDeposits();audit('ต่อเวลารายการถอน',id,live.tenant);save();notify('ต่อเวลาแล้ว');return ()=>transactionDialog(id);
   }});
 }
 function closePartial(id){
-  const w=readonlyRow(id);requireEdit(w.tenant);assert(openWithdrawal(w),'รายการนี้ปิดแล้ว');
+  const w=readonlyRow(id);requireEdit(w.tenant,'withdrawals.manage');assert(openWithdrawal(w),'รายการนี้ปิดแล้ว');
   const p=withdrawalProgress(w);
   dialog('ปิดยอดและคืนส่วนที่เหลือ',`<div class="detail-grid">${info('ยอดถอน',fmt(w.amount))}${info('ยอดสำเร็จ',fmt(p.paid))}${info('ยอดคืน',fmt(w.amount-p.paid))}</div><p>เมื่อยืนยัน ระบบจะปิดคู่ที่ยังรอโอนและส่งผลเข้า Callback จำลอง</p>`,{
-    submit:'ยืนยันปิดยอด',intent:'caution',onSubmit:()=>{const live=readonlyRow(id);requireEdit(live.tenant);assert(openWithdrawal(live),'รายการนี้ปิดแล้ว');
+    submit:'ยืนยันปิดยอด',intent:'caution',onSubmit:()=>{const live=readonlyRow(id);requireEdit(live.tenant,'withdrawals.manage');assert(openWithdrawal(live),'รายการนี้ปิดแล้ว');
       finishWithdrawal(live,'merchant-close');save();notify('อัปเดตสถานะและเข้าคิว Callback แล้ว');return ()=>transactionDialog(id);}
   });
 }
@@ -4134,7 +4929,7 @@ function adjustment() {
 }
 function usdtDialog(selectedType='deposit') {
   dialog('สร้างรายการ USDT จำลอง',`<p class="notice">ยอดในหน้านี้อัปเดตจากข้อมูลจำลองในเบราว์เซอร์</p>${tenantPicker(activeTenants().filter(t=>t.usdtAddress))}${select('ประเภท','type',[[selectedType,selectedType==='deposit'?'เติม USDT':'ถอน USDT']],selectedType)}${input('ยอด (USDT)','amount',{type:'number',min:'0.01',step:'0.01'})}${input('อ้างอิง','ref',{value:`TESTNET-${time().toString().slice(-7)}`})}`,{submit:'บันทึกรายการ',onSubmit:data=>{
-    requireEdit(data.tenant);assert(tenant(data.tenant)?.status==='active','ร้านค้ายังไม่เปิดใช้งาน');
+    requireEdit(data.tenant,'usdt.manage');assert(tenant(data.tenant)?.status==='active','ร้านค้ายังไม่เปิดใช้งาน');
     assert(tenant(data.tenant).usdtAddress && data.type===selectedType,'ลงทะเบียน Address จำลองก่อนทำรายการ');
     const n=amount(data.amount);
     const withdrawal=data.type==='withdrawal';
@@ -4147,7 +4942,7 @@ function usdtDialog(selectedType='deposit') {
 }
 function bankDialog(id,kind='operating') {
   const row=id?state.banks.find(r=>r.id===id):null;
-  if(id) { assert(row,'ไม่พบบัญชี'); requireEdit(row.tenant); }
+  if(id) { assert(row,'ไม่พบบัญชี'); requireEdit(row.tenant,'banks.manage'); }
   const store=row?tenant(row.tenant):null;
   const limitField=(label,key)=>input(label,key,{type:'number',min:0,step:'0.01',required:false,value:row?.[key]?(row[key]/100).toFixed(2):''});
   const limits=`<fieldset class="bank-limits"><legend>วงเงินบัญชีสำรอง</legend><div class="grid-2">
@@ -4155,7 +4950,7 @@ function bankDialog(id,kind='operating') {
     </div><small class="muted">เว้นว่างเพื่อใช้วงเงินของร้านค้า</small></fieldset>`;
   dialog(row?'จัดการบัญชีธนาคาร':'เพิ่มบัญชีธนาคารทดลอง',`${store?`<p class="muted">${rawText(store.name)}</p>`:tenantPicker()}${select('ธนาคาร','bank',bankNames.map(b=>[b,b]),row?.bank)}<div class="grid-2">${input('ชื่อบัญชีทดลอง','name',{value:row?.name||''})}${input('เลขบัญชีทดลอง','number',{value:row?.number||'',placeholder:'000-0-00002-0'})}</div><div class="grid-2">${select('ใช้สำหรับ','kind',[['operating','รับฝาก'],['reserve','บัญชีสำรอง (Brand-Bank)']],row?.kind||kind)}${select('สถานะ','status',[['active','เปิดใช้งาน'],['inactive','ปิดใช้งาน']],row?.status)}</div>${input('ยอดสำรองจำลอง (บาท)','balance',{type:'number',value:((row?.balance||0)/100).toFixed(2),min:0,step:'0.01'})}${limits}`,{onSubmit:data=>{
     const tenantId=row?.tenant||data.tenant;
-    requireEdit(tenantId);
+    requireEdit(tenantId,'banks.manage');
     assert(/^000[\d-]{6,15}$/.test(data.number.trim()),'ใน Sandbox ใช้เลขบัญชีตัวอย่างที่ขึ้นต้นด้วย 000');
     assert(data.name.trim(),'กรอกชื่อบัญชี');
     assert(!state.banks.some(r=>r.id!==id&&r.tenant===tenantId&&r.number===data.number.trim()),'เลขบัญชีตัวอย่างนี้ถูกเพิ่มแล้ว');
@@ -4186,27 +4981,10 @@ function merchantDialog(id) {
     audit(row?'แก้ไขร้านค้า':'เพิ่มร้านค้า',merchantId,merchantId);save();notify('บันทึกร้านค้าแล้ว');
   }});
 }
-function userDialog(id) {
-  const row=id?state.users.find(u=>u.id===id):null;
-  if(id){assert(row&&row.role!=='admin'&&row.id!==signedIn,'บัญชีนี้แก้ไขจากเมนูนี้ไม่ได้');requireEdit(row.tenant);}
-  dialog(row?'แก้ไขผู้ใช้งาน':'เพิ่มผู้ใช้งาน',`${row?`<p class="muted">${tenantText(row.tenant)}</p>`:tenantPicker()}${input('ชื่อ','name',{value:row?.name||''})}${input('อีเมลทดลอง','email',{type:'email',value:row?.email||'',placeholder:'viewer@p2p.demo'})}<div class="grid-2">${select('บทบาท','role',[['viewer',roleNames.viewer],['merchant',roleNames.merchant],...visible(state.roles).map(r=>[r.id,`${tenantName(r.tenant)} · ${r.name}`])],row?.customRole||row?.role)}${select('สถานะ','status',[['active','เปิดใช้งาน'],['inactive','ปิดใช้งาน']],row?.status)}</div>${input(row?'รหัสใหม่ (ถ้าต้องการเปลี่ยน)':'รหัสผ่านทดลอง','password',{type:'password',required:!row})}`,{onSubmit:data=>{
-    const tenantId=row?.tenant||data.tenant;
-    requireEdit(tenantId);
-    const email=data.email.trim().toLowerCase();
-    assert(email.endsWith('@p2p.demo'),'ใช้อีเมลทดลองที่ลงท้ายด้วย @p2p.demo');
-    assert(!state.users.some(u=>u.id!==id&&u.email===email),'อีเมลนี้ใช้แล้ว');
-    assert(data.name.trim(),'กรอกชื่อผู้ใช้');
-    assert((row&&!data.password)||data.password.length>=8,'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');
-    const custom=state.roles.find(r=>r.id===data.role&&r.tenant===tenantId);
-    assert(custom||['viewer','merchant'].includes(data.role),'เลือกบทบาทของร้านค้าที่ระบุ');
-    const values={name:data.name.trim(),email,role:custom?'viewer':data.role,customRole:custom?.id||null,status:data.status,tenant:tenantId,password:data.password||row?.password};
-    if(row) Object.assign(row,values); else {values.id=mint('U');state.users.push(values);}
-    audit(row?'แก้ไขผู้ใช้':'เพิ่มผู้ใช้',row?.id||values.id,tenantId);save();notify('บันทึกบัญชีผู้ใช้แล้ว');
-  }});
-}
+
 function apiKeyDialog() {
   dialog('สร้าง API Key ทดลอง',`${tenantPicker()}${input('ชื่อคีย์','name',{placeholder:'Sandbox frontend'})}`,{submit:'สร้างคีย์',onSubmit:data=>{
-    requireEdit(data.tenant);assert(data.name.trim(),'กรอกชื่อคีย์');
+    requireEdit(data.tenant,'keys.manage');assert(data.name.trim(),'กรอกชื่อคีย์');
     const key={id:mint('KEY'),tenant:data.tenant,name:data.name.trim(),token:`sbx_${randomToken()}`,status:'active',created:time()};
     state.keys.unshift(key);audit('สร้าง API Key',key.id,key.tenant);save();notify('สร้างคีย์แล้ว');
     return ()=>dialog('API Key ที่สร้าง',`<p class="mono break">${esc(key.token)}</p>`,{actions:act('คัดลอก','copy-key',key.id,'primary','copy')});
@@ -4243,7 +5021,7 @@ function ipAllowed(source,rules){
 }
 function ipDialog() {
   dialog('เพิ่ม IP ที่อนุญาต',`${tenantPicker()}${input('IPv4 / IPv6 / CIDR','ip',{placeholder:'203.0.113.11'})}${input('รายละเอียด','note',{required:false})}`,{onSubmit:data=>{
-    requireEdit(data.tenant);
+    requireEdit(data.tenant,'whitelist.manage');
     const ip=data.ip.trim(), parsed=parseNetwork(ip);assert(parsed,'กรอก IPv4, IPv6 หรือ CIDR ให้ถูกต้อง');
     assert(!state.ipRules.some(r=>r.tenant===data.tenant&&sameNetwork(parseNetwork(r.ip),parsed)),'IP นี้อยู่ในรายการแล้ว');
     assert(state.ipRules.filter(r=>r.tenant===data.tenant&&r.status==='active').length<20,'ตั้งได้สูงสุด 20 IP ต่อร้านค้า');
@@ -4253,7 +5031,7 @@ function ipDialog() {
 }
 function banDialog() {
   dialog('ระงับเลขอ้างอิง',`${tenantPicker()}${input('เลขอ้างอิง','subject')}${input('เหตุผล','reason')}`,{submit:'ระงับเลขอ้างอิง',danger:true,onSubmit:data=>{
-    requireEdit(data.tenant);
+    requireEdit(data.tenant,'bans.manage');
     const subject=data.subject.trim();const reason=data.reason.trim();
     assert(subject&&reason,'กรอกเลขอ้างอิงและเหตุผล');
     assert(!state.bans.some(r=>r.tenant===data.tenant&&r.subject.toLowerCase()===subject.toLowerCase()&&r.status==='blocked'),'เลขอ้างอิงนี้ระงับอยู่แล้ว');
@@ -4261,14 +5039,12 @@ function banDialog() {
     state.bans.unshift(row);audit('ระงับเลขอ้างอิง',row.id,row.tenant);save();notify('ระงับเลขอ้างอิงแล้ว');
   }});
 }
-function passwordDialog() {
-  const u=currentUser();
-  assert(u,'กรุณาเข้าสู่ระบบ');
-  dialog('เปลี่ยนรหัสผ่านทดลอง',`${input('รหัสผ่านปัจจุบัน','old',{type:'password'})}${input('รหัสผ่านใหม่','next',{type:'password'})}${input('ยืนยันรหัสผ่านใหม่','confirm',{type:'password'})}`,{onSubmit:data=>{
-    assert(currentUser()?.id===u.id&&data.old===u.password,'รหัสผ่านปัจจุบันไม่ถูกต้อง');
-    assert(data.next.length>=8,'รหัสผ่านใหม่ต้องมีอย่างน้อย 8 ตัวอักษร');
+function passwordDialog(){
+  const u=accessUserDto(currentUser());
+  dialog('เปลี่ยนรหัสผ่าน',accessPasswordInput('รหัสผ่านปัจจุบัน','old',true)+accessPasswordInput('รหัสผ่านใหม่','next')+accessPasswordInput('ยืนยันรหัสผ่านใหม่','confirm'),{onSubmit:async data=>{
     assert(data.next===data.confirm,'รหัสผ่านใหม่ไม่ตรงกัน');
-    u.password=data.next;audit('เปลี่ยนรหัสผ่านทดลอง',u.id,u.tenant);save();notify('เปลี่ยนรหัสผ่านแล้ว');
+    await submitAccess('POST','/access/me/password',{currentPassword:data.old,newPassword:data.next},u.version);
+    notify('เปลี่ยนรหัสผ่านแล้ว');
   }});
 }
 
@@ -4338,18 +5114,22 @@ function render() {
 function goto(path) {
   if(location.hash===`#${path}`) render(); else location.hash=path;
 }
-function login(data) {
-  const typed=data.username.trim().toLowerCase();
-  const identity=typed==='demo'?'aster':typed;
-  const user=state.users.find(u=>(u.username===identity||u.email===identity)&&u.password===data.password&&u.status==='active');
-  assert(user&&(!user.tenant||tenant(user.tenant)?.status==='active'),'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง หรือบัญชีถูกระงับ');
-  signedIn=user.id;scope='';route='login';writeJson('sessionStorage',sessionKey,{id:user.id});save();
-  const requested=location.hash.slice(1);goto(canPage(requested)?requested:(isAdmin()?'overview':'deposits'));notify(`เข้าสู่ระบบในฐานะ${roleNames[user.role]}`);
+async function login(data){
+  const identity=data.username.trim().toLowerCase();
+  const user=state.users.find(u=>identity==='demo'?u.id==='U-002':[u.username,u.email].some(value=>value?.toLowerCase()===identity));
+  assert(user?.status==='active'&&(!user.tenant||tenant(user.tenant)?.status==='active')&&await matchesAccessPassword(user,data.password),'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง หรือบัญชีถูกระงับ');
+  if(!user.credential){user.credential=await makeAccessCredential(data.password);delete user.password;}
+  signedIn=user.id;sessionAccessVersion=user.authVersion||0;scope='';route='login';
+  writeJson('sessionStorage',sessionKey,{id:user.id,authVersion:sessionAccessVersion});
+  user.lastLogin=time();accessAuditRow('เข้าสู่ระบบ',user);save();
+  const requested=location.hash.slice(1);
+  goto(canPage(requested)?requested:canPage('overview')&&isAdmin()?'overview':canPage('deposits')?'deposits':Object.keys(pages).find(canPage));
+  notify(t('เข้าสู่ระบบ')+' · '+(user.customRole?roleTitle(user):t(roleTitle(user))));
 }
 function logout() {
   performanceCache=null;performanceDetail=null;performanceReport=null;performancePeriod={preset:'today'};
   performanceEditing=false;performanceDraft=null;performanceHour=null;hiddenSeries.clear();
-  signedIn=null;scope='';writeJson('sessionStorage',sessionKey,null);closeDialog();goto('login');notify('ออกจากระบบแล้ว');
+  signedIn=null;sessionAccessVersion=0;scope='';writeJson('sessionStorage',sessionKey,null);closeDialog();goto('login');notify('ออกจากระบบแล้ว');
 }
 function csvCell(value) {
   const raw=String(value??'');
@@ -4424,7 +5204,7 @@ function processApi(data) {
   try {
     const key=visible(state.keys).find(k=>k.id===data.key && k.status==='active');
     assert(key&&tenant(key.tenant)?.status==='active','401 · API Key ใช้งานไม่ได้');
-    requireEdit(key.tenant);
+    assert(Object.hasOwn(paymentGrants,data.operation)&&hasGrant(paymentGrants[data.operation])&&accessScope(key.tenant),'403 · '+t('บัญชีนี้ไม่มีสิทธิ์ดำเนินการ'));
     const rules=state.ipRules.filter(r=>r.tenant===key.tenant&&r.status==='active');
     assert(ipAllowed(data.ip.trim(),rules),'403 · IP ไม่อยู่ใน Whitelist');
     if(data.operation==='choices') {
@@ -4445,13 +5225,13 @@ function processApi(data) {
 }
 function apiTx(tx) { return {id:tx.id,type:tx.type,status:tx.status,amount:tx.amount/100,currency:'THB',reference:tx.ref,...(tx.playerId?{playerId:tx.playerId}:{}),...(tx.type==='deposit'?{payment_path:`#pay/${tx.token}`}:{paid:withdrawalProgress(tx).paid/100,refunded:(tx.refund||0)/100})}; }
 function flip(list,id,name) {
-  const row=visible(list).find(r=>r.id===id);assert(row,'ไม่พบข้อมูล');requireEdit(row.tenant);
+  const row=visible(list).find(r=>r.id===id);assert(row,'ไม่พบข้อมูล');requireEdit(row.tenant,list===state.keys?'keys.manage':'whitelist.manage');
   if(list===state.ipRules&&row.status!=='active')assert(list.filter(r=>r.tenant===row.tenant&&r.status==='active').length<20,'ตั้งได้สูงสุด 20 IP ต่อร้านค้า');
   row.status=row.status==='active'?'inactive':'active';audit(`เปลี่ยนสถานะ ${name}`,id,row.tenant);save();notify('อัปเดตสถานะแล้ว');render();
 }
 function resetDemo() {
   confirmAction('คืนข้อมูลเริ่มต้น','รายการและบัญชีที่สร้างเพิ่มในไฟล์นี้จะถูกล้างจากเบราว์เซอร์นี้',()=>{
-    const revision=state.revision||0;state=migrateWorkspace(seed());state.revision=revision;save();signedIn=null;scope='';writeJson('sessionStorage',sessionKey,null);goto('login');notify('คืนข้อมูลทดสอบแล้ว');
+    const revision=state.revision||0;state=migrateWorkspace(seed());state.revision=revision;save();signedIn=null;sessionAccessVersion=0;scope='';writeJson('sessionStorage',sessionKey,null);goto('login');notify('คืนข้อมูลทดสอบแล้ว');
   },'คืนข้อมูลเริ่มต้น',true);
 }
 
@@ -4524,10 +5304,14 @@ const signedActions = {
   'help-history':()=>helpPanel('history'),'help-new':()=>{chatId='';sampleAttached=false;helpPanel();},
   'help-thread':id=>{chatId=id;sampleAttached=false;helpPanel();},'help-question':id=>sendHelp(t(id)),
   'help-attach':()=>{sampleAttached=!sampleAttached;const b=modal.querySelector('[data-action=help-attach]');if(b){b.textContent=t(sampleAttached?'เอาสลิปจำลองออก':'แนบสลิปจำลอง');b.classList.toggle('danger',sampleAttached);b.setAttribute('aria-pressed',String(sampleAttached));}},
-  'draft-ip-remove':id=>{const row=ipDraft?.find(r=>r.id===id);assert(row,'ไม่พบ IP');requireEdit(row.tenant);if(row.fresh)ipDraft=ipDraft.filter(r=>r!==row);else row.removed=true;render();notify('กดบันทึกเพื่อใช้กฎ');},
+  'draft-ip-remove':id=>{const row=ipDraft?.find(r=>r.id===id);assert(row,'ไม่พบ IP');requireEdit(row.tenant,'whitelist.manage');if(row.fresh)ipDraft=ipDraft.filter(r=>r!==row);else row.removed=true;render();notify('กดบันทึกเพื่อใช้กฎ');},
   'ip-reset':()=>{ipDraft=null;render();},
   'save-ips':saveIpRules,'callback-info':callbackInfo,
-  'role-new':addRole,'role-info':roleInfo,'register-address':registerAddress,'fallback-config':changeFallback,
+  'access-user':userInfo,'access-assign':accessAssign,'access-history':accessHistory,'access-profile':editOwnProfile,
+  'access-status':id=>accessUserAction(id,'status'),'access-archive':id=>accessUserAction(id,'archive'),
+  'access-restore':id=>accessUserAction(id,'restore'),'access-reset':id=>accessUserAction(id,'reset'),
+  'access-members':roleMembers,'access-role-edit':editAccessRole,'access-role-delete':removeAccessRole,'access-console':openAccessConsole,
+  'role-new':()=>editAccessRole(),'role-info':roleInfo,'register-address':registerAddress,'fallback-config':changeFallback,
   'bill-history':billHistory,'pay-bills':payBills,'bank-view':bankView,
   'assist-guide':()=>dialog('วิธีช่วยถอน','<p>เลือกยอดจากกระดานและจองด้วยบัญชีต้นทางทดลอง จากนั้นเปิดรายการที่ฉันช่วยเพื่อยืนยันสลิปจำลองหรือยกเลิกการจอง</p>'),
   'assist-book':bookAssist,'assist-finish':id=>finishAssist(id,true),'assist-release':id=>finishAssist(id,false),
@@ -4560,15 +5344,15 @@ const signedActions = {
   'backfill':backfill,'usdt-new':usdtDialog,'bank-new':kind=>bankDialog(null,kind||'operating'),'bank-edit':bankDialog,
   'merchant-new':()=>merchantDialog(),'merchant-edit':merchantDialog,'user-new':()=>userDialog(),'user-edit':userDialog,
   'key-new':apiKeyDialog,'ip-new':ipDialog,'ban-new':banDialog,
-  'copy-key':id=>{const key=visible(state.keys).find(r=>r.id===id);assert(key,'ไม่พบคีย์');requireEdit(key.tenant);return copy(key.token);},
+  'copy-key':id=>{const key=visible(state.keys).find(r=>r.id===id);assert(key,'ไม่พบคีย์');requireEdit(key.tenant,'keys.manage');return copy(key.token);},
   'key-toggle':id=>flip(state.keys,id,'API Key'),'ip-toggle':id=>flip(state.ipRules,id,'IP Whitelist'),
-  'retry':id=>{const job=visible(state.jobs).find(r=>r.id===id);assert(job,'ไม่พบ Callback');dispatchJob(job);notify(job.status==='delivered'?'Callback จำลองส่งสำเร็จ':'Callback จำลองล้มเหลว');render();},
-  'process-queue':()=>{const jobs=visible(state.jobs).filter(job=>job.status==='queued'&&canEdit(job.tenant));jobs.forEach(dispatchJob);notify(`ประมวลผล ${jobs.length} Callback`);render();},
-  'expire':()=>{const n=expireTransactions();notify(`พบ ${n} รายการหมดเวลา`);render();},
+  'retry':id=>{assert(isAdmin(),'เฉพาะเจ้าของระบบ');const job=visible(state.jobs).find(r=>r.id===id);assert(job,'ไม่พบ Callback');dispatchJob(job);notify(job.status==='delivered'?'Callback จำลองส่งสำเร็จ':'Callback จำลองล้มเหลว');render();},
+  'process-queue':()=>{assert(isAdmin(),'เฉพาะเจ้าของระบบ');const jobs=visible(state.jobs).filter(job=>job.status==='queued'&&canEdit(job.tenant));jobs.forEach(dispatchJob);notify(`ประมวลผล ${jobs.length} Callback`);render();},
+  'expire':()=>{assert(isAdmin(),'เฉพาะเจ้าของระบบ');const n=expireTransactions();notify(`พบ ${n} รายการหมดเวลา`);render();},
   'ban-lift':id=>{
-    const row=visible(state.bans).find(r=>r.id===id);assert(row?.status==='blocked','ไม่พบรายการระงับ');requireEdit(row.tenant);
+    const row=visible(state.bans).find(r=>r.id===id);assert(row?.status==='blocked','ไม่พบรายการระงับ');requireEdit(row.tenant,'bans.manage');
     confirmAction('ยกเลิกการระงับ',`เปิดรับเลขอ้างอิง ${row.subject} อีกครั้ง`,()=>{
-      requireEdit(row.tenant);row.status='lifted';audit('ยกเลิกการระงับ',row.id,row.tenant);save();notify('ยกเลิกการระงับแล้ว');
+      requireEdit(row.tenant,'bans.manage');row.status='lifted';audit('ยกเลิกการระงับ',row.id,row.tenant);save();notify('ยกเลิกการระงับแล้ว');
     },'ยกเลิกการระงับ',false,'positive');
   },
   'bank-status-toggle':id=>{
@@ -4606,6 +5390,7 @@ document.addEventListener('click',async event=>{
 });
 document.addEventListener('submit',async event=>{
   const form=event.target;
+  if(form.id==='access-api-form'){event.preventDefault();await runAccessConsole(form);return;}
   if(form.id==='performance-range'){
     event.preventDefault();if(route==='overview'&&canPage('overview'))applyPerformancePeriod(form);return;
   }
@@ -4614,14 +5399,14 @@ document.addEventListener('submit',async event=>{
   const data=Object.fromEntries(new FormData(form));
   try {
     if(form.id==='ip-draft-form'){addDraftIp(data);return;}
-    await withWorkspace(()=>{
-    if(form.id==='login-form') login(data);
+    await withWorkspace(async()=>{
+    if(form.id==='login-form') await login(data);
     if(form.id==='help-form'&&currentUser())sendHelp(data.question);
     if(form.id==='filters') {
       assert(!data.from||!data.to||data.from<=data.to,'วันที่เริ่มต้นต้องไม่เกินวันที่สิ้นสุด');
       filters=readFilters(form);pageNum=1;render();
     }
-    if(form.id==='dialog-form'&&submitAction){const after=submitAction(data);closeDialog();render();if(after)after();}
+    if(form.id==='dialog-form'&&submitAction){const after=await submitAction(data);closeDialog();render();if(after)after();}
     if(form.id==='portal-form') {
       const tx=state.txs.find(t=>t.token===form.dataset.id&&t.type==='deposit');assert(tx&&tenant(tx.tenant)?.status==='active','รายการนี้รับสลิปไม่ได้');
       acceptPortalSlip(tx);
@@ -4636,6 +5421,19 @@ document.addEventListener('submit',async event=>{
 });
 document.addEventListener('change',event=>{
   const target=event.target;
+  if(target.form?.id==='dialog-form'&&target.name==='tenant'){
+    const field=target.form.querySelector('#access-role-options');
+    if(field){drawMarkup(field,roleOptions(target.value,'viewer'));return;}
+  }
+  if(target.hasAttribute('data-grant')){grantChanged(target);return;}
+  if(target.hasAttribute('data-access-compare')){
+    const side=target.dataset.accessCompare;compareRoleIds[Number(side)]=target.value;render();
+    document.querySelector('[data-access-compare="'+side+'"]')?.focus({preventScroll:true});return;
+  }
+  if(target.form?.id==='access-api-form'&&target.name==='endpoint'){
+    const form=target.form;drawMarkup(form.querySelector('#access-api-fields'),accessConsoleFields(accessEndpoints.find(op=>op.key===target.value)));
+    form.parentElement.querySelector('#access-api-result').textContent=t('ยังไม่มีคำขอ');return;
+  }
   if(target.matches('[data-perf-series]')){
     const key=target.dataset.perfSeries;
     if(target.checked)hiddenSeries.delete(key);else hiddenSeries.add(key);
@@ -4650,7 +5448,7 @@ document.addEventListener('change',event=>{
     try{filters=readFilters(target.form);pageNum=1;const table=document.querySelector('#tx-results');if(table)drawMarkup(table,transactionTable(route==='deposits'?'deposit':'withdrawal'));}catch(error){notify(error.message,true);}
   }
   if(target.id==='scope'&&isAdmin()) {
-    scope=target.value;pageNum=1;apiResult='';ipDraft=null;chatId='';sampleAttached=false;render();
+    scope=target.value;filters.accessRole='';pageNum=1;apiResult='';ipDraft=null;chatId='';sampleAttached=false;render();
   }
   if(target.matches('#api-form [name=operation]')) {
     drawMarkup(document.getElementById('api-meta'),apiInputs(target.value));
@@ -4719,7 +5517,7 @@ window.addEventListener('storage',event=>{
 });
 function openWorkspace(){
   const stored=readJson('localStorage',storageKey);
-  const needsExamples=!stored?.statusExamplesVersion||!stored?.performanceHistoryVersion||!stored?.bankNotices;
+  const needsExamples=!stored?.accessExamplesVersion||!stored?.statusExamplesVersion||!stored?.performanceHistoryVersion||!stored?.bankNotices;
   state=migrateWorkspace(stored||seed());
   if(needsExamples)save();
   render();
